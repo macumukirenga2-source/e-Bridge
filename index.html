@@ -1,31 +1,45 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>E-Bridge | Earn, Learn & Connect</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Bridge Rwanda | Earn, Learn & Connect</title>
+<meta name="description" content="E-Bridge Rwanda is an online platform to learn, share videos, read books and stories, explore exams and notes, find jobs and earn rewards.">
+<meta name="keywords" content="E-Bridge, E-Bridge Rwanda, E-Bridge online platform, earn learn connect, books, videos, jobs, rewards">
+<meta name="author" content="Macumu">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="E-Bridge Rwanda | Earn, Learn & Connect">
+<meta property="og:description" content="Learn, share, discover opportunities and earn rewards on E-Bridge.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://macumukirenga2-source.github.io/e-Bridge/">
+<link rel="canonical" href="https://macumukirenga2-source.github.io/e-Bridge/">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--navy:#101d38;--gold:#f5bd35;--bg:#f3f5fa;--green:#159b69}
+:root{--navy:#101d38;--gold:#f5bd35;--bg:#f3f5fa;--green:#159b69;--red:#c0392b}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#18243a}
-header{background:var(--navy);color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.logo{font-size:23px;font-weight:bold;color:var(--gold)}
-button{border:0;border-radius:8px;padding:12px 16px;background:var(--gold);font-weight:bold;cursor:pointer}
-input,textarea,select{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #d8deea;border-radius:8px;font-size:15px}
-.container{max-width:1100px;margin:20px auto;padding:0 15px}
+header{background:var(--navy);color:white;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:22px;font-weight:bold;color:var(--gold);letter-spacing:1px}
+.container{max-width:1150px;margin:20px auto;padding:0 14px}
 .panel,.card{background:white;padding:18px;border-radius:13px;margin-bottom:16px;box-shadow:0 2px 10px #101d3810}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.stat{background:var(--navy);color:white;padding:20px;border-radius:12px}
-.stat strong{display:block;font-size:25px;color:var(--gold);margin-top:8px}
-nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.stat{background:var(--navy);color:white;padding:19px;border-radius:12px;overflow-wrap:anywhere}
+.stat strong{display:block;font-size:24px;color:var(--gold);margin-top:9px}
+button,select,input,textarea{font:inherit}
+button{border:0;border-radius:8px;padding:11px 15px;background:var(--gold);font-weight:bold;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #d8deea;border-radius:8px;background:white}
+textarea{min-height:85px}
+label{font-weight:bold;font-size:14px}
+nav{display:flex;gap:7px;flex-wrap:wrap;padding:12px 0}
 nav button{background:white;border:1px solid #ddd}
 nav button.active{background:var(--gold)}
 .hidden{display:none!important}
 .small{font-size:13px;color:#68748a}
 .content-item{border-bottom:1px solid #eee;padding:14px 0;overflow-wrap:anywhere}
-.content-item video,.content-item img{width:100%;max-height:300px;object-fit:contain;border-radius:8px}
+.content-item video,.content-item img{width:100%;max-height:330px;object-fit:contain;border-radius:8px;background:#111}
 #message{padding:12px;border-radius:8px;margin:10px 0;display:none;overflow-wrap:anywhere}
 .success{background:#e2f8ed;color:#126a43}
 .error{background:#ffe8e8;color:#a21d1d}
@@ -34,180 +48,267 @@ footer{text-align:center;padding:25px;color:#68748a}
 .google-btn{background:white;border:1px solid #ddd;color:#222;width:100%;max-width:360px;display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto;font-size:16px}
 .google-icon{font-size:21px;font-weight:bold;color:#4285F4}
 .auth{text-align:center;padding:35px 18px}
+.owner{border-left:5px solid var(--gold)}
+.progress{height:13px;background:#e5e9f1;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;width:0;background:var(--green);transition:width .2s}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf1f7;font-size:12px;font-weight:bold}
+.status-paid{color:#087c4c}.status-pending{color:#a66b00}.status-rejected{color:#b42318}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.actions button{font-size:13px}
+@media(max-width:600px){header{padding:13px}.container{margin:12px auto}.stat strong{font-size:21px}}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">E-BRIDGE</div>
-<div id="accountLabel">Earn • Learn • Connect</div>
-<button id="logoutBtn" class="hidden" onclick="logout()">Log out</button>
+  <div class="logo">E-BRIDGE</div>
+  <div id="accountLabel">Earn • Learn • Connect</div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <select id="language" style="width:auto;margin:0" onchange="changeLanguage(this.value)">
+      <option value="en">English</option>
+      <option value="rw">Kinyarwanda</option>
+      <option value="fr">Français</option>
+    </select>
+    <button id="logoutBtn" class="hidden" onclick="logout()">Log out</button>
+  </div>
 </header>
 
 <div class="container">
-<div id="message"></div>
+  <div id="message"></div>
 
-<section id="authSection" class="panel auth">
-<h1>Welcome to E-Bridge</h1>
-<p>Earn, learn and connect with people.</p>
-<p>Join E-Bridge using your Google account.</p>
+  <section id="authSection" class="panel auth">
+    <h1>Welcome to E-Bridge</h1>
+    <h3>Earn, Learn & Connect</h3>
+    <p>Share knowledge, read books, watch videos, discover jobs and connect with people.</p>
+    <p>Both creators and readers can earn eligible rewards.</p>
+    <button class="google-btn" id="googleBtn" onclick="googleLogin()">
+      <span class="google-icon">G</span> Continue with Google
+    </button>
+    <p class="small">Secure sign-in with your Google account.</p>
+  </section>
 
-<button class="google-btn" id="googleBtn" onclick="googleLogin()">
-<span class="google-icon">G</span>
-Continue with Google
-</button>
+  <section id="appSection" class="hidden">
+    <nav id="mainNav">
+      <button class="active" onclick="showTab('home',this)">Home</button>
+      <button onclick="showTab('user',this)">My Dashboard</button>
+      <button onclick="showTab('content',this)">Explore</button>
+      <button onclick="showTab('upload',this)">Upload</button>
+      <button onclick="showTab('jobs',this)">Jobs</button>
+      <button onclick="showTab('market',this)">Marketplace</button>
+      <button onclick="showTab('rewards',this)">Rewards</button>
+      <button onclick="showTab('withdraw',this)">Withdraw</button>
+      <button onclick="showTab('history',this)">History</button>
+      <button id="ownerNav" class="hidden" onclick="showTab('owner',this)">Owner Dashboard</button>
+    </nav>
 
-<p class="small">Secure sign-in with your Google account.</p>
-</section>
+    <section id="home" class="tab">
+      <h2>Home Dashboard</h2>
+      <div class="grid">
+        <div class="stat">Website Visits<strong id="visitorCount">—</strong></div>
+        <div class="stat">Registered Users<strong id="registeredCount">—</strong></div>
+        <div class="stat">Content Posts<strong id="contentCount">—</strong></div>
+        <div class="stat">My Reward Balance<strong id="homeBalance">$0.0000</strong></div>
+      </div>
+      <div class="panel">
+        <h3>Welcome to E-Bridge</h3>
+        <p>Learn, share videos, read books and stories, explore exams and notes, find jobs and discover opportunities.</p>
+        <p>Creators and readers can both earn eligible rewards.</p>
+        <p id="userEmail" class="small"></p>
+        <p><b>Owner:</b> Macumu</p>
+        <a href="https://chat.whatsapp.com/DyxwvGjP8D61uJltYZaAJq" target="_blank" rel="noopener">Join E-Bridge WhatsApp Community</a>
+        <br><br>
+        <a href="https://wa.me/250793838345" target="_blank" rel="noopener">Contact E-Bridge on WhatsApp</a>
+      </div>
+      <h3>Explore E-Bridge</h3>
+      <div class="grid">
+        <div class="card"><h3>Videos</h3><p>Watch and share short videos.</p><button onclick="goTab('content')">Explore</button></div>
+        <div class="card"><h3>Books</h3><p>Read and share books.</p><button onclick="goTab('content','Book')">Explore</button></div>
+        <div class="card"><h3>Stories</h3><p>Discover stories from users.</p><button onclick="goTab('content','Story')">Explore</button></div>
+        <div class="card"><h3>Exams</h3><p>Find exam resources.</p><button onclick="goTab('content','Exam')">Explore</button></div>
+        <div class="card"><h3>Notes</h3><p>Read learning notes.</p><button onclick="goTab('content','Note')">Explore</button></div>
+        <div class="card"><h3>Jobs</h3><p>Explore job opportunities.</p><button onclick="goTab('jobs')">Explore</button></div>
+        <div class="card"><h3>Marketplace</h3><p>Discover items and services.</p><button onclick="goTab('market')">Explore</button></div>
+      </div>
+    </section>
 
-<section id="appSection" class="hidden">
-<nav>
-<button class="active" onclick="showTab('home',this)">Home</button>
-<button onclick="showTab('content',this)">Content</button>
-<button onclick="showTab('upload',this)">Upload</button>
-<button onclick="showTab('rewards',this)">Rewards</button>
-<button onclick="showTab('withdraw',this)">Withdraw</button>
-<button onclick="showTab('history',this)">History</button>
-</nav>
+    <section id="user" class="tab hidden">
+      <h2>My User Dashboard</h2>
+      <div class="panel">
+        <h3 id="profileName">My Account</h3>
+        <p id="profileEmail"></p>
+        <p class="small">Signed in with Google</p>
+      </div>
+      <div class="grid">
+        <div class="stat">My Uploads<strong id="myUploadCount">0</strong></div>
+        <div class="stat">My Balance<strong id="userBalance">$0.0000</strong></div>
+        <div class="stat">Minimum Withdrawal<strong>$1.50</strong></div>
+      </div>
+      <div class="panel">
+        <h3>My Recent Uploads</h3>
+        <div id="myUploads">Loading...</div>
+      </div>
+    </section>
 
-<section id="home" class="tab">
-<h2>Home Dashboard</h2>
-<div class="grid">
-<div class="stat">My Reward Balance<strong id="homeBalance">$0.0000</strong></div>
-<div class="stat">Minimum Withdrawal<strong>$1.50</strong></div>
-<div class="stat">Currency<strong>USD / RWF</strong></div>
+    <section id="content" class="tab hidden">
+      <h2>Explore Content</h2>
+      <label>Filter content</label>
+      <select id="contentFilter" onchange="loadContent()">
+        <option value="">All Content</option>
+        <option value="Video">Videos</option>
+        <option value="Book">Books</option>
+        <option value="Story">Stories</option>
+        <option value="Exam">Exams</option>
+        <option value="Note">Notes</option>
+      </select>
+      <div id="contentList">Loading content...</div>
+    </section>
+
+    <section id="upload" class="tab hidden">
+      <div class="panel">
+        <h2>Upload Content</h2>
+        <label>Content Title</label>
+        <input id="uploadTitle" maxlength="150" placeholder="Enter title">
+        <label>Description</label>
+        <textarea id="uploadDescription" maxlength="2000" placeholder="Describe your content"></textarea>
+        <label>Content Type</label>
+        <select id="uploadType" onchange="updateFileAccept()">
+          <option>Video</option><option>Book</option><option>Story</option><option>Exam</option><option>Note</option>
+        </select>
+        <label>Select File</label>
+        <input id="uploadFile" type="file" accept="image/*,video/*,.pdf,.doc,.docx,.txt">
+        <p class="small">Maximum file size: 50 MB. Videos must be 30 seconds or shorter.</p>
+        <div id="uploadProgressWrap" class="hidden">
+          <p id="uploadProgressText" class="small">Preparing upload...</p>
+          <div class="progress"><div id="uploadProgressBar"></div></div>
+        </div>
+        <button id="uploadBtn" onclick="uploadContent()">Upload Content</button>
+      </div>
+    </section>
+
+    <section id="jobs" class="tab hidden">
+      <h2>Jobs</h2>
+      <p>Explore job opportunities shared on E-Bridge.</p>
+      <div id="jobsList">Loading jobs...</div>
+    </section>
+
+    <section id="market" class="tab hidden">
+      <h2>Marketplace</h2>
+      <p>Explore products and services shared on E-Bridge.</p>
+      <div id="marketList">Loading marketplace...</div>
+    </section>
+
+    <section id="rewards" class="tab hidden">
+      <h2>My Rewards</h2>
+      <div class="grid">
+        <div class="stat">Available Balance<strong id="rewardBalance">$0.0000</strong></div>
+        <div class="stat">Minimum Withdrawal<strong>$1.50</strong></div>
+        <div class="stat">RWF Estimate<strong id="rwfBalance">0 RWF</strong></div>
+      </div>
+      <p class="small">RWF estimate uses 1 USD = 1,400 RWF. Actual exchange rates may change.</p>
+      <div class="panel">
+        <h3>How Rewards Work</h3>
+        <p>Reader reward: $0.0005 per eligible read.</p>
+        <p>Creator reward: $0.0010 per eligible view.</p>
+        <p>Rewards accumulate in your account. Withdrawals start at $1.50.</p>
+      </div>
+    </section>
+
+    <section id="withdraw" class="tab hidden">
+      <div class="panel">
+        <h2>Withdraw Rewards</h2>
+        <p>Minimum withdrawal: <b>$1.50</b></p>
+        <label>Amount in USD</label>
+        <input id="withdrawAmount" type="number" min="1.50" step="0.01" placeholder="1.50">
+        <label>MTN MoMo Phone Number</label>
+        <input id="withdrawPhone" placeholder="07XXXXXXXX">
+        <p id="feeInfo" class="small">Fee will be calculated when you enter an amount.</p>
+        <button id="withdrawBtn" onclick="requestWithdrawal()">Submit Withdrawal Request</button>
+        <p class="small">Your request will be reviewed by the E-Bridge owner. Macumu will send approved payments manually through MTN MoMo.</p>
+      </div>
+    </section>
+
+    <section id="history" class="tab hidden">
+      <h2>My Withdrawal History</h2>
+      <div id="withdrawalHistory">Loading...</div>
+    </section>
+
+    <section id="owner" class="tab hidden">
+      <div class="panel owner">
+        <h2>Owner Dashboard</h2>
+        <h3>Macumu — Owner</h3>
+        <p id="ownerEmail" class="small"></p>
+        <p>Manage withdrawal requests. Send the money through MTN MoMo before marking a request as Paid.</p>
+      </div>
+      <div class="grid">
+        <div class="stat">Total Visits<strong id="ownerVisitors">—</strong></div>
+        <div class="stat">Registered Users<strong id="ownerUsers">—</strong></div>
+        <div class="stat">Withdrawal Requests<strong id="ownerRequests">—</strong></div>
+      </div>
+      <div class="panel">
+        <h3>Withdrawal Requests</h3>
+        <button onclick="loadOwnerRequests()">Refresh Requests</button>
+        <div id="ownerWithdrawals">Loading...</div>
+      </div>
+    </section>
+  </section>
 </div>
-<div class="panel">
-<h3>Welcome to E-Bridge</h3>
-<p>Share knowledge, read content, discover opportunities and earn rewards.</p>
-<p>Both creators and readers can earn eligible rewards.</p>
-<p id="userEmail" class="small"></p>
-<a href="https://chat.whatsapp.com/DyxwvGjP8D61uJltYZaAJq" target="_blank" rel="noopener">Join E-Bridge WhatsApp Community</a>
-<br><br>
-<a href="https://wa.me/250793838345" target="_blank" rel="noopener">Contact E-Bridge on WhatsApp</a>
-</div>
-</section>
 
-<section id="content" class="tab hidden">
-<h2>Explore Content</h2>
-<select id="contentFilter" onchange="loadContent()">
-<option value="">All Content</option>
-<option value="Video">Videos</option>
-<option value="Book">Books</option>
-<option value="Story">Stories</option>
-<option value="Exam">Exams</option>
-<option value="Note">Notes</option>
-</select>
-<div id="contentList">Loading content...</div>
-</section>
-
-<section id="upload" class="tab hidden">
-<div class="panel">
-<h2>Upload Content</h2>
-<label>Content Title</label>
-<input id="uploadTitle" placeholder="Enter title">
-<label>Description</label>
-<textarea id="uploadDescription" placeholder="Describe your content"></textarea>
-<label>Content Type</label>
-<select id="uploadType">
-<option>Video</option>
-<option>Book</option>
-<option>Story</option>
-<option>Exam</option>
-<option>Note</option>
-</select>
-<label>Select File</label>
-<input id="uploadFile" type="file" accept="image/*,video/*,.pdf,.doc,.docx,.txt">
-<p class="small">Maximum file size: 50 MB.</p>
-<button onclick="uploadContent()">Upload Content</button>
-</div>
-</section>
-
-<section id="rewards" class="tab hidden">
-<h2>My Rewards</h2>
-<div class="grid">
-<div class="stat">Available Balance<strong id="rewardBalance">$0.0000</strong></div>
-<div class="stat">Minimum Withdrawal<strong>$1.50</strong></div>
-<div class="stat">RWF Estimate<strong id="rwfBalance">0 RWF</strong></div>
-</div>
-<p class="small">RWF estimate uses 1 USD = 1,400 RWF. Actual exchange rates may change.</p>
-<div class="panel">
-<h3>How Rewards Work</h3>
-<p>Reader reward: $0.0005 per eligible read.</p>
-<p>Creator reward: $0.0010 per eligible view.</p>
-<p>Rewards accumulate in your account. Withdrawals start at $1.50.</p>
-</div>
-</section>
-
-<section id="withdraw" class="tab hidden">
-<div class="panel">
-<h2>Withdraw Rewards</h2>
-<p>Minimum withdrawal: <b>$1.50</b></p>
-<label>Amount in USD</label>
-<input id="withdrawAmount" type="number" min="1.50" step="0.01" placeholder="1.50">
-<label>MTN MoMo Phone Number</label>
-<input id="withdrawPhone" placeholder="07XXXXXXXX">
-<p id="feeInfo" class="small">Fee will be calculated when you enter an amount.</p>
-<button onclick="requestWithdrawal()">Submit Withdrawal Request</button>
-<p class="small">Requests are submitted as Pending. Actual MTN payment requires payment-provider integration and approval.</p>
-</div>
-</section>
-
-<section id="history" class="tab hidden">
-<h2>Withdrawal History</h2>
-<div id="withdrawalHistory">Loading...</div>
-</section>
-</section>
-</div>
-
-<footer>E-Bridge © 2026 | Earn • Learn • Connect</footer>
+<footer>
+  E-Bridge © 2026 | Earn • Learn • Connect
+  <br><b>Macumu — Owner</b>
+</footer>
 
 <script>
 const SUPABASE_URL="https://vumudqcjzsefqdlfbheh.supabase.co";
 const SUPABASE_KEY="sb_publishable_t33jJ64-9MhnK8rXOgTs1Q_7_l7v87W";
+const OWNER_EMAIL="kirengamacumu@gmail.com";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let currentUser=null;
-let balance=0;
-let appStarted=false;
+let currentUser=null,balance=0,appStarted=false;
+let isOwner=false;
 const recordedActivities=new Set();
+
+const translations={
+ en:{welcome:"Welcome to E-Bridge",home:"Home Dashboard",user:"My User Dashboard",content:"Explore Content",upload:"Upload Content",jobs:"Jobs",market:"Marketplace",rewards:"My Rewards",withdraw:"Withdraw Rewards",history:"Withdrawal History"},
+ rw:{welcome:"Murakaza neza kuri E-Bridge",home:"Ahabanza",user:"Dashboard yanjye",content:"Ibirimo",upload:"Shyiraho ibikoresho",jobs:"Akazi",market:"Isoko",rewards:"Ibihembo byanjye",withdraw:"Kubikuza",history:"Amateka yo kubikuza"},
+ fr:{welcome:"Bienvenue sur E-Bridge",home:"Tableau de bord",user:"Mon espace",content:"Explorer le contenu",upload:"Téléverser",jobs:"Emplois",market:"Marché",rewards:"Mes récompenses",withdraw:"Retirer",history:"Historique"}
+};
 
 function message(text,type="success"){
  const box=document.getElementById("message");
- box.textContent=text;
- box.className=type;
- box.style.display="block";
+ box.textContent=text;box.className=type;box.style.display="block";
  window.scrollTo({top:0,behavior:"smooth"});
 }
+function hideMessage(){document.getElementById("message").style.display="none"}
+
+function changeLanguage(lang){
+ localStorage.setItem("ebridge-language",lang);
+ document.documentElement.lang=lang;
+ const t=translations[lang]||translations.en;
+ const ids={home:"home",user:"user",content:"content",upload:"upload",jobs:"jobs",market:"market",rewards:"rewards",withdraw:"withdraw",history:"history"};
+ Object.keys(ids).forEach(k=>{
+  const h=document.querySelector("#"+ids[k]+" h2");
+  if(h&&t[k])h.textContent=t[k];
+ });
+}
+document.getElementById("language").value=localStorage.getItem("ebridge-language")||"en";
+changeLanguage(document.getElementById("language").value);
 
 async function googleLogin(){
  const btn=document.getElementById("googleBtn");
- btn.disabled=true;
- btn.textContent="Connecting to Google...";
-
+ btn.disabled=true;btn.textContent="Connecting to Google...";
  const redirectUrl=window.location.origin+window.location.pathname;
-
- const {error}=await db.auth.signInWithOAuth({
-  provider:"google",
-  options:{
-   redirectTo:redirectUrl
-  }
- });
-
- if(error){
-  message("Google Login failed: "+error.message,"error");
-  btn.disabled=false;
-  btn.innerHTML='<span class="google-icon">G</span> Continue with Google';
- }
+ const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:redirectUrl}});
+ if(error){message("Google Login failed: "+error.message,"error");btn.disabled=false;btn.innerHTML='<span class="google-icon">G</span> Continue with Google';}
 }
 
 async function logout(){
  await db.auth.signOut();
- currentUser=null;
- appStarted=false;
+ currentUser=null;appStarted=false;isOwner=false;
  document.getElementById("appSection").classList.add("hidden");
  document.getElementById("authSection").classList.remove("hidden");
  document.getElementById("logoutBtn").classList.add("hidden");
+ document.getElementById("ownerNav").classList.add("hidden");
  document.getElementById("accountLabel").textContent="Earn • Learn • Connect";
  document.getElementById("googleBtn").disabled=false;
  document.getElementById("googleBtn").innerHTML='<span class="google-icon">G</span> Continue with Google';
@@ -216,82 +317,112 @@ async function logout(){
 async function startApp(){
  if(!currentUser||appStarted)return;
  appStarted=true;
+ isOwner=(currentUser.email||"").toLowerCase()===OWNER_EMAIL;
 
  document.getElementById("authSection").classList.add("hidden");
  document.getElementById("appSection").classList.remove("hidden");
  document.getElementById("logoutBtn").classList.remove("hidden");
- document.getElementById("accountLabel").textContent="My E-Bridge Account";
+ document.getElementById("accountLabel").textContent=isOwner?"Macumu — Owner":"My E-Bridge Account";
  document.getElementById("userEmail").textContent=currentUser.email||"Google account";
+ document.getElementById("profileEmail").textContent=currentUser.email||"";
+ document.getElementById("profileName").textContent=currentUser.user_metadata?.full_name||"My Account";
+ document.getElementById("ownerEmail").textContent=OWNER_EMAIL;
 
+ if(isOwner)document.getElementById("ownerNav").classList.remove("hidden");
+
+ await db.rpc("increment_visitor_count");
+ await loadStats();
  await loadBalance();
  await loadContent();
+ await loadMyUploads();
  await loadHistory();
+ await loadJobs();
+ await loadMarket();
+ if(isOwner)await loadOwnerRequests();
 }
 
 function showTab(id,button){
+ if(id==="owner"&&!isOwner){message("You are not authorized to open the Owner Dashboard.","error");return;}
  document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));
  document.getElementById(id).classList.remove("hidden");
- document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
- button.classList.add("active");
+ document.querySelectorAll("#mainNav button").forEach(x=>x.classList.remove("active"));
+ if(button)button.classList.add("active");
  if(id==="content")loadContent();
  if(id==="history")loadHistory();
  if(id==="rewards")loadBalance();
+ if(id==="user")loadMyUploads();
+ if(id==="jobs")loadJobs();
+ if(id==="market")loadMarket();
+ if(id==="owner"&&isOwner)loadOwnerRequests();
+}
+function goTab(id,filter){
+ const buttons=[...document.querySelectorAll("#mainNav button")];
+ const target=buttons.find(b=>b.getAttribute("onclick")?.includes("'"+id+"'"));
+ if(id==="content"&&filter)document.getElementById("contentFilter").value=filter;
+ showTab(id,target||null);
+}
+
+async function loadStats(){
+ const {data,error}=await db.rpc("get_public_site_stats");
+ if(error){console.error("Stats:",error.message);return;}
+ const stats=Array.isArray(data)?data[0]:data;
+ if(!stats)return;
+ const visitors=Number(stats.visitors||0).toLocaleString();
+ const users=Number(stats.registered_users||0).toLocaleString();
+ document.getElementById("visitorCount").textContent=visitors;
+ document.getElementById("registeredCount").textContent=users;
+ document.getElementById("ownerVisitors").textContent=visitors;
+ document.getElementById("ownerUsers").textContent=users;
+ const {count}=await db.from("content").select("*",{count:"exact",head:true});
+ document.getElementById("contentCount").textContent=count??"—";
 }
 
 async function loadBalance(){
  const {data,error}=await db.rpc("get_my_reward_balance");
- if(error){message("Could not load balance: "+error.message,"error");return;}
+ if(error){console.error("Balance:",error.message);return;}
  balance=Number(data||0);
- document.getElementById("homeBalance").textContent="$"+balance.toFixed(4);
- document.getElementById("rewardBalance").textContent="$"+balance.toFixed(4);
+ ["homeBalance","rewardBalance","userBalance"].forEach(id=>{
+  document.getElementById(id).textContent="$"+balance.toFixed(4);
+ });
  document.getElementById("rwfBalance").textContent=Math.round(balance*1400).toLocaleString()+" RWF";
 }
+
+function isVideoUrl(url){return /\.(mp4|webm|ogg|mov)(\?|$)/i.test(url||"");}
+function isImageUrl(url){return /\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(url||"");}
 
 async function loadContent(){
  const list=document.getElementById("contentList");
  list.textContent="Loading content...";
- let query=db.from("content").select("*").order("created_at",{ascending:false}).limit(50);
+ let query=db.from("content").select("*").order("created_at",{ascending:false}).limit(100);
  const filter=document.getElementById("contentFilter").value;
  if(filter)query=query.eq("content_type",filter);
  const {data,error}=await query;
  if(error){list.textContent="Could not load content: "+error.message;return;}
  list.innerHTML="";
- if(!data||data.length===0){list.textContent="No content uploaded yet.";return;}
+ if(!data?.length){list.textContent="No content uploaded yet.";return;}
 
  data.forEach(item=>{
-  const div=document.createElement("div");
-  div.className="content-item";
-  const title=document.createElement("h3");
-  title.textContent=item.title||"Untitled";
-  const desc=document.createElement("p");
-  desc.textContent=item.description||"";
+  const div=document.createElement("div");div.className="content-item";
+  const title=document.createElement("h3");title.textContent=item.title||"Untitled";
+  const desc=document.createElement("p");desc.textContent=item.description||"";
   div.append(title,desc);
-
   if(item.file_url){
-   const url=item.file_url;
-   if(/\.(mp4|webm|ogg)(\?|$)/i.test(url)){
-    const video=document.createElement("video");
-    video.src=url;
-    video.controls=true;
+   if(isVideoUrl(item.file_url)){
+    const video=document.createElement("video");video.src=item.file_url;video.controls=true;video.preload="metadata";
     video.addEventListener("play",()=>recordActivity(item.id,"view"));
     div.append(video);
-   }else if(/\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(url)){
-    const img=document.createElement("img");
-    img.src=url;
-    img.alt=item.title||"Content";
-    img.addEventListener("click",()=>recordActivity(item.id,"view"));
-    div.append(img);
+   }else if(isImageUrl(item.file_url)){
+    const img=document.createElement("img");img.src=item.file_url;img.alt=item.title||"Content";
+    img.addEventListener("click",()=>recordActivity(item.id,"view"));div.append(img);
    }else{
-    const link=document.createElement("a");
-    link.href=url;
-    link.target="_blank";
-    link.rel="noopener";
+    const link=document.createElement("a");link.href=item.file_url;link.target="_blank";link.rel="noopener";
     link.textContent="Open / Read Content";
-    link.addEventListener("click",()=>recordActivity(item.id,"read"));
-    div.append(link);
+    link.addEventListener("click",()=>recordActivity(item.id,"read"));div.append(link);
    }
   }
-  list.append(div);
+  const date=document.createElement("p");date.className="small";
+  date.textContent=item.created_at?new Date(item.created_at).toLocaleString():"";
+  div.append(date);list.append(div);
  });
 }
 
@@ -299,136 +430,259 @@ async function recordActivity(contentId,type){
  const key=contentId+"-"+type;
  if(recordedActivities.has(key))return;
  recordedActivities.add(key);
-
- const {data,error}=await db.rpc("record_content_activity",{
-  content_id_value:contentId,
-  activity_type_value:type
- });
-
- if(error){
-  recordedActivities.delete(key);
-  console.error(error);
-  return;
- }
+ const {data,error}=await db.rpc("record_content_activity",{content_id_value:contentId,activity_type_value:type});
+ if(error){recordedActivities.delete(key);console.error(error);return;}
  if(data)await loadBalance();
 }
 
+async function loadMyUploads(){
+ const box=document.getElementById("myUploads");
+ const {data,error}=await db.from("content").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
+ if(error){box.textContent="Could not load your uploads: "+error.message;return;}
+ document.getElementById("myUploadCount").textContent=data?.length||0;
+ box.innerHTML="";
+ if(!data?.length){box.textContent="You have not uploaded content yet.";return;}
+ data.forEach(item=>{
+  const div=document.createElement("div");div.className="content-item";
+  const h=document.createElement("b");h.textContent=item.title||"Untitled";
+  const p=document.createElement("p");p.textContent=(item.content_type||"Content")+" • "+(item.created_at?new Date(item.created_at).toLocaleDateString():"");
+  div.append(h,p);box.append(div);
+ });
+}
+
+function updateFileAccept(){
+ const type=document.getElementById("uploadType").value;
+ const file=document.getElementById("uploadFile");
+ if(type==="Video")file.accept="video/*";
+ else if(type==="Book"||type==="Exam"||type==="Note")file.accept=".pdf,.doc,.docx,.txt,image/*";
+ else file.accept="image/*,video/*,.pdf,.doc,.docx,.txt";
+ file.value="";
+}
+
+function checkVideoDuration(file){
+ return new Promise((resolve,reject)=>{
+  const video=document.createElement("video");
+  const url=URL.createObjectURL(file);
+  video.preload="metadata";
+  video.onloadedmetadata=()=>{
+   const duration=video.duration;
+   URL.revokeObjectURL(url);
+   if(!Number.isFinite(duration)){reject(new Error("Could not read video duration."));return;}
+   if(duration>30.05){reject(new Error("Video is longer than 30 seconds. Only videos of 30 seconds or less are allowed."));return;}
+   resolve(duration);
+  };
+  video.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("This video file could not be checked."));};
+  video.src=url;
+ });
+}
+
 async function uploadContent(){
+ hideMessage();
  const title=document.getElementById("uploadTitle").value.trim();
  const description=document.getElementById("uploadDescription").value.trim();
  const type=document.getElementById("uploadType").value;
  const file=document.getElementById("uploadFile").files[0];
+ const btn=document.getElementById("uploadBtn");
 
  if(!title||!file){message("Enter a title and select a file.","error");return;}
  if(file.size>50*1024*1024){message("File is larger than 50 MB.","error");return;}
+ if(type==="Video"&&!file.type.startsWith("video/")){message("Please select a video file.","error");return;}
+ if(type==="Video"){
+  try{await checkVideoDuration(file);}
+  catch(e){message(e.message,"error");return;}
+ }
+ const {data:sessionData}=await db.auth.getSession();
+ const session=sessionData.session;
+ if(!session){message("Please sign in again.","error");return;}
 
- message("Uploading file. Please wait...");
+ btn.disabled=true;
+ document.getElementById("uploadProgressWrap").classList.remove("hidden");
+ setProgress(0,"Preparing upload...");
+
  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
  const path=currentUser.id+"/"+Date.now()+"_"+safeName;
+ const endpoint=SUPABASE_URL+"/storage/v1/object/ebridge-files/"+path.split("/").map(encodeURIComponent).join("/");
 
- const {error:uploadError}=await db.storage.from("ebridge-files").upload(path,file);
- if(uploadError){message("Upload failed: "+uploadError.message,"error");return;}
+ try{
+  await new Promise((resolve,reject)=>{
+   const xhr=new XMLHttpRequest();
+   xhr.open("POST",endpoint);
+   xhr.setRequestHeader("apikey",SUPABASE_KEY);
+   xhr.setRequestHeader("Authorization","Bearer "+session.access_token);
+   xhr.setRequestHeader("Content-Type",file.type||"application/octet-stream");
+   xhr.setRequestHeader("x-upsert","false");
+   xhr.upload.onprogress=e=>{
+    if(e.lengthComputable){
+     const percent=Math.round((e.loaded/e.total)*100);
+     setProgress(percent,"Uploading: "+percent+"%");
+    }
+   };
+   xhr.onload=()=>{
+    if(xhr.status>=200&&xhr.status<300){setProgress(100,"Upload complete. Saving content...");resolve();}
+    else{
+     let detail=xhr.responseText||("HTTP "+xhr.status);
+     try{detail=JSON.parse(detail).message||detail;}catch(e){}
+     reject(new Error(detail));
+    }
+   };
+   xhr.onerror=()=>reject(new Error("Network error during upload."));
+   xhr.onabort=()=>reject(new Error("Upload cancelled."));
+   xhr.send(file);
+  });
 
- const {data:urlData}=db.storage.from("ebridge-files").getPublicUrl(path);
- const {error:insertError}=await db.from("content").insert({
-  user_id:currentUser.id,
-  title:title,
-  description:description,
-  content_type:type,
-  file_url:urlData.publicUrl
- });
+  const {data:urlData}=db.storage.from("ebridge-files").getPublicUrl(path);
+  const {error:insertError}=await db.from("content").insert({
+   user_id:currentUser.id,title,description,content_type:type,file_url:urlData.publicUrl
+  });
+  if(insertError)throw new Error("File uploaded, but content could not be saved: "+insertError.message);
 
- if(insertError){message("File uploaded but database save failed: "+insertError.message,"error");return;}
-
- document.getElementById("uploadTitle").value="";
- document.getElementById("uploadDescription").value="";
- document.getElementById("uploadFile").value="";
- message("Content uploaded successfully.");
- await loadContent();
+  document.getElementById("uploadTitle").value="";
+  document.getElementById("uploadDescription").value="";
+  document.getElementById("uploadFile").value="";
+  message("Content uploaded successfully.");
+  setProgress(100,"Upload successful.");
+  await loadContent();await loadMyUploads();await loadStats();
+ }catch(e){
+  message("Upload failed: "+e.message,"error");
+  setProgress(0,"Upload failed.");
+ }finally{
+  btn.disabled=false;
+ }
+}
+function setProgress(percent,text){
+ document.getElementById("uploadProgressBar").style.width=percent+"%";
+ document.getElementById("uploadProgressText").textContent=text;
 }
 
 function withdrawalFee(amount){
- if(amount===1.5)return 50;
+ if(Math.abs(amount-1.5)<0.000001)return 50;
  if(amount<4)return 100;
  return 150;
 }
-
 async function requestWithdrawal(){
  const amount=Number(document.getElementById("withdrawAmount").value);
  const phone=document.getElementById("withdrawPhone").value.trim();
-
- if(!Number.isFinite(amount)||amount<1.5){
-  message("Minimum withdrawal is $1.50.","error");
-  return;
- }
- if(amount>balance){
-  message("Your balance is insufficient.","error");
-  return;
- }
- if(!phone){message("Enter your MTN phone number.","error");return;}
-
+ if(!Number.isFinite(amount)||amount<1.5){message("Minimum withdrawal is $1.50.","error");return;}
+ if(amount>balance){message("Your balance is insufficient.","error");return;}
+ if(!/^(2507[2389][0-9]{7}|07[2389][0-9]{7})$/.test(phone)){message("Enter a valid Rwanda MTN number.","error");return;}
  const fee=withdrawalFee(amount);
  if(!confirm("Request $"+amount.toFixed(2)+" withdrawal? Fee: "+fee+" RWF. Status: Pending."))return;
-
- const {data,error}=await db.rpc("request_withdrawal",{
-  requested_amount:amount,
-  mtn_phone:phone
- });
-
- if(error){message(error.message,"error");return;}
- if(data!==true){message("Withdrawal request was not completed.","error");return;}
-
- message("Withdrawal request submitted. Status: Pending.");
- document.getElementById("withdrawAmount").value="";
- await loadBalance();
- await loadHistory();
+ const btn=document.getElementById("withdrawBtn");btn.disabled=true;
+ try{
+  const {data,error}=await db.rpc("request_withdrawal",{requested_amount:amount,mtn_phone:phone});
+  if(error)throw error;
+  if(data!==true)throw new Error("Withdrawal request was not completed.");
+  message("Withdrawal request submitted. Macumu will review it.");
+  document.getElementById("withdrawAmount").value="";
+  await loadBalance();await loadHistory();
+ }catch(e){message(e.message,"error");}
+ finally{btn.disabled=false;}
 }
 
 async function loadHistory(){
  const box=document.getElementById("withdrawalHistory");
- const {data,error}=await db.from("withdrawals")
-  .select("id,amount,method,phone,fee_rwf,status,created_at")
-  .order("created_at",{ascending:false});
-
+ const {data,error}=await db.from("withdrawals").select("id,amount,method,phone,fee_rwf,status,created_at").order("created_at",{ascending:false});
  if(error){box.textContent="Could not load history: "+error.message;return;}
  box.innerHTML="";
- if(!data||data.length===0){box.textContent="No withdrawal requests yet.";return;}
-
+ if(!data?.length){box.textContent="No withdrawal requests yet.";return;}
  data.forEach(item=>{
-  const div=document.createElement("div");
-  div.className="content-item";
-  div.textContent="$"+Number(item.amount).toFixed(2)+" | "+
-   item.method+" | "+item.phone+" | Fee: "+item.fee_rwf+
-   " RWF | "+item.status+" | "+new Date(item.created_at).toLocaleString();
-  box.append(div);
+  const div=document.createElement("div");div.className="content-item";
+  const status=(item.status||"Pending").toLowerCase();
+  div.innerHTML="";
+  const line=document.createElement("p");
+  line.textContent="$"+Number(item.amount).toFixed(2)+" | "+(item.method||"MTN MoMo")+" | "+(item.phone||"")+" | Fee: "+(item.fee_rwf??0)+" RWF";
+  const s=document.createElement("b");s.textContent="Status: "+(item.status||"Pending");
+  s.className=status==="paid"?"status-paid":status==="rejected"?"status-rejected":"status-pending";
+  const date=document.createElement("p");date.className="small";date.textContent=item.created_at?new Date(item.created_at).toLocaleString():"";
+  div.append(line,s,date);box.append(div);
+ });
+}
+
+async function loadOwnerRequests(){
+ if(!isOwner)return;
+ const box=document.getElementById("ownerWithdrawals");
+ box.textContent="Loading withdrawal requests...";
+ const {data,error}=await db.from("withdrawals").select("id,amount,method,phone,fee_rwf,status,created_at").order("created_at",{ascending:false});
+ if(error){box.textContent="Could not load requests: "+error.message;return;}
+ document.getElementById("ownerRequests").textContent=data?.length||0;
+ box.innerHTML="";
+ if(!data?.length){box.textContent="No withdrawal requests yet.";return;}
+ data.forEach(item=>{
+  const div=document.createElement("div");div.className="content-item";
+  const title=document.createElement("h3");title.textContent="$"+Number(item.amount).toFixed(2)+" withdrawal";
+  const details=document.createElement("p");
+  details.textContent="MTN MoMo: "+(item.phone||"Not provided")+" | Fee: "+(item.fee_rwf??0)+" RWF";
+  const status=document.createElement("p");status.textContent="Status: "+(item.status||"Pending");
+  const date=document.createElement("p");date.className="small";date.textContent=item.created_at?new Date(item.created_at).toLocaleString():"";
+  div.append(title,details,status,date);
+  const actions=document.createElement("div");actions.className="actions";
+  const current=(item.status||"").toLowerCase();
+  if(current==="pending"){
+   const approve=document.createElement("button");approve.textContent="Approve";
+   approve.onclick=()=>updateWithdrawal(item.id,"Approved");
+   actions.append(approve);
+  }
+  if(current==="pending"||current==="approved"){
+   const paid=document.createElement("button");paid.textContent="Mark as Paid";
+   paid.onclick=()=>{
+    if(confirm("Have you already sent $"+Number(item.amount).toFixed(2)+" to "+item.phone+" through MTN MoMo? Only confirm after sending the money.")){
+     updateWithdrawal(item.id,"Paid");
+    }
+   };
+   actions.append(paid);
+  }
+  div.append(actions);box.append(div);
+ });
+}
+
+async function updateWithdrawal(id,status){
+ if(!isOwner){message("Not authorized.","error");return;}
+ const {error}=await db.from("withdrawals").update({status}).eq("id",id);
+ if(error){message("Could not update request: "+error.message,"error");return;}
+ message("Withdrawal status updated to "+status+".");
+ await loadOwnerRequests();await loadHistory();
+}
+
+async function loadJobs(){
+ const box=document.getElementById("jobsList");
+ const {data,error}=await db.from("jobs").select("*").order("created_at",{ascending:false}).limit(50);
+ if(error){box.textContent="Jobs are not available yet: "+error.message;return;}
+ box.innerHTML="";
+ if(!data?.length){box.textContent="No jobs posted yet.";return;}
+ data.forEach(item=>{
+  const div=document.createElement("div");div.className="content-item";
+  const h=document.createElement("h3");h.textContent=item.title||item.job_title||"Job opportunity";
+  const p=document.createElement("p");p.textContent=item.description||"";
+  div.append(h,p);box.append(div);
+ });
+}
+async function loadMarket(){
+ const box=document.getElementById("marketList");
+ const {data,error}=await db.from("marketplace").select("*").order("created_at",{ascending:false}).limit(50);
+ if(error){box.textContent="Marketplace is not available yet: "+error.message;return;}
+ box.innerHTML="";
+ if(!data?.length){box.textContent="No marketplace listings yet.";return;}
+ data.forEach(item=>{
+  const div=document.createElement("div");div.className="content-item";
+  const h=document.createElement("h3");h.textContent=item.title||item.name||"Marketplace item";
+  const p=document.createElement("p");p.textContent=item.description||"";
+  const price=document.createElement("p");price.textContent=item.price!=null?"Price: "+item.price:"";
+  div.append(h,p,price);box.append(div);
  });
 }
 
 document.getElementById("withdrawAmount").addEventListener("input",e=>{
  const amount=Number(e.target.value);
- document.getElementById("feeInfo").textContent=
-  amount>=1.5?"Estimated fee: "+withdrawalFee(amount)+" RWF":"Minimum withdrawal is $1.50";
+ document.getElementById("feeInfo").textContent=amount>=1.5?"Estimated fee: "+withdrawalFee(amount)+" RWF":"Minimum withdrawal is $1.50";
 });
 
 db.auth.onAuthStateChange((event,session)=>{
- if(session&&session.user){
-  currentUser=session.user;
-  setTimeout(()=>startApp(),0);
- }else if(event==="SIGNED_OUT"){
-  currentUser=null;
-  appStarted=false;
- }
+ if(session?.user){currentUser=session.user;setTimeout(()=>startApp(),0);}
+ else if(event==="SIGNED_OUT"){currentUser=null;appStarted=false;}
 });
-
-db.auth.getSession().then(async({data,error})=>{
- if(error){
-  message("Could not check login: "+error.message,"error");
-  return;
- }
- if(data.session){
-  currentUser=data.session.user;
-  await startApp();
- }
+db.auth.getSession().then(({data,error})=>{
+ if(error){message("Could not check login: "+error.message,"error");return;}
+ if(data.session){currentUser=data.session.user;startApp();}
 });
 </script>
 </body>
