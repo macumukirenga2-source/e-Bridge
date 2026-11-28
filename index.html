@@ -269,5 +269,18 @@
   <div class="owner">Macumu — Owner</div>
 </footer>
 
-</body>
+</body><!-- Supabase Library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- E-Bridge Supabase Connection -->
+<script>
+const SUPABASE_URL = "https://vumudqcjzsefqdlfbheh.supabase.co";
+
+const SUPABASE_ANON_KEY = "sb_publishable_t33jJ64-9MhnK8rXOgTs1Q_7_l7v87W";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+</script>
 </html>
