@@ -12,7 +12,7 @@
 body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#18243a}
 header{background:var(--navy);color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .logo{font-size:23px;font-weight:bold;color:var(--gold)}
-button{border:0;border-radius:8px;padding:11px 15px;background:var(--gold);font-weight:bold;cursor:pointer}
+button{border:0;border-radius:8px;padding:12px 16px;background:var(--gold);font-weight:bold;cursor:pointer}
 input,textarea,select{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #d8deea;border-radius:8px;font-size:15px}
 .container{max-width:1100px;margin:20px auto;padding:0 15px}
 .panel,.card{background:white;padding:18px;border-radius:13px;margin-bottom:16px;box-shadow:0 2px 10px #101d3810}
@@ -31,6 +31,9 @@ nav button.active{background:var(--gold)}
 .error{background:#ffe8e8;color:#a21d1d}
 a{color:#1264bb}
 footer{text-align:center;padding:25px;color:#68748a}
+.google-btn{background:white;border:1px solid #ddd;color:#222;width:100%;max-width:360px;display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto;font-size:16px}
+.google-icon{font-size:21px;font-weight:bold;color:#4285F4}
+.auth{text-align:center;padding:35px 18px}
 </style>
 </head>
 <body>
@@ -44,28 +47,17 @@ footer{text-align:center;padding:25px;color:#68748a}
 <div class="container">
 <div id="message"></div>
 
-<section id="authSection" class="panel">
-<h2>Welcome to E-Bridge</h2>
+<section id="authSection" class="panel auth">
+<h1>Welcome to E-Bridge</h1>
 <p>Earn, learn and connect with people.</p>
-<div class="grid">
-<div>
-<h3>Create Account</h3>
-<label>Phone Number</label>
-<input id="signupPhone" placeholder="07XXXXXXXX">
-<label>Password</label>
-<input id="signupPassword" type="password" minlength="6" placeholder="At least 6 characters">
-<button onclick="signup()">Create Account</button>
-</div>
-<div>
-<h3>Sign In</h3>
-<label>Phone Number</label>
-<input id="loginPhone" placeholder="07XXXXXXXX">
-<label>Password</label>
-<input id="loginPassword" type="password" placeholder="Your password">
-<button onclick="login()">Sign In</button>
-</div>
-</div>
-<p class="small">Use your Rwanda phone number. Keep your password private.</p>
+<p>Join E-Bridge using your Google account.</p>
+
+<button class="google-btn" id="googleBtn" onclick="googleLogin()">
+<span class="google-icon">G</span>
+Continue with Google
+</button>
+
+<p class="small">Secure sign-in with your Google account.</p>
 </section>
 
 <section id="appSection" class="hidden">
@@ -89,6 +81,7 @@ footer{text-align:center;padding:25px;color:#68748a}
 <h3>Welcome to E-Bridge</h3>
 <p>Share knowledge, read content, discover opportunities and earn rewards.</p>
 <p>Both creators and readers can earn eligible rewards.</p>
+<p id="userEmail" class="small"></p>
 <a href="https://chat.whatsapp.com/DyxwvGjP8D61uJltYZaAJq" target="_blank" rel="noopener">Join E-Bridge WhatsApp Community</a>
 <br><br>
 <a href="https://wa.me/250793838345" target="_blank" rel="noopener">Contact E-Bridge on WhatsApp</a>
@@ -176,6 +169,7 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null;
 let balance=0;
+let appStarted=false;
 const recordedActivities=new Set();
 
 function message(text,type="success"){
@@ -186,61 +180,49 @@ function message(text,type="success"){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function phoneEmail(phone){
- let digits=phone.replace(/\D/g,"");
- if(digits.startsWith("0"))digits="250"+digits.substring(1);
- return digits+"@ebridge.local";
-}
+async function googleLogin(){
+ const btn=document.getElementById("googleBtn");
+ btn.disabled=true;
+ btn.textContent="Connecting to Google...";
 
-async function signup(){
- const phone=document.getElementById("signupPhone").value.trim();
- const password=document.getElementById("signupPassword").value;
- if(!phone||password.length<6){
-  message("Enter your phone number and a password of at least 6 characters.","error");
-  return;
- }
- const {data,error}=await db.auth.signUp({
-  email:phoneEmail(phone),
-  password:password
- });
- if(error){message(error.message,"error");return;}
- if(data.session){
-  currentUser=data.user;
-  await startApp();
-  message("Your account has been created.");
- }else{
-  message("Account created. Email confirmation may be required. Check Supabase Auth settings.");
- }
-}
+ const redirectUrl=window.location.origin+window.location.pathname;
 
-async function login(){
- const phone=document.getElementById("loginPhone").value.trim();
- const password=document.getElementById("loginPassword").value;
- if(!phone||!password){message("Enter phone number and password.","error");return;}
- const {data,error}=await db.auth.signInWithPassword({
-  email:phoneEmail(phone),
-  password:password
+ const {error}=await db.auth.signInWithOAuth({
+  provider:"google",
+  options:{
+   redirectTo:redirectUrl
+  }
  });
- if(error){message(error.message,"error");return;}
- currentUser=data.user;
- await startApp();
- message("Welcome back to E-Bridge.");
+
+ if(error){
+  message("Google Login failed: "+error.message,"error");
+  btn.disabled=false;
+  btn.innerHTML='<span class="google-icon">G</span> Continue with Google';
+ }
 }
 
 async function logout(){
  await db.auth.signOut();
  currentUser=null;
+ appStarted=false;
  document.getElementById("appSection").classList.add("hidden");
  document.getElementById("authSection").classList.remove("hidden");
  document.getElementById("logoutBtn").classList.add("hidden");
  document.getElementById("accountLabel").textContent="Earn • Learn • Connect";
+ document.getElementById("googleBtn").disabled=false;
+ document.getElementById("googleBtn").innerHTML='<span class="google-icon">G</span> Continue with Google';
 }
 
 async function startApp(){
+ if(!currentUser||appStarted)return;
+ appStarted=true;
+
  document.getElementById("authSection").classList.add("hidden");
  document.getElementById("appSection").classList.remove("hidden");
  document.getElementById("logoutBtn").classList.remove("hidden");
  document.getElementById("accountLabel").textContent="My E-Bridge Account";
+ document.getElementById("userEmail").textContent=currentUser.email||"Google account";
+
  await loadBalance();
  await loadContent();
  await loadHistory();
@@ -275,6 +257,7 @@ async function loadContent(){
  if(error){list.textContent="Could not load content: "+error.message;return;}
  list.innerHTML="";
  if(!data||data.length===0){list.textContent="No content uploaded yet.";return;}
+
  data.forEach(item=>{
   const div=document.createElement("div");
   div.className="content-item";
@@ -283,6 +266,7 @@ async function loadContent(){
   const desc=document.createElement("p");
   desc.textContent=item.description||"";
   div.append(title,desc);
+
   if(item.file_url){
    const url=item.file_url;
    if(/\.(mp4|webm|ogg)(\?|$)/i.test(url)){
@@ -315,10 +299,12 @@ async function recordActivity(contentId,type){
  const key=contentId+"-"+type;
  if(recordedActivities.has(key))return;
  recordedActivities.add(key);
+
  const {data,error}=await db.rpc("record_content_activity",{
   content_id_value:contentId,
   activity_type_value:type
  });
+
  if(error){
   recordedActivities.delete(key);
   console.error(error);
@@ -332,12 +318,14 @@ async function uploadContent(){
  const description=document.getElementById("uploadDescription").value.trim();
  const type=document.getElementById("uploadType").value;
  const file=document.getElementById("uploadFile").files[0];
+
  if(!title||!file){message("Enter a title and select a file.","error");return;}
  if(file.size>50*1024*1024){message("File is larger than 50 MB.","error");return;}
 
  message("Uploading file. Please wait...");
  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
  const path=currentUser.id+"/"+Date.now()+"_"+safeName;
+
  const {error:uploadError}=await db.storage.from("ebridge-files").upload(path,file);
  if(uploadError){message("Upload failed: "+uploadError.message,"error");return;}
 
@@ -349,6 +337,7 @@ async function uploadContent(){
   content_type:type,
   file_url:urlData.publicUrl
  });
+
  if(insertError){message("File uploaded but database save failed: "+insertError.message,"error");return;}
 
  document.getElementById("uploadTitle").value="";
@@ -367,6 +356,7 @@ function withdrawalFee(amount){
 async function requestWithdrawal(){
  const amount=Number(document.getElementById("withdrawAmount").value);
  const phone=document.getElementById("withdrawPhone").value.trim();
+
  if(!Number.isFinite(amount)||amount<1.5){
   message("Minimum withdrawal is $1.50.","error");
   return;
@@ -384,6 +374,7 @@ async function requestWithdrawal(){
   requested_amount:amount,
   mtn_phone:phone
  });
+
  if(error){message(error.message,"error");return;}
  if(data!==true){message("Withdrawal request was not completed.","error");return;}
 
@@ -398,9 +389,11 @@ async function loadHistory(){
  const {data,error}=await db.from("withdrawals")
   .select("id,amount,method,phone,fee_rwf,status,created_at")
   .order("created_at",{ascending:false});
+
  if(error){box.textContent="Could not load history: "+error.message;return;}
  box.innerHTML="";
  if(!data||data.length===0){box.textContent="No withdrawal requests yet.";return;}
+
  data.forEach(item=>{
   const div=document.createElement("div");
   div.className="content-item";
@@ -417,7 +410,21 @@ document.getElementById("withdrawAmount").addEventListener("input",e=>{
   amount>=1.5?"Estimated fee: "+withdrawalFee(amount)+" RWF":"Minimum withdrawal is $1.50";
 });
 
-db.auth.getSession().then(async({data})=>{
+db.auth.onAuthStateChange((event,session)=>{
+ if(session&&session.user){
+  currentUser=session.user;
+  setTimeout(()=>startApp(),0);
+ }else if(event==="SIGNED_OUT"){
+  currentUser=null;
+  appStarted=false;
+ }
+});
+
+db.auth.getSession().then(async({data,error})=>{
+ if(error){
+  message("Could not check login: "+error.message,"error");
+  return;
+ }
  if(data.session){
   currentUser=data.session.user;
   await startApp();
