@@ -1,286 +1,486 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>E-Bridge — Learn, Create, Earn & Trade</title>
-
-  <meta
-    name="description"
-    content="E-Bridge helps people learn, create, earn, buy, sell and find jobs."
-  >
-
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #f5f7fb;
-      color: #172033;
-    }
-
-    header {
-      background: #101d38;
-      color: white;
-      padding: 16px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      color: #f5a524;
-      font-size: 24px;
-      font-weight: bold;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 18px;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #101d38, #1d3970);
-      color: white;
-      padding: 70px 6%;
-      text-align: center;
-    }
-
-    .hero h1 {
-      font-size: 42px;
-      margin-bottom: 15px;
-    }
-
-    .hero span {
-      color: #f5a524;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: auto;
-      line-height: 1.7;
-      color: #e5e9f2;
-    }
-
-    .buttons {
-      margin-top: 28px;
-    }
-
-    button {
-      border: none;
-      padding: 13px 22px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: bold;
-      margin: 5px;
-    }
-
-    .primary {
-      background: #f5a524;
-      color: #101d38;
-    }
-
-    .secondary {
-      background: white;
-      color: #101d38;
-    }
-
-    .container {
-      width: 88%;
-      max-width: 1100px;
-      margin: 40px auto;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 25px;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: white;
-      padding: 25px 18px;
-      border-radius: 12px;
-      text-align: center;
-      box-shadow: 0 4px 18px rgba(0,0,0,.07);
-    }
-
-    .card h3 {
-      margin: 12px 0 8px;
-    }
-
-    .card p {
-      color: #667085;
-      line-height: 1.5;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-      margin-top: 35px;
-    }
-
-    .stat {
-      background: #101d38;
-      color: white;
-      padding: 25px;
-      border-radius: 12px;
-      text-align: center;
-    }
-
-    .stat strong {
-      display: block;
-      color: #f5a524;
-      font-size: 30px;
-    }
-
-    footer {
-      margin-top: 60px;
-      background: #101d38;
-      color: #ccd3e0;
-      text-align: center;
-      padding: 25px;
-    }
-
-    .owner {
-      color: #f5a524;
-      margin-top: 8px;
-      font-weight: bold;
-    }
-
-    @media (max-width: 700px) {
-      nav a {
-        display: none;
-      }
-
-      .hero h1 {
-        font-size: 32px;
-      }
-
-      .stats {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Bridge | Earn, Learn & Connect</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#17243a}
+header{background:#101d38;color:white;padding:17px 22px;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#ffc928;font-size:23px;font-weight:bold}
+button{cursor:pointer;border:0;border-radius:8px;padding:11px 16px;font-weight:bold}
+.primary{background:#ffc928;color:#17243a}
+.dark{background:#172b4d;color:white}
+.logout{background:#e8edf5;color:#17243a}
+.layout{display:flex;min-height:90vh}
+nav{width:215px;background:#17243a;padding:20px 12px}
+nav button{display:block;width:100%;text-align:left;margin-bottom:9px;background:transparent;color:white}
+nav button:hover,nav button.active{background:#304362}
+main{flex:1;padding:25px;min-width:0}
+.card{background:white;padding:20px;border-radius:13px;margin-bottom:18px;box-shadow:0 2px 10px #00000009}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
+.stat{font-size:25px;color:#d49b00;font-weight:bold;margin-top:8px}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #d5dce7;border-radius:7px;font-size:15px}
+textarea{min-height:85px}
+h2{margin-top:0}
+.auth{max-width:420px;margin:45px auto;padding:25px;background:white;border-radius:14px}
+.hidden{display:none!important}
+.item{border-bottom:1px solid #edf0f5;padding:13px 0}
+.item:last-child{border:0}
+.muted{color:#718096;font-size:13px}
+.tag{background:#fff3c7;color:#795600;padding:5px 9px;border-radius:20px;font-size:12px}
+a{color:#1768bd}
+footer{text-align:center;padding:20px;color:#718096}
+@media(max-width:650px){
+.layout{display:block}
+nav{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:8px}
+nav button{font-size:12px;text-align:center;padding:10px 3px;margin:0}
+main{padding:13px}
+}
+</style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">E-Bridge</div>
-
-  <nav>
-    <a href="#">Home</a>
-    <a href="#">Library</a>
-    <a href="#">Jobs</a>
-    <a href="#">Marketplace</a>
-    <a href="#">Login</a>
-  </nav>
+ <div class="logo">E-BRIDGE</div>
+ <div id="headerUser">Connect • Learn • Earn</div>
 </header>
 
-<section class="hero">
-  <h1>Welcome to <span>E-Bridge</span></h1>
+<section id="authSection" class="auth">
+ <h2 id="authTitle">Welcome to E-Bridge</h2>
+ <p class="muted">Create your account or sign in.</p>
 
-  <p>
-    Learn, create, earn, buy, sell and find opportunities
-    in one connected platform.
-  </p>
+ <div id="signupFields">
+  <label>Full Name</label>
+  <input id="fullName" placeholder="Your full name">
+ </div>
 
-  <div class="buttons">
-    <button class="primary">Create Account</button>
-    <button class="secondary">Explore E-Bridge</button>
-  </div>
+ <label>Email Address</label>
+ <input id="email" type="email" placeholder="example@email.com">
+
+ <label>Password</label>
+ <input id="password" type="password" minlength="6" placeholder="At least 6 characters">
+
+ <button class="primary" style="width:100%" id="authButton" onclick="authenticate()">Create Account</button>
+
+ <p style="text-align:center">
+  <span id="switchText">Already have an account?</span>
+  <a href="#" onclick="switchAuth();return false" id="switchLink">Login</a>
+ </p>
+ <p id="authMessage" class="muted"></p>
 </section>
 
-<main class="container">
+<div id="appSection" class="layout hidden">
+ <nav>
+  <button class="active" onclick="showPage('home',this)">🏠 Home</button>
+  <button onclick="showPage('dashboard',this)">📊 Dashboard</button>
+  <button onclick="showPage('content',this)">📚 Content</button>
+  <button onclick="showPage('jobs',this)">💼 Jobs</button>
+  <button onclick="showPage('market',this)">🛒 Marketplace</button>
+  <button onclick="showPage('wallet',this)">💰 Wallet</button>
+  <button onclick="showPage('profile',this)">👤 Profile</button>
+  <button onclick="logout()" class="logout">Logout</button>
+ </nav>
 
-  <div class="section-title">
-    <h2>What can you do on E-Bridge?</h2>
-  </div>
+ <main>
+  <section id="home" class="page">
+   <div class="card">
+    <h1>Welcome to E-Bridge</h1>
+    <p>Learn, share knowledge, find jobs, sell products and connect with people worldwide.</p>
+    <span class="tag">Your opportunities start here</span>
+   </div>
+   <div class="grid">
+    <div class="card"><h3>📚 Content</h3><p>Read and share learning materials.</p><button class="primary" onclick="showPage('content')">Explore</button></div>
+    <div class="card"><h3>💼 Jobs</h3><p>Find and publish job opportunities.</p><button class="primary" onclick="showPage('jobs')">Explore</button></div>
+    <div class="card"><h3>🛒 Marketplace</h3><p>Buy and sell products.</p><button class="primary" onclick="showPage('market')">Explore</button></div>
+   </div>
+  </section>
 
-  <div class="features">
+  <section id="dashboard" class="page hidden">
+   <h2>User Dashboard</h2>
+   <div class="grid">
+    <div class="card">My Content<div class="stat" id="myContent">0</div></div>
+    <div class="card">My Jobs<div class="stat" id="myJobs">0</div></div>
+    <div class="card">My Products<div class="stat" id="myProducts">0</div></div>
+   </div>
+   <div class="card">
+    <h3>My Account</h3>
+    <p id="dashboardEmail"></p>
+    <p id="dashboardName"></p>
+   </div>
+  </section>
 
-    <div class="card">
-      <div style="font-size:35px;">📚</div>
-      <h3>Books</h3>
-      <p>Read and share useful educational content.</p>
-    </div>
+  <section id="content" class="page hidden">
+   <h2>📚 Learning Content</h2>
+   <div class="card">
+    <h3>Publish Content</h3>
+    <input id="contentTitle" placeholder="Content title">
+    <select id="contentType">
+     <option value="Book">Book</option>
+     <option value="Video">Video</option>
+     <option value="Exam">Exam</option>
+     <option value="Notes">Notes</option>
+     <option value="Story">Story</option>
+     <option value="Other">Other</option>
+    </select>
+    <textarea id="contentDescription" placeholder="Describe your content"></textarea>
+    <input id="contentURL" placeholder="File or video URL (optional)">
+    <button class="primary" onclick="publishContent()">Publish</button>
+   </div>
+   <div class="card"><h3>Available Content</h3><div id="contentList">Loading...</div></div>
+  </section>
 
-    <div class="card">
-      <div style="font-size:35px;">🎥</div>
-      <h3>Videos</h3>
-      <p>Watch and publish educational and useful videos.</p>
-    </div>
+  <section id="jobs" class="page hidden">
+   <h2>💼 Jobs</h2>
+   <div class="card">
+    <h3>Post a Job</h3>
+    <input id="jobTitle" placeholder="Job title">
+    <input id="jobLocation" placeholder="Location / Country">
+    <textarea id="jobDescription" placeholder="Job description"></textarea>
+    <button class="primary" onclick="publishJob()">Publish Job</button>
+   </div>
+   <div class="card"><h3>Available Jobs</h3><div id="jobList">Loading...</div></div>
+  </section>
 
-    <div class="card">
-      <div style="font-size:35px;">📝</div>
-      <h3>Exams & Notes</h3>
-      <p>Access exams, notes and learning materials.</p>
-    </div>
+  <section id="market" class="page hidden">
+   <h2>🛒 Marketplace</h2>
+   <div class="card">
+    <h3>Sell a Product</h3>
+    <input id="productTitle" placeholder="Product name">
+    <textarea id="productDescription" placeholder="Product description"></textarea>
+    <input id="productPrice" type="number" min="0" placeholder="Price">
+    <select id="productCurrency">
+     <option value="USD">USD ($)</option>
+     <option value="RWF">RWF (FRw)</option>
+    </select>
+    <button class="primary" onclick="publishProduct()">List Product</button>
+   </div>
+   <div class="card"><h3>Products for Sale</h3><div id="marketList">Loading...</div></div>
+  </section>
 
-    <div class="card">
-      <div style="font-size:35px;">💼</div>
-      <h3>Jobs</h3>
-      <p>Find jobs or publish opportunities.</p>
-    </div>
+  <section id="wallet" class="page hidden">
+   <h2>💰 My Wallet</h2>
+   <div class="card">
+    <h3>Rewards Wallet</h3>
+    <div class="stat">$0.00</div>
+    <p class="muted">Wallet and withdrawal system are awaiting their database tables and payment integration.</p>
+    <p>Minimum withdrawal target: $1.50</p>
+    <p>MTN MoMo and international payment options will be integrated after the wallet system is built.</p>
+   </div>
+  </section>
 
-    <div class="card">
-      <div style="font-size:35px;">🛒</div>
-      <h3>Marketplace</h3>
-      <p>Buy and sell products or services.</p>
-    </div>
+  <section id="profile" class="page hidden">
+   <h2>👤 My Profile</h2>
+   <div class="card">
+    <p id="profileEmail"></p>
+    <label>Full Name</label>
+    <input id="profileName" placeholder="Full name">
+    <label>Country</label>
+    <input id="profileCountry" placeholder="Country">
+    <label>Phone (optional)</label>
+    <input id="profilePhone" placeholder="Phone number">
+    <button class="primary" onclick="saveProfile()">Save Profile</button>
+   </div>
+  </section>
 
-    <div class="card">
-      <div style="font-size:35px;">💰</div>
-      <h3>Rewards</h3>
-      <p>Earn rewards from eligible activities.</p>
-    </div>
+  <p id="appMessage" class="muted"></p>
+ </main>
+</div>
 
-  </div>
+<footer>E-Bridge © 2026 | Connect • Learn • Earn</footer>
 
-  <div class="stats">
-    <div class="stat">
-      <strong id="visitors">0</strong>
-      Visitors
-    </div>
-
-    <div class="stat">
-      <strong id="users">0</strong>
-      Registered Users
-    </div>
-  </div>
-
-</main>
-
-<footer>
-  <div>© 2026 E-Bridge</div>
-  <div class="owner">Macumu — Owner</div>
-</footer>
-
-</body><!-- Supabase Library -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<!-- E-Bridge Supabase Connection -->
 <script>
+// SUPABASE CONNECTION
 const SUPABASE_URL = "https://vumudqcjzsefqdlfbheh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_t33jJ64-9MhnK8rXOgTs1Q_7_l7v87W";
 
-const SUPABASE_ANON_KEY = "sb_publishable_t33jJ64-9MhnK8rXOgTs1Q_7_l7v87W";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const supabase = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
-);
+let currentUser = null;
+let isSignup = true;
+
+function message(text){
+ document.getElementById("appMessage").textContent=text;
+}
+function authMessage(text){
+ document.getElementById("authMessage").textContent=text;
+}
+
+function switchAuth(){
+ isSignup=!isSignup;
+ document.getElementById("signupFields").classList.toggle("hidden",!isSignup);
+ document.getElementById("authTitle").textContent=isSignup?"Create E-Bridge Account":"Login to E-Bridge";
+ document.getElementById("authButton").textContent=isSignup?"Create Account":"Login";
+ document.getElementById("switchText").textContent=isSignup?"Already have an account?":"New to E-Bridge?";
+ document.getElementById("switchLink").textContent=isSignup?"Login":"Create Account";
+ authMessage("");
+}
+
+async function authenticate(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const name=document.getElementById("fullName").value.trim();
+
+ if(!email || !password){
+  authMessage("Enter your email and password.");
+  return;
+ }
+ if(password.length<6){
+  authMessage("Password must have at least 6 characters.");
+  return;
+ }
+ if(isSignup && !name){
+  authMessage("Enter your full name.");
+  return;
+ }
+
+ document.getElementById("authButton").disabled=true;
+ authMessage("Please wait...");
+
+ try{
+  if(isSignup){
+   const {data,error}=await db.auth.signUp({
+    email,password,
+    options:{data:{full_name:name}}
+   });
+   if(error) throw error;
+
+   if(data.session){
+    currentUser=data.user;
+    await ensureProfile(name);
+    await enterApp();
+   }else{
+    authMessage("Account created. Check your email if confirmation is required, then log in.");
+   }
+  }else{
+   const {data,error}=await db.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   currentUser=data.user;
+   await ensureProfile();
+   await enterApp();
+  }
+ }catch(error){
+  authMessage(error.message);
+ }finally{
+  document.getElementById("authButton").disabled=false;
+ }
+}
+
+async function ensureProfile(name=""){
+ if(!currentUser) return;
+
+ const {data,error}=await db.from("profiles")
+  .select("id")
+  .eq("id",currentUser.id)
+  .maybeSingle();
+
+ if(error) throw error;
+
+ if(!data){
+  const fullName=name || currentUser.user_metadata?.full_name || currentUser.email.split("@")[0];
+  const {error:insertError}=await db.from("profiles").insert({
+   id:currentUser.id,
+   full_name:fullName
+  });
+  if(insertError) throw insertError;
+ }
+}
+
+async function enterApp(){
+ document.getElementById("authSection").classList.add("hidden");
+ document.getElementById("appSection").classList.remove("hidden");
+ document.getElementById("headerUser").textContent=currentUser.email;
+ await loadProfile();
+ await refreshData();
+ showPage("home");
+}
+
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;
+ document.getElementById("appSection").classList.add("hidden");
+ document.getElementById("authSection").classList.remove("hidden");
+ document.getElementById("email").value="";
+ document.getElementById("password").value="";
+}
+
+function showPage(page,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ document.getElementById(page).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(button) button.classList.add("active");
+}
+
+function esc(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+async function publishContent(){
+ const title=document.getElementById("contentTitle").value.trim();
+ const description=document.getElementById("contentDescription").value.trim();
+ const content_type=document.getElementById("contentType").value;
+ const file_url=document.getElementById("contentURL").value.trim();
+
+ if(!title){message("Enter a content title.");return;}
+
+ const {error}=await db.from("content").insert({
+  user_id:currentUser.id,title,description,content_type,file_url:file_url||null
+ });
+ if(error){message(error.message);return;}
+
+ document.getElementById("contentTitle").value="";
+ document.getElementById("contentDescription").value="";
+ document.getElementById("contentURL").value="";
+ message("Content published successfully!");
+ await refreshData();
+}
+
+async function publishJob(){
+ const title=document.getElementById("jobTitle").value.trim();
+ const location=document.getElementById("jobLocation").value.trim();
+ const description=document.getElementById("jobDescription").value.trim();
+
+ if(!title){message("Enter a job title.");return;}
+
+ const {error}=await db.from("jobs").insert({
+  user_id:currentUser.id,title,location,description
+ });
+ if(error){message(error.message);return;}
+
+ document.getElementById("jobTitle").value="";
+ document.getElementById("jobLocation").value="";
+ document.getElementById("jobDescription").value="";
+ message("Job published successfully!");
+ await refreshData();
+}
+
+async function publishProduct(){
+ const title=document.getElementById("productTitle").value.trim();
+ const description=document.getElementById("productDescription").value.trim();
+ const price=document.getElementById("productPrice").value;
+ const currency=document.getElementById("productCurrency").value;
+
+ if(!title || price==="" || Number(price)<0){
+  message("Enter a product name and valid price.");
+  return;
+ }
+
+ const {error}=await db.from("marketplace").insert({
+  user_id:currentUser.id,title,description,
+  price:Number(price),currency
+ });
+ if(error){message(error.message);return;}
+
+ document.getElementById("productTitle").value="";
+ document.getElementById("productDescription").value="";
+ document.getElementById("productPrice").value="";
+ message("Product listed successfully!");
+ await refreshData();
+}
+
+async function loadProfile(){
+ const {data,error}=await db.from("profiles")
+  .select("*").eq("id",currentUser.id).maybeSingle();
+
+ if(error){message(error.message);return;}
+ if(!data)return;
+
+ document.getElementById("dashboardEmail").textContent="Email: "+currentUser.email;
+ document.getElementById("dashboardName").textContent="Name: "+(data.full_name||"");
+ document.getElementById("profileEmail").textContent="Email: "+currentUser.email;
+ document.getElementById("profileName").value=data.full_name||"";
+ document.getElementById("profileCountry").value=data.country||"";
+ document.getElementById("profilePhone").value=data.phone||"";
+}
+
+async function saveProfile(){
+ const full_name=document.getElementById("profileName").value.trim();
+ const country=document.getElementById("profileCountry").value.trim();
+ const phone=document.getElementById("profilePhone").value.trim();
+
+ if(!full_name){message("Enter your name.");return;}
+
+ const {error}=await db.from("profiles").update({
+  full_name,country:country||null,phone:phone||null
+ }).eq("id",currentUser.id);
+
+ if(error){message(error.message);return;}
+ message("Profile updated successfully!");
+ await loadProfile();
+}
+
+async function refreshData(){
+ const [contents,jobs,products]=await Promise.all([
+  db.from("content").select("*").order("created_at",{ascending:false}),
+  db.from("jobs").select("*").order("created_at",{ascending:false}),
+  db.from("marketplace").select("*").order("created_at",{ascending:false})
+ ]);
+
+ if(contents.error || jobs.error || products.error){
+  message("Could not load some data. Check your database policies.");
+  return;
+ }
+
+ document.getElementById("contentList").innerHTML=
+  contents.data.map(x=>`
+   <div class="item">
+    <b>${esc(x.title)}</b> <span class="tag">${esc(x.content_type)}</span>
+    <p>${esc(x.description)}</p>
+    ${x.file_url?`<a href="${esc(x.file_url)}" target="_blank" rel="noopener">Open Content</a>`:""}
+   </div>`).join("") || "No content published yet.";
+
+ document.getElementById("jobList").innerHTML=
+  jobs.data.map(x=>`
+   <div class="item">
+    <b>${esc(x.title)}</b>
+    <p>${esc(x.description)}</p>
+    <span class="muted">${esc(x.location)}</span>
+   </div>`).join("") || "No jobs available.";
+
+ document.getElementById("marketList").innerHTML=
+  products.data.map(x=>`
+   <div class="item">
+    <b>${esc(x.title)}</b>
+    <p>${esc(x.description)}</p>
+    <b>${Number(x.price||0).toFixed(2)} ${esc(x.currency)}</b>
+   </div>`).join("") || "No products listed.";
+
+ document.getElementById("myContent").textContent=
+  contents.data.filter(x=>x.user_id===currentUser.id).length;
+ document.getElementById("myJobs").textContent=
+  jobs.data.filter(x=>x.user_id===currentUser.id).length;
+ document.getElementById("myProducts").textContent=
+  products.data.filter(x=>x.user_id===currentUser.id).length;
+}
+
+db.auth.onAuthStateChange(async(event,session)=>{
+ if(session?.user && !currentUser){
+  currentUser=session.user;
+  setTimeout(async()=>{
+   try{
+    await ensureProfile();
+    await enterApp();
+   }catch(e){message(e.message);}
+  },0);
+ }
+});
+
+(async()=>{
+ const {data}=await db.auth.getSession();
+ if(data.session){
+  currentUser=data.session.user;
+  try{
+   await ensureProfile();
+   await enterApp();
+  }catch(e){message(e.message);}
+ }
+})();
 </script>
+</body>
 </html>
+      
