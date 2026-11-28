@@ -1,2410 +1,428 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>E-Bridge | Earn, Learn & Connect</title>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-*{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  background:#f4f7fb;
-  color:#172033;
-}
-
-button,input,textarea,select{
-  font-family:inherit;
-}
-
-button{
-  cursor:pointer;
-}
-
-:root{
-  --navy:#101d38;
-  --navy2:#16284d;
-  --gold:#f5c542;
-  --white:#ffffff;
-  --green:#19a974;
-  --red:#e74c3c;
-  --gray:#6b7280;
-}
-
-/* SIDEBAR */
-
-.sidebar{
-  position:fixed;
-  left:0;
-  top:0;
-  width:245px;
-  height:100vh;
-  background:var(--navy);
-  color:white;
-  padding:20px 15px;
-  z-index:1000;
-  overflow-y:auto;
-}
-
-.logo{
-  font-size:25px;
-  font-weight:bold;
-  color:var(--gold);
-  margin-bottom:5px;
-}
-
-.logo span{
-  color:white;
-}
-
-.tagline{
-  font-size:11px;
-  color:#cbd5e1;
-  margin-bottom:25px;
-}
-
-.nav-item{
-  display:block;
-  width:100%;
-  border:0;
-  background:transparent;
-  color:#e5e7eb;
-  padding:13px 12px;
-  text-align:left;
-  border-radius:9px;
-  margin-bottom:5px;
-  font-size:14px;
-}
-
-.nav-item:hover,
-.nav-item.active{
-  background:var(--navy2);
-  color:var(--gold);
-}
-
-.join-box{
-  margin-top:25px;
-  padding:15px;
-  background:#16284d;
-  border-radius:12px;
-  font-size:12px;
-}
-
-.join-box strong{
-  display:block;
-  color:var(--gold);
-  margin-bottom:7px;
-}
-
-.whatsapp{
-  display:block;
-  margin-top:10px;
-  background:#20b958;
-  color:white;
-  text-decoration:none;
-  padding:10px;
-  border-radius:8px;
-  text-align:center;
-  font-weight:bold;
-}
-
-/* MAIN */
-
-.main{
-  margin-left:245px;
-  min-height:100vh;
-}
-
-.topbar{
-  height:65px;
-  background:white;
-  border-bottom:1px solid #e5e7eb;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 25px;
-  position:sticky;
-  top:0;
-  z-index:500;
-}
-
-.menu-btn{
-  display:none;
-  background:var(--navy);
-  color:white;
-  border:0;
-  padding:10px 13px;
-  border-radius:8px;
-}
-
-.lang{
-  border:1px solid #ddd;
-  padding:8px;
-  border-radius:7px;
-  background:white;
-}
-
-.container{
-  padding:25px;
-}
-
-.page{
-  display:none;
-}
-
-.page.active{
-  display:block;
-}
-
-/* HERO */
-
-.hero{
-  background:linear-gradient(135deg,#101d38,#1d376b);
-  color:white;
-  padding:35px;
-  border-radius:18px;
-  margin-bottom:25px;
-}
-
-.hero h1{
-  font-size:32px;
-  margin-bottom:10px;
-}
-
-.hero p{
-  color:#dbe5f5;
-  max-width:700px;
-  line-height:1.6;
-}
-
-.hero-buttons{
-  margin-top:20px;
-  display:flex;
-  gap:10px;
-  flex-wrap:wrap;
-}
-
-.btn{
-  border:0;
-  border-radius:8px;
-  padding:11px 17px;
-  font-weight:bold;
-}
-
-.btn-gold{
-  background:var(--gold);
-  color:#101d38;
-}
-
-.btn-dark{
-  background:#243d70;
-  color:white;
-}
-
-.btn-green{
-  background:var(--green);
-  color:white;
-}
-
-.btn-red{
-  background:var(--red);
-  color:white;
-}
-
-/* CARDS */
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
-}
-
-.card{
-  background:white;
-  border-radius:14px;
-  padding:20px;
-  box-shadow:0 3px 15px rgba(0,0,0,.05);
-  border:1px solid #edf0f5;
-}
-
-.card h3{
-  margin-bottom:7px;
-}
-
-.card p{
-  color:var(--gray);
-  font-size:13px;
-  line-height:1.5;
-}
-
-.stat{
-  font-size:25px;
-  font-weight:bold;
-  margin:10px 0;
-  color:var(--navy);
-}
-
-.section-title{
-  margin:28px 0 15px;
-}
-
-.content-grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-}
-
-.content-card{
-  background:white;
-  border-radius:14px;
-  overflow:hidden;
-  border:1px solid #e8ebf0;
-}
-
-.content-img{
-  height:140px;
-  background:linear-gradient(135deg,#101d38,#2f4d88);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:var(--gold);
-  font-size:35px;
-}
-
-.content-body{
-  padding:15px;
-}
-
-.content-body h3{
-  margin-bottom:7px;
-}
-
-.content-body p{
-  color:var(--gray);
-  font-size:13px;
-  margin-bottom:12px;
-}
-
-/* REWARD */
-
-.reward-box{
-  background:linear-gradient(135deg,#101d38,#1e3768);
-  color:white;
-  border-radius:16px;
-  padding:25px;
-  margin-bottom:20px;
-}
-
-.balance{
-  font-size:36px;
-  font-weight:bold;
-  color:var(--gold);
-  margin:10px 0;
-}
-
-.small{
-  font-size:12px;
-  color:#cbd5e1;
-}
-
-.reward-info{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-  margin-top:15px;
-}
-
-.reward-info .card{
-  color:#172033;
-}
-
-/* TABLE */
-
-.table-wrap{
-  overflow-x:auto;
-  background:white;
-  border-radius:12px;
-}
-
-table{
-  width:100%;
-  border-collapse:collapse;
-}
-
-th,td{
-  padding:13px;
-  border-bottom:1px solid #eee;
-  text-align:left;
-  font-size:13px;
-}
-
-th{
-  background:#f7f8fa;
-}
-
-/* FORMS */
-
-.form-box{
-  max-width:600px;
-  background:white;
-  padding:25px;
-  border-radius:15px;
-  box-shadow:0 3px 15px rgba(0,0,0,.05);
-}
-
-.form-group{
-  margin-bottom:15px;
-}
-
-.form-group label{
-  display:block;
-  font-size:13px;
-  font-weight:bold;
-  margin-bottom:6px;
-}
-
-.form-group input,
-.form-group textarea,
-.form-group select{
-  width:100%;
-  padding:12px;
-  border:1px solid #d9dee8;
-  border-radius:8px;
-  outline:none;
-}
-
-.form-group textarea{
-  min-height:120px;
-  resize:vertical;
-}
-
-/* AUTH */
-
-.auth{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:linear-gradient(135deg,#101d38,#243d70);
-  padding:20px;
-}
-
-.auth-box{
-  width:100%;
-  max-width:430px;
-  background:white;
-  padding:30px;
-  border-radius:17px;
-}
-
-.auth-logo{
-  text-align:center;
-  font-size:30px;
-  color:var(--gold);
-  font-weight:bold;
-  margin-bottom:5px;
-}
-
-.auth-logo span{
-  color:var(--navy);
-}
-
-.auth-box h2{
-  text-align:center;
-  margin:15px 0;
-}
-
-.auth-switch{
-  text-align:center;
-  font-size:13px;
-  margin-top:15px;
-}
-
-.auth-switch a{
-  color:#2453a6;
-  cursor:pointer;
-  font-weight:bold;
-}
-
-/* NOTIFICATION */
-
-.notice{
-  padding:13px;
-  border-radius:8px;
-  margin-bottom:15px;
-  display:none;
-  font-size:13px;
-}
-
-.notice.success{
-  display:block;
-  background:#e7f8ef;
-  color:#087443;
-}
-
-.notice.error{
-  display:block;
-  background:#fdeaea;
-  color:#a92323;
-}
-
-/* MOBILE */
-
-@media(max-width:1000px){
-  .grid{
-    grid-template-columns:repeat(2,1fr);
-  }
-
-  .content-grid{
-    grid-template-columns:repeat(2,1fr);
-  }
-}
-
-@media(max-width:750px){
-  .sidebar{
-    transform:translateX(-100%);
-    transition:.3s;
-  }
-
-  .sidebar.open{
-    transform:translateX(0);
-  }
-
-  .main{
-    margin-left:0;
-  }
-
-  .menu-btn{
-    display:block;
-  }
-
-  .topbar{
-    padding:0 15px;
-  }
-
-  .container{
-    padding:15px;
-  }
-
-  .hero{
-    padding:25px 18px;
-  }
-
-  .hero h1{
-    font-size:25px;
-  }
-
-  .grid,
-  .content-grid,
-  .reward-info{
-    grid-template-columns:1fr;
-  }
-}
+:root{--navy:#101d38;--gold:#f5bd35;--bg:#f3f5fa;--green:#159b69}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#18243a}
+header{background:var(--navy);color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:bold;color:var(--gold)}
+button{border:0;border-radius:8px;padding:11px 15px;background:var(--gold);font-weight:bold;cursor:pointer}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 13px;border:1px solid #d8deea;border-radius:8px;font-size:15px}
+.container{max-width:1100px;margin:20px auto;padding:0 15px}
+.panel,.card{background:white;padding:18px;border-radius:13px;margin-bottom:16px;box-shadow:0 2px 10px #101d3810}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.stat{background:var(--navy);color:white;padding:20px;border-radius:12px}
+.stat strong{display:block;font-size:25px;color:var(--gold);margin-top:8px}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0}
+nav button{background:white;border:1px solid #ddd}
+nav button.active{background:var(--gold)}
+.hidden{display:none!important}
+.small{font-size:13px;color:#68748a}
+.content-item{border-bottom:1px solid #eee;padding:14px 0;overflow-wrap:anywhere}
+.content-item video,.content-item img{width:100%;max-height:300px;object-fit:contain;border-radius:8px}
+#message{padding:12px;border-radius:8px;margin:10px 0;display:none;overflow-wrap:anywhere}
+.success{background:#e2f8ed;color:#126a43}
+.error{background:#ffe8e8;color:#a21d1d}
+a{color:#1264bb}
+footer{text-align:center;padding:25px;color:#68748a}
 </style>
 </head>
-
 <body>
 
-<!-- AUTH -->
-
-<div id="authScreen" class="auth">
-
-<div class="auth-box">
-
-<div class="auth-logo">
-E-<span>Bridge</span>
-</div>
-
-<p style="text-align:center;color:#6b7280;font-size:13px;">
-Earn • Learn • Connect
-</p>
-
-<div id="authNotice" class="notice"></div>
-
-<div id="loginForm">
-
-<h2>Welcome Back</h2>
-
-<div class="form-group">
-<label>Phone Number</label>
-<input id="loginPhone" type="tel" placeholder="+250..." />
-</div>
-
-<div class="form-group">
-<label>Password</label>
-<input id="loginPassword" type="password" placeholder="Password" />
-</div>
-
-<button class="btn btn-gold" style="width:100%;" onclick="loginUser()">
-Login
-</button>
-
-<div class="auth-switch">
-Don't have an account?
-<a onclick="showRegister()">Create account</a>
-</div>
-
-</div>
-
-<div id="registerForm" style="display:none;">
-
-<h2>Create Account</h2>
-
-<div class="form-group">
-<label>Full Name</label>
-<input id="regName" type="text" placeholder="Your name" />
-</div>
-
-<div class="form-group">
-<label>Phone Number</label>
-<input id="regPhone" type="tel" placeholder="+250..." />
-</div>
-
-<div class="form-group">
-<label>Password</label>
-<input id="regPassword" type="password" placeholder="Create password" />
-</div>
-
-<button class="btn btn-gold" style="width:100%;" onclick="registerUser()">
-Register
-</button>
-
-<div class="auth-switch">
-Already have an account?
-<a onclick="showLogin()">Login</a>
-</div>
-
-</div>
-
-</div>
-</div>
-
-
-<!-- APP -->
-
-<div id="app" style="display:none;">
-
-<!-- SIDEBAR -->
-
-<aside class="sidebar" id="sidebar">
-
-<div class="logo">E-Bridge</div>
-
-<div class="tagline">
-Earn • Learn • Connect
-</div>
-
-<button class="nav-item active" onclick="showPage('home',this)">
-🏠 Home
-</button>
-
-<button class="nav-item" onclick="showPage('dashboard',this)">
-📊 Dashboard
-</button>
-
-<button class="nav-item" onclick="showPage('content',this)">
-📚 Content
-</button>
-
-<button class="nav-item" onclick="showPage('jobs',this)">
-💼 Jobs
-</button>
-
-<button class="nav-item" onclick="showPage('marketplace',this)">
-🛒 Marketplace
-</button>
-
-<button class="nav-item" onclick="showPage('rewards',this)">
-💰 Rewards
-</button>
-
-<button class="nav-item" onclick="showPage('withdraw',this)">
-🏧 Withdraw
-</button>
-
-<button class="nav-item" onclick="showPage('profile',this)">
-👤 My Profile
-</button>
-
-<button class="nav-item" onclick="logoutUser()">
-🚪 Logout
-</button>
-
-<div class="join-box">
-
-<strong>E-Bridge Community</strong>
-
-Get updates, ask questions and learn more about E-Bridge.
-
-<a
-class="whatsapp"
-href="https://chat.whatsapp.com/DyxwvGjP8D61uJltYZaAJq"
-target="_blank">
-Join WhatsApp Group
-</a>
-
-<div style="margin-top:10px;color:#cbd5e1;">
-WhatsApp: +250 793 838 345
-</div>
-
-</div>
-
-</aside>
-
-
-<!-- MAIN -->
-
-<main class="main">
-
-<div class="topbar">
-
-<button class="menu-btn" onclick="toggleSidebar()">
-☰
-</button>
-
-<div id="welcomeUser">
-E-Bridge
-</div>
-
-<select class="lang" id="language" onchange="changeLanguage()">
-<option value="en">English</option>
-<option value="rw">Kinyarwanda</option>
-<option value="fr">Français</option>
-</select>
-
-</div>
-
+<header>
+<div class="logo">E-BRIDGE</div>
+<div id="accountLabel">Earn • Learn • Connect</div>
+<button id="logoutBtn" class="hidden" onclick="logout()">Log out</button>
+</header>
 
 <div class="container">
+<div id="message"></div>
 
-
-<!-- HOME -->
-
-<section id="home" class="page active">
-
-<div class="hero">
-
-<h1>Welcome to E-Bridge</h1>
-
-<p>
-E-Bridge is a digital platform where people can learn,
-share knowledge, create content, find jobs, sell products
-and earn rewards from useful activity.
-</p>
-
-<div class="hero-buttons">
-
-<button class="btn btn-gold"
-onclick="showPage('content')">
-Explore Content
-</button>
-
-<button class="btn btn-dark"
-onclick="showPage('rewards')">
-View Rewards
-</button>
-
-</div>
-
-</div>
-
+<section id="authSection" class="panel">
+<h2>Welcome to E-Bridge</h2>
+<p>Earn, learn and connect with people.</p>
 <div class="grid">
-
-<div class="card">
-<h3>👥 Visitors</h3>
-<div class="stat" id="visitorCount">0</div>
-<p>People visiting E-Bridge.</p>
-</div>
-
-<div class="card">
-<h3>👤 Registered Users</h3>
-<div class="stat" id="registeredCount">0</div>
-<p>Registered E-Bridge users.</p>
-</div>
-
-<div class="card">
-<h3>💰 Your Balance</h3>
-<div class="stat" id="homeBalance">$0.00</div>
-<p>Available reward balance.</p>
-</div>
-
-<div class="card">
-<h3>📚 Learning</h3>
-<div class="stat">5+</div>
-<p>Books, videos, notes, exams and stories.</p>
-</div>
-
-</div>
-
-<h2 class="section-title">
-What can you do on E-Bridge?
-</h2>
-
-<div class="content-grid">
-
-<div class="content-card">
-<div class="content-img">📚</div>
-<div class="content-body">
-<h3>Books</h3>
-<p>Read useful educational books and learning materials.</p>
-<button class="btn btn-gold" onclick="showPage('content')">
-Open
-</button>
-</div>
-</div>
-
-<div class="content-card">
-<div class="content-img">🎥</div>
-<div class="content-body">
-<h3>Videos</h3>
-<p>Watch educational and useful videos.</p>
-<button class="btn btn-gold" onclick="showPage('content')">
-Watch
-</button>
-</div>
-</div>
-
-<div class="content-card">
-<div class="content-img">📝</div>
-<div class="content-body">
-<h3>Exams & Notes</h3>
-<p>Access notes, questions and examination materials.</p>
-<button class="btn btn-gold" onclick="showPage('content')">
-Study
-</button>
-</div>
-</div>
-
-<div class="content-card">
-<div class="content-img">💼</div>
-<div class="content-body">
-<h3>Jobs</h3>
-<p>Find jobs or publish opportunities.</p>
-<button class="btn btn-gold" onclick="showPage('jobs')">
-Find Jobs
-</button>
-</div>
-</div>
-
-<div class="content-card">
-<div class="content-img">🛒</div>
-<div class="content-body">
-<h3>Marketplace</h3>
-<p>Sell products and services.</p>
-<button class="btn btn-gold" onclick="showPage('marketplace')">
-Explore
-</button>
-</div>
-</div>
-
-<div class="content-card">
-<div class="content-img">💰</div>
-<div class="content-body">
-<h3>Earn Rewards</h3>
-<p>Creators and readers can earn rewards.</p>
-<button class="btn btn-gold" onclick="showPage('rewards')">
-Learn More
-</button>
-</div>
-</div>
-
-</div>
-
-</section>
-
-
-<!-- DASHBOARD -->
-
-<section id="dashboard" class="page">
-
-<h1>User Dashboard</h1>
-
-<br>
-
-<div class="grid">
-
-<div class="card">
-<h3>My Balance</h3>
-<div class="stat" id="dashboardBalance">$0.00</div>
-<p>Available rewards.</p>
-</div>
-
-<div class="card">
-<h3>Content</h3>
-<div class="stat" id="myContent">0</div>
-<p>Your uploaded content.</p>
-</div>
-
-<div class="card">
-<h3>Jobs</h3>
-<div class="stat" id="myJobs">0</div>
-<p>Jobs you posted.</p>
-</div>
-
-<div class="card">
-<h3>Marketplace</h3>
-<div class="stat" id="myMarket">0</div>
-<p>Your listings.</p>
-</div>
-
-</div>
-
-</section>
-
-
-<!-- CONTENT -->
-
-<section id="content" class="page">
-
-<h1>Content</h1>
-
-<p style="margin:8px 0 20px;color:#6b7280;">
-Books • Videos • Stories • Exams • Notes
-</p>
-
-<div class="content-grid" id="contentList">
-
-<div class="content-card">
-<div class="content-img">📚</div>
-<div class="content-body">
-<h3>Books</h3>
-<p>Educational reading materials.</p>
-<button class="btn btn-gold">
-Read
-</button>
-</div>
-</div>
-
-<div class="content-card">
-<div class="content-img">🎥</div>
-<div class="content-body">
-<h3>Videos</h3>
-<p>Educational video lessons.</p>
-<button class="btn btn-gold">
-Watch
-</button>
-</div>
-</div>
-
-<div class="content-card">
-<div class="content-img">📖</div>
-<div class="content-body">
-<h3>Stories</h3>
-<p>Useful stories and reading content.</p>
-<button class="btn btn-gold">
-Read
-</button>
-</div>
-</div>
-
-<div class="content-card">
-<div class="content-img">📝</div>
-<div class="content-body">
-<h3>Exams</h3>
-<p>Questions and past examinations.</p>
-<button class="btn btn-gold">
-Open
-</button>
-</div>
-</div>
-
-<div class="content-card">
-<div class="content-img">📒</div>
-<div class="content-body">
-<h3>Notes</h3>
-<p>Learning notes and study materials.</p>
-<button class="btn btn-gold">
-Study
-</button>
-</div>
-</div>
-
-</div>
-
-<br>
-
-<div class="form-box">
-
-<h2>Upload Content</h2>
-
-<br>
-
-<div class="form-group">
-<label>Title</label>
-<input id="contentTitle" placeholder="Content title">
-</div>
-
-<div class="form-group">
-<label>Description</label>
-<textarea id="contentDescription"
-placeholder="Describe your content"></textarea>
-</div>
-
-<div class="form-group">
-<label>Content Type</label>
-
-<select id="contentType">
-
-<option value="book">Book</option>
-<option value="video">Video</option>
-<option value="story">Story</option>
-<option value="exam">Exam</option>
-<option value="note">Note</option>
-
-</select>
-
-</div>
-
-<div class="form-group">
-<label>File / Video URL</label>
-<input id="contentUrl"
-placeholder="https://...">
-
-</div>
-
-<button class="btn btn-gold" onclick="uploadContent()">
-Publish Content
-</button>
-
-</div>
-
-</section>
-
-
-<!-- JOBS -->
-
-<section id="jobs" class="page">
-
-<h1>Jobs</h1>
-
-<br>
-
-<div id="jobsList"></div>
-
-<br>
-
-<div class="form-box">
-
-<h2>Post a Job</h2>
-
-<br>
-
-<div class="form-group">
-<label>Job Title</label>
-<input id="jobTitle" placeholder="Example: Plumber">
-</div>
-
-<div class="form-group">
-<label>Description</label>
-<textarea id="jobDescription"></textarea>
-</div>
-
-<div class="form-group">
-<label>Location</label>
-<input id="jobLocation" placeholder="Kigali">
-</div>
-
-<button class="btn btn-gold" onclick="postJob()">
-Post Job
-</button>
-
-</div>
-
-</section>
-
-
-<!-- MARKETPLACE -->
-
-<section id="marketplace" class="page">
-
-<h1>Marketplace</h1>
-
-<br>
-
-<div id="marketList"></div>
-
-<br>
-
-<div class="form-box">
-
-<h2>Sell Product / Service</h2>
-
-<br>
-
-<div class="form-group">
-<label>Product or Service</label>
-<input id="marketTitle">
-</div>
-
-<div class="form-group">
-<label>Description</label>
-<textarea id="marketDescription"></textarea>
-</div>
-
-<div class="form-group">
-<label>Price</label>
-<input id="marketPrice" type="number" step="0.01">
-</div>
-
-<button class="btn btn-gold" onclick="postMarket()">
-Publish Listing
-</button>
-
-</div>
-
-</section>
-
-
-<!-- REWARDS -->
-
-<section id="rewards" class="page">
-
-<h1>Rewards</h1>
-
-<br>
-
-<div class="reward-box">
-
-<div class="small">
-AVAILABLE REWARD BALANCE
-</div>
-
-<div class="balance" id="rewardBalance">
-$0.00
-</div>
-
-<div class="small">
-RWF: <span id="rewardRwf">0</span>
-</div>
-
-</div>
-
-<div class="reward-info">
-
-<div class="card">
-<h3>👤 Creator Rewards</h3>
-<p>
-Creators can earn rewards from useful content
-and engagement.
-</p>
-</div>
-
-<div class="card">
-<h3>📖 Reader Rewards</h3>
-<p>
-Readers can also earn rewards from eligible
-learning activity.
-</p>
-</div>
-
-<div class="card">
-<h3>🎯 Withdrawal Threshold</h3>
-<p>
-Minimum balance required:
-<strong>$1.50</strong>
-</p>
-</div>
-
-</div>
-
-<h2 class="section-title">
-How Rewards Work
-</h2>
-
-<div class="card">
-
-<p>
-Rewards are accumulated in your E-Bridge balance.
-They are not withdrawn immediately after every activity.
-Once your available balance reaches the minimum
-withdrawal threshold of <strong>$1.50</strong>,
-you can request a withdrawal.
-</p>
-
-<br>
-
-<p>
-The balance is displayed in USD and an estimated
-Rwandan Franc value for easier understanding.
-</p>
-
-</div>
-
-</section>
-
-
-<!-- WITHDRAW -->
-
-<section id="withdraw" class="page">
-
-<h1>Withdraw Rewards</h1>
-
-<br>
-
-<div class="form-box">
-
-<div class="card" style="margin-bottom:15px;">
-<h3>Available Balance</h3>
-
-<div class="stat" id="withdrawBalance">
-$0.00
-</div>
-
-<p>
-Minimum withdrawal: <strong>$1.50</strong>
-</p>
-</div>
-
-<div class="form-group">
-
-<label>Withdrawal Method</label>
-
-<select id="withdrawMethod">
-
-<option value="MTN">MTN Mobile Money</option>
-
-</select>
-
-</div>
-
-<div class="form-group">
-
-<label>MTN Phone Number</label>
-
-<input id="withdrawPhone"
-type="tel"
-placeholder="+250...">
-
-</div>
-
-<div class="form-group">
-
-<label>Amount (USD)</label>
-
-<input
-id="withdrawAmount"
-type="number"
-step="0.01"
-min="1.50"
-placeholder="1.50">
-
-</div>
-
-<div class="card" style="margin-bottom:15px;">
-
-<p>
-Withdrawal fee:
-</p>
-
-<p id="feeText">
-Enter amount to calculate fee.
-</p>
-
-</div>
-
-<button
-class="btn btn-green"
-onclick="requestWithdrawal()">
-Request Withdrawal
-</button>
-
-</div>
-
-<h2 class="section-title">
-Withdrawal Rules
-</h2>
-
-<div class="card">
-
-<p>
-• Minimum withdrawal: <strong>$1.50</strong>
-</p>
-
-<p>
-• $1.50 withdrawal → 50 RWF fee
-</p>
-
-<p>
-• $3 withdrawal → 100 RWF fee
-</p>
-
-<p>
-• $4 and above → 150 RWF fee
-</p>
-
-<p>
-• Rewards must be available in your balance before withdrawal.
-</p>
-
-</div>
-
-</section>
-
-
-<!-- PROFILE -->
-
-<section id="profile" class="page">
-
-<h1>My Profile</h1>
-
-<br>
-
-<div class="form-box">
-
-<div class="form-group">
-<label>Full Name</label>
-<input id="profileName">
-</div>
-
-<div class="form-group">
+<div>
+<h3>Create Account</h3>
 <label>Phone Number</label>
-<input id="profilePhone" disabled>
+<input id="signupPhone" placeholder="07XXXXXXXX">
+<label>Password</label>
+<input id="signupPassword" type="password" minlength="6" placeholder="At least 6 characters">
+<button onclick="signup()">Create Account</button>
 </div>
-
-<button class="btn btn-gold" onclick="saveProfile()">
-Save Profile
-</button>
-
+<div>
+<h3>Sign In</h3>
+<label>Phone Number</label>
+<input id="loginPhone" placeholder="07XXXXXXXX">
+<label>Password</label>
+<input id="loginPassword" type="password" placeholder="Your password">
+<button onclick="login()">Sign In</button>
 </div>
-
+</div>
+<p class="small">Use your Rwanda phone number. Keep your password private.</p>
 </section>
 
+<section id="appSection" class="hidden">
+<nav>
+<button class="active" onclick="showTab('home',this)">Home</button>
+<button onclick="showTab('content',this)">Content</button>
+<button onclick="showTab('upload',this)">Upload</button>
+<button onclick="showTab('rewards',this)">Rewards</button>
+<button onclick="showTab('withdraw',this)">Withdraw</button>
+<button onclick="showTab('history',this)">History</button>
+</nav>
 
+<section id="home" class="tab">
+<h2>Home Dashboard</h2>
+<div class="grid">
+<div class="stat">My Reward Balance<strong id="homeBalance">$0.0000</strong></div>
+<div class="stat">Minimum Withdrawal<strong>$1.50</strong></div>
+<div class="stat">Currency<strong>USD / RWF</strong></div>
+</div>
+<div class="panel">
+<h3>Welcome to E-Bridge</h3>
+<p>Share knowledge, read content, discover opportunities and earn rewards.</p>
+<p>Both creators and readers can earn eligible rewards.</p>
+<a href="https://chat.whatsapp.com/DyxwvGjP8D61uJltYZaAJq" target="_blank" rel="noopener">Join E-Bridge WhatsApp Community</a>
+<br><br>
+<a href="https://wa.me/250793838345" target="_blank" rel="noopener">Contact E-Bridge on WhatsApp</a>
+</div>
+</section>
+
+<section id="content" class="tab hidden">
+<h2>Explore Content</h2>
+<select id="contentFilter" onchange="loadContent()">
+<option value="">All Content</option>
+<option value="Video">Videos</option>
+<option value="Book">Books</option>
+<option value="Story">Stories</option>
+<option value="Exam">Exams</option>
+<option value="Note">Notes</option>
+</select>
+<div id="contentList">Loading content...</div>
+</section>
+
+<section id="upload" class="tab hidden">
+<div class="panel">
+<h2>Upload Content</h2>
+<label>Content Title</label>
+<input id="uploadTitle" placeholder="Enter title">
+<label>Description</label>
+<textarea id="uploadDescription" placeholder="Describe your content"></textarea>
+<label>Content Type</label>
+<select id="uploadType">
+<option>Video</option>
+<option>Book</option>
+<option>Story</option>
+<option>Exam</option>
+<option>Note</option>
+</select>
+<label>Select File</label>
+<input id="uploadFile" type="file" accept="image/*,video/*,.pdf,.doc,.docx,.txt">
+<p class="small">Maximum file size: 50 MB.</p>
+<button onclick="uploadContent()">Upload Content</button>
+</div>
+</section>
+
+<section id="rewards" class="tab hidden">
+<h2>My Rewards</h2>
+<div class="grid">
+<div class="stat">Available Balance<strong id="rewardBalance">$0.0000</strong></div>
+<div class="stat">Minimum Withdrawal<strong>$1.50</strong></div>
+<div class="stat">RWF Estimate<strong id="rwfBalance">0 RWF</strong></div>
+</div>
+<p class="small">RWF estimate uses 1 USD = 1,400 RWF. Actual exchange rates may change.</p>
+<div class="panel">
+<h3>How Rewards Work</h3>
+<p>Reader reward: $0.0005 per eligible read.</p>
+<p>Creator reward: $0.0010 per eligible view.</p>
+<p>Rewards accumulate in your account. Withdrawals start at $1.50.</p>
+</div>
+</section>
+
+<section id="withdraw" class="tab hidden">
+<div class="panel">
+<h2>Withdraw Rewards</h2>
+<p>Minimum withdrawal: <b>$1.50</b></p>
+<label>Amount in USD</label>
+<input id="withdrawAmount" type="number" min="1.50" step="0.01" placeholder="1.50">
+<label>MTN MoMo Phone Number</label>
+<input id="withdrawPhone" placeholder="07XXXXXXXX">
+<p id="feeInfo" class="small">Fee will be calculated when you enter an amount.</p>
+<button onclick="requestWithdrawal()">Submit Withdrawal Request</button>
+<p class="small">Requests are submitted as Pending. Actual MTN payment requires payment-provider integration and approval.</p>
+</div>
+</section>
+
+<section id="history" class="tab hidden">
+<h2>Withdrawal History</h2>
+<div id="withdrawalHistory">Loading...</div>
+</section>
+</section>
 </div>
 
-</main>
-
-</div>
-
+<footer>E-Bridge © 2026 | Earn • Learn • Connect</footer>
 
 <script>
-
-/* ===========================
-   SUPABASE
-=========================== */
-
-const SUPABASE_URL =
-"https://vumudqcjzsefqdlfbheh.supabase.co";
-
-const SUPABASE_ANON_KEY =
-"sb_publishable_t33jJ64-9MhnK8rXOgTs1Q_7_l7v87W";
-
-const supabaseClient =
-window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_ANON_KEY
-);
-
-
-/* ===========================
-   GLOBAL
-=========================== */
-
-let currentUser = null;
-
-
-/* ===========================
-   AUTH SCREEN
-=========================== */
-
-function showRegister(){
-
-document.getElementById("loginForm").style.display="none";
-
-document.getElementById("registerForm").style.display="block";
-
-clearNotice();
-
-}
-
-
-function showLogin(){
-
-document.getElementById("registerForm").style.display="none";
-
-document.getElementById("loginForm").style.display="block";
-
-clearNotice();
-
-}
-
-
-function showNotice(message,type){
-
-const box=document.getElementById("authNotice");
-
-box.className="notice "+type;
-
-box.textContent=message;
-
-}
-
-
-function clearNotice(){
-
-const box=document.getElementById("authNotice");
-
-box.className="notice";
-
-box.textContent="";
-
-}
-
-
-/* ===========================
-   REGISTER
-=========================== */
-
-async function registerUser(){
-
-const name=
-document.getElementById("regName").value.trim();
-
-const phone=
-document.getElementById("regPhone").value.trim();
-
-const password=
-document.getElementById("regPassword").value;
-
-if(!name || !phone || !password){
-
-showNotice(
-"Please complete all fields.",
-"error"
-);
-
-return;
-}
-
-if(password.length < 6){
-
-showNotice(
-"Password must contain at least 6 characters.",
-"error"
-);
-
-return;
-}
-
-const email =
-phone.replace(/\D/g,"") +
-"@ebridge.local";
-
-const {data,error}=await supabaseClient.auth.signUp({
-
-email:email,
-password:password,
-
-options:{
-data:{
-full_name:name,
-phone:phone
-}
-}
-
-});
-
-if(error){
-
-showNotice(error.message,"error");
-
-return;
-}
-
-showNotice(
-"Account created successfully. You can now login.",
-"success"
-);
-
-document.getElementById("regName").value="";
-document.getElementById("regPhone").value="";
-document.getElementById("regPassword").value="";
-
-showLogin();
-
-}
-
-
-/* ===========================
-   LOGIN
-=========================== */
-
-async function loginUser(){
-
-const phone=
-document.getElementById("loginPhone").value.trim();
-
-const password=
-document.getElementById("loginPassword").value;
-
-if(!phone || !password){
-
-showNotice(
-"Enter phone number and password.",
-"error"
-);
-
-return;
-}
-
-const email =
-phone.replace(/\D/g,"") +
-"@ebridge.local";
-
-const {data,error}=
-await supabaseClient.auth.signInWithPassword({
-
-email:email,
-password:password
-
-});
-
-if(error){
-
-showNotice(
-"Login failed: "+error.message,
-"error"
-);
-
-return;
-}
-
-currentUser=data.user;
-
-openApp();
-
-}
-
-
-/* ===========================
-   OPEN APP
-=========================== */
-
-async function openApp(){
-
-document.getElementById("authScreen").style.display="none";
-
-document.getElementById("app").style.display="block";
-
-const name=
-currentUser?.user_metadata?.full_name ||
-"E-Bridge User";
-
-document.getElementById("welcomeUser").textContent=
-"Hello, "+name;
-
-document.getElementById("profileName").value=
-name;
-
-document.getElementById("profilePhone").value=
-currentUser?.user_metadata?.phone || "";
-
-await loadUserData();
-
-}
-
-
-/* ===========================
-   LOGOUT
-=========================== */
-
-async function logoutUser(){
-
-await supabaseClient.auth.signOut();
-
-currentUser=null;
-
-document.getElementById("app").style.display="none";
-
-document.getElementById("authScreen").style.display="flex";
-
-showLogin();
-
-}
-
-
-/* ===========================
-   SESSION
-=========================== */
-
-async function checkSession(){
-
-const {data}=await supabaseClient.auth.getSession();
-
-if(data.session){
-
-currentUser=data.session.user;
-
-openApp();
-
-}
-
-}
-
-checkSession();
-
-
-/* ===========================
-   NAVIGATION
-=========================== */
-
-function showPage(page,button){
-
-document
-.querySelectorAll(".page")
-.forEach(p=>p.classList.remove("active"));
-
-const target=document.getElementById(page);
-
-if(target){
-target.classList.add("active");
-}
-
-document
-.querySelectorAll(".nav-item")
-.forEach(n=>n.classList.remove("active"));
-
-if(button){
-button.classList.add("active");
-}
-
-document.getElementById("sidebar")
-.classList.remove("open");
-
-loadPageData(page);
-
-}
-
-
-function toggleSidebar(){
-
-document
-.getElementById("sidebar")
-.classList.toggle("open");
-
-}
-
-
-/* ===========================
-   LANGUAGE
-=========================== */
-
-function changeLanguage(){
-
-const language=
-document.getElementById("language").value;
-
-localStorage.setItem(
-"ebridge_language",
-language
-);
-
-if(language==="rw"){
-
-document.querySelector(".hero h1").textContent=
-"Murakaza neza kuri E-Bridge";
-
-}
-
-else if(language==="fr"){
-
-document.querySelector(".hero h1").textContent=
-"Bienvenue sur E-Bridge";
-
-}
-
-else{
-
-document.querySelector(".hero h1").textContent=
-"Welcome to E-Bridge";
-
-}
-
-}
-
-
-/* ===========================
-   USER DATA
-=========================== */
-
-async function loadUserData(){
-
-if(!currentUser) return;
-
-await loadRewards();
-
-await loadCounts();
-
-await loadJobs();
-
-await loadMarketplace();
-
-}
-
-
-/* ===========================
-   REWARDS
-=========================== */
-
-async function loadRewards(){
-
+const SUPABASE_URL="https://vumudqcjzsefqdlfbheh.supabase.co";
+const SUPABASE_KEY="sb_publishable_t33jJ64-9MhnK8rXOgTs1Q_7_l7v87W";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let currentUser=null;
 let balance=0;
+const recordedActivities=new Set();
 
-try{
-
-const {data,error}=
-await supabaseClient
-.from("profiles")
-.select("reward_balance")
-.eq("id",currentUser.id)
-.maybeSingle();
-
-if(!error && data){
-
-balance=
-Number(data.reward_balance || 0);
-
+function message(text,type="success"){
+ const box=document.getElementById("message");
+ box.textContent=text;
+ box.className=type;
+ box.style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-}catch(e){
-
-balance=0;
-
+function phoneEmail(phone){
+ let digits=phone.replace(/\D/g,"");
+ if(digits.startsWith("0"))digits="250"+digits.substring(1);
+ return digits+"@ebridge.local";
 }
 
-updateBalance(balance);
-
+async function signup(){
+ const phone=document.getElementById("signupPhone").value.trim();
+ const password=document.getElementById("signupPassword").value;
+ if(!phone||password.length<6){
+  message("Enter your phone number and a password of at least 6 characters.","error");
+  return;
+ }
+ const {data,error}=await db.auth.signUp({
+  email:phoneEmail(phone),
+  password:password
+ });
+ if(error){message(error.message,"error");return;}
+ if(data.session){
+  currentUser=data.user;
+  await startApp();
+  message("Your account has been created.");
+ }else{
+  message("Account created. Email confirmation may be required. Check Supabase Auth settings.");
+ }
 }
 
-
-function updateBalance(balance){
-
-const rwf =
-Math.round(balance * 1450);
-
-document.getElementById("rewardBalance").textContent=
-"$"+balance.toFixed(2);
-
-document.getElementById("homeBalance").textContent=
-"$"+balance.toFixed(2);
-
-document.getElementById("dashboardBalance").textContent=
-"$"+balance.toFixed(2);
-
-document.getElementById("withdrawBalance").textContent=
-"$"+balance.toFixed(2);
-
-document.getElementById("rewardRwf").textContent=
-rwf.toLocaleString()+" RWF";
-
+async function login(){
+ const phone=document.getElementById("loginPhone").value.trim();
+ const password=document.getElementById("loginPassword").value;
+ if(!phone||!password){message("Enter phone number and password.","error");return;}
+ const {data,error}=await db.auth.signInWithPassword({
+  email:phoneEmail(phone),
+  password:password
+ });
+ if(error){message(error.message,"error");return;}
+ currentUser=data.user;
+ await startApp();
+ message("Welcome back to E-Bridge.");
 }
 
-
-/* ===========================
-   COUNTS
-=========================== */
-
-async function loadCounts(){
-
-try{
-
-const {count:userCount}=await supabaseClient
-.from("profiles")
-.select("*",{count:"exact",head:true});
-
-if(userCount !== null){
-
-document.getElementById("registeredCount")
-.textContent=userCount;
-
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;
+ document.getElementById("appSection").classList.add("hidden");
+ document.getElementById("authSection").classList.remove("hidden");
+ document.getElementById("logoutBtn").classList.add("hidden");
+ document.getElementById("accountLabel").textContent="Earn • Learn • Connect";
 }
 
-}catch(e){
-
-document.getElementById("registeredCount")
-.textContent="0";
-
+async function startApp(){
+ document.getElementById("authSection").classList.add("hidden");
+ document.getElementById("appSection").classList.remove("hidden");
+ document.getElementById("logoutBtn").classList.remove("hidden");
+ document.getElementById("accountLabel").textContent="My E-Bridge Account";
+ await loadBalance();
+ await loadContent();
+ await loadHistory();
 }
 
-try{
-
-const current=
-Number(localStorage.getItem("ebridge_visitors") || 0);
-
-const newCount=current+1;
-
-localStorage.setItem(
-"ebridge_visitors",
-newCount
-);
-
-document.getElementById("visitorCount")
-.textContent=newCount;
-
-}catch(e){}
-
+function showTab(id,button){
+ document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+ button.classList.add("active");
+ if(id==="content")loadContent();
+ if(id==="history")loadHistory();
+ if(id==="rewards")loadBalance();
 }
 
+async function loadBalance(){
+ const {data,error}=await db.rpc("get_my_reward_balance");
+ if(error){message("Could not load balance: "+error.message,"error");return;}
+ balance=Number(data||0);
+ document.getElementById("homeBalance").textContent="$"+balance.toFixed(4);
+ document.getElementById("rewardBalance").textContent="$"+balance.toFixed(4);
+ document.getElementById("rwfBalance").textContent=Math.round(balance*1400).toLocaleString()+" RWF";
+}
 
-/* ===========================
-   CONTENT UPLOAD
-=========================== */
+async function loadContent(){
+ const list=document.getElementById("contentList");
+ list.textContent="Loading content...";
+ let query=db.from("content").select("*").order("created_at",{ascending:false}).limit(50);
+ const filter=document.getElementById("contentFilter").value;
+ if(filter)query=query.eq("content_type",filter);
+ const {data,error}=await query;
+ if(error){list.textContent="Could not load content: "+error.message;return;}
+ list.innerHTML="";
+ if(!data||data.length===0){list.textContent="No content uploaded yet.";return;}
+ data.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="content-item";
+  const title=document.createElement("h3");
+  title.textContent=item.title||"Untitled";
+  const desc=document.createElement("p");
+  desc.textContent=item.description||"";
+  div.append(title,desc);
+  if(item.file_url){
+   const url=item.file_url;
+   if(/\.(mp4|webm|ogg)(\?|$)/i.test(url)){
+    const video=document.createElement("video");
+    video.src=url;
+    video.controls=true;
+    video.addEventListener("play",()=>recordActivity(item.id,"view"));
+    div.append(video);
+   }else if(/\.(jpg|jpeg|png|gif|webp)(\?|$)/i.test(url)){
+    const img=document.createElement("img");
+    img.src=url;
+    img.alt=item.title||"Content";
+    img.addEventListener("click",()=>recordActivity(item.id,"view"));
+    div.append(img);
+   }else{
+    const link=document.createElement("a");
+    link.href=url;
+    link.target="_blank";
+    link.rel="noopener";
+    link.textContent="Open / Read Content";
+    link.addEventListener("click",()=>recordActivity(item.id,"read"));
+    div.append(link);
+   }
+  }
+  list.append(div);
+ });
+}
+
+async function recordActivity(contentId,type){
+ const key=contentId+"-"+type;
+ if(recordedActivities.has(key))return;
+ recordedActivities.add(key);
+ const {data,error}=await db.rpc("record_content_activity",{
+  content_id_value:contentId,
+  activity_type_value:type
+ });
+ if(error){
+  recordedActivities.delete(key);
+  console.error(error);
+  return;
+ }
+ if(data)await loadBalance();
+}
 
 async function uploadContent(){
+ const title=document.getElementById("uploadTitle").value.trim();
+ const description=document.getElementById("uploadDescription").value.trim();
+ const type=document.getElementById("uploadType").value;
+ const file=document.getElementById("uploadFile").files[0];
+ if(!title||!file){message("Enter a title and select a file.","error");return;}
+ if(file.size>50*1024*1024){message("File is larger than 50 MB.","error");return;}
 
-const title=
-document.getElementById("contentTitle").value.trim();
+ message("Uploading file. Please wait...");
+ const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+ const path=currentUser.id+"/"+Date.now()+"_"+safeName;
+ const {error:uploadError}=await db.storage.from("ebridge-files").upload(path,file);
+ if(uploadError){message("Upload failed: "+uploadError.message,"error");return;}
 
-const description=
-document.getElementById("contentDescription").value.trim();
+ const {data:urlData}=db.storage.from("ebridge-files").getPublicUrl(path);
+ const {error:insertError}=await db.from("content").insert({
+  user_id:currentUser.id,
+  title:title,
+  description:description,
+  content_type:type,
+  file_url:urlData.publicUrl
+ });
+ if(insertError){message("File uploaded but database save failed: "+insertError.message,"error");return;}
 
-const type=
-document.getElementById("contentType").value;
-
-const url=
-document.getElementById("contentUrl").value.trim();
-
-if(!title){
-
-alert("Please enter content title.");
-
-return;
-
+ document.getElementById("uploadTitle").value="";
+ document.getElementById("uploadDescription").value="";
+ document.getElementById("uploadFile").value="";
+ message("Content uploaded successfully.");
+ await loadContent();
 }
 
-const {error}=
-await supabaseClient
-.from("content")
-.insert({
-
-user_id:currentUser.id,
-
-title:title,
-
-description:description,
-
-content_type:type,
-
-file_url:url
-
-});
-
-if(error){
-
-alert(
-"Upload failed: "+error.message
-);
-
-return;
-
+function withdrawalFee(amount){
+ if(amount===1.5)return 50;
+ if(amount<4)return 100;
+ return 150;
 }
-
-alert("Content published successfully.");
-
-document.getElementById("contentTitle").value="";
-document.getElementById("contentDescription").value="";
-document.getElementById("contentUrl").value="";
-
-}
-
-
-/* ===========================
-   JOBS
-=========================== */
-
-async function postJob(){
-
-const title=
-document.getElementById("jobTitle").value.trim();
-
-const description=
-document.getElementById("jobDescription").value.trim();
-
-const location=
-document.getElementById("jobLocation").value.trim();
-
-if(!title){
-
-alert("Enter job title.");
-
-return;
-
-}
-
-const {error}=
-await supabaseClient
-.from("jobs")
-.insert({
-
-user_id:currentUser.id,
-
-title:title,
-
-description:description,
-
-location:location
-
-});
-
-if(error){
-
-alert(
-"Job posting failed: "+error.message
-);
-
-return;
-
-}
-
-alert("Job posted successfully.");
-
-document.getElementById("jobTitle").value="";
-document.getElementById("jobDescription").value="";
-document.getElementById("jobLocation").value="";
-
-await loadJobs();
-
-}
-
-
-/* ===========================
-   LOAD JOBS
-=========================== */
-
-async function loadJobs(){
-
-const box=
-document.getElementById("jobsList");
-
-if(!box) return;
-
-const {data,error}=
-await supabaseClient
-.from("jobs")
-.select("*")
-.order("created_at",{ascending:false})
-.limit(20);
-
-if(error){
-
-box.innerHTML=
-"<div class='card'>Unable to load jobs.</div>";
-
-return;
-
-}
-
-if(!data || data.length===0){
-
-box.innerHTML=
-"<div class='card'>No jobs posted yet.</div>";
-
-return;
-
-}
-
-box.innerHTML="";
-
-data.forEach(job=>{
-
-const div=document.createElement("div");
-
-div.className="card";
-
-div.style.marginBottom="12px";
-
-div.innerHTML=`
-
-<h3>${escapeHtml(job.title)}</h3>
-
-<p>${escapeHtml(job.description || "")}</p>
-
-<br>
-
-<p>
-📍 ${escapeHtml(job.location || "Location not specified")}
-</p>
-
-`;
-
-box.appendChild(div);
-
-});
-
-}
-
-
-/* ===========================
-   MARKETPLACE
-=========================== */
-
-async function postMarket(){
-
-const title=
-document.getElementById("marketTitle").value.trim();
-
-const description=
-document.getElementById("marketDescription").value.trim();
-
-const price=
-Number(document.getElementById("marketPrice").value);
-
-if(!title){
-
-alert("Enter product or service.");
-
-return;
-
-}
-
-const {error}=
-await supabaseClient
-.from("marketplace")
-.insert({
-
-user_id:currentUser.id,
-
-title:title,
-
-description:description,
-
-price:price
-
-});
-
-if(error){
-
-alert(
-"Listing failed: "+error.message
-);
-
-return;
-
-}
-
-alert("Product/service published.");
-
-document.getElementById("marketTitle").value="";
-document.getElementById("marketDescription").value="";
-document.getElementById("marketPrice").value="";
-
-await loadMarketplace();
-
-}
-
-
-/* ===========================
-   LOAD MARKETPLACE
-=========================== */
-
-async function loadMarketplace(){
-
-const box=
-document.getElementById("marketList");
-
-if(!box) return;
-
-const {data,error}=
-await supabaseClient
-.from("marketplace")
-.select("*")
-.order("created_at",{ascending:false})
-.limit(20);
-
-if(error){
-
-box.innerHTML=
-"<div class='card'>Unable to load marketplace.</div>";
-
-return;
-
-}
-
-if(!data || data.length===0){
-
-box.innerHTML=
-"<div class='card'>No products or services yet.</div>";
-
-return;
-
-}
-
-box.innerHTML="";
-
-data.forEach(item=>{
-
-const div=document.createElement("div");
-
-div.className="card";
-
-div.style.marginBottom="12px";
-
-div.innerHTML=`
-
-<h3>${escapeHtml(item.title)}</h3>
-
-<p>${escapeHtml(item.description || "")}</p>
-
-<br>
-
-<strong>
-${Number(item.price || 0).toLocaleString()} 
-</strong>
-
-`;
-
-box.appendChild(div);
-
-});
-
-}
-
-
-/* ===========================
-   PROFILE
-=========================== */
-
-async function saveProfile(){
-
-const name=
-document.getElementById("profileName").value.trim();
-
-if(!name){
-
-alert("Enter your name.");
-
-return;
-
-}
-
-const {error}=
-await supabaseClient.auth.updateUser({
-
-data:{
-full_name:name
-}
-
-});
-
-if(error){
-
-alert(
-"Profile update failed: "+error.message
-);
-
-return;
-
-}
-
-document.getElementById("welcomeUser").textContent=
-"Hello, "+name;
-
-alert("Profile saved.");
-
-}
-
-
-/* ===========================
-   WITHDRAWAL FEE
-=========================== */
-
-function calculateFee(){
-
-const amount=
-Number(document.getElementById("withdrawAmount").value);
-
-const feeText=
-document.getElementById("feeText");
-
-if(!amount){
-
-feeText.textContent=
-"Enter amount to calculate fee.";
-
-return;
-
-}
-
-let fee=0;
-
-if(amount === 1.5){
-
-fee=50;
-
-}
-
-else if(amount === 3){
-
-fee=100;
-
-}
-
-else if(amount >= 4){
-
-fee=150;
-
-}
-
-else{
-
-fee=50;
-
-}
-
-feeText.innerHTML=
-"Estimated fee: <strong>"+fee+
-" RWF</strong>";
-
-}
-
-document
-.getElementById("withdrawAmount")
-.addEventListener(
-"input",
-calculateFee
-);
-
-
-/* ===========================
-   WITHDRAW REQUEST
-=========================== */
 
 async function requestWithdrawal(){
+ const amount=Number(document.getElementById("withdrawAmount").value);
+ const phone=document.getElementById("withdrawPhone").value.trim();
+ if(!Number.isFinite(amount)||amount<1.5){
+  message("Minimum withdrawal is $1.50.","error");
+  return;
+ }
+ if(amount>balance){
+  message("Your balance is insufficient.","error");
+  return;
+ }
+ if(!phone){message("Enter your MTN phone number.","error");return;}
 
-const phone=
-document.getElementById("withdrawPhone")
-.value.trim();
+ const fee=withdrawalFee(amount);
+ if(!confirm("Request $"+amount.toFixed(2)+" withdrawal? Fee: "+fee+" RWF. Status: Pending."))return;
 
-const amount=
-Number(
-document.getElementById("withdrawAmount")
-.value
-);
+ const {data,error}=await db.rpc("request_withdrawal",{
+  requested_amount:amount,
+  mtn_phone:phone
+ });
+ if(error){message(error.message,"error");return;}
+ if(data!==true){message("Withdrawal request was not completed.","error");return;}
 
-if(!phone){
-
-alert("Enter MTN phone number.");
-
-return;
-
+ message("Withdrawal request submitted. Status: Pending.");
+ document.getElementById("withdrawAmount").value="";
+ await loadBalance();
+ await loadHistory();
 }
 
-if(amount < 1.5){
-
-alert(
-"Minimum withdrawal is $1.50."
-);
-
-return;
-
+async function loadHistory(){
+ const box=document.getElementById("withdrawalHistory");
+ const {data,error}=await db.from("withdrawals")
+  .select("id,amount,method,phone,fee_rwf,status,created_at")
+  .order("created_at",{ascending:false});
+ if(error){box.textContent="Could not load history: "+error.message;return;}
+ box.innerHTML="";
+ if(!data||data.length===0){box.textContent="No withdrawal requests yet.";return;}
+ data.forEach(item=>{
+  const div=document.createElement("div");
+  div.className="content-item";
+  div.textContent="$"+Number(item.amount).toFixed(2)+" | "+
+   item.method+" | "+item.phone+" | Fee: "+item.fee_rwf+
+   " RWF | "+item.status+" | "+new Date(item.created_at).toLocaleString();
+  box.append(div);
+ });
 }
 
-let fee=0;
-
-if(amount === 1.5){
-
-fee=50;
-
-}
-
-else if(amount === 3){
-
-fee=100;
-
-}
-
-else if(amount >= 4){
-
-fee=150;
-
-}
-
-const {data,error}=
-await supabaseClient
-.from("withdrawals")
-.insert({
-
-user_id:currentUser.id,
-
-amount:amount,
-
-method:"MTN",
-
-phone:phone,
-
-fee_rwf:fee,
-
-status:"pending"
-
-})
-.select();
-
-if(error){
-
-alert(
-"Withdrawal request failed: "+
-error.message
-);
-
-return;
-
-}
-
-alert(
-"Withdrawal request submitted successfully. Status: Pending."
-);
-
-document.getElementById("withdrawAmount").value="";
-
-}
-
-
-/* ===========================
-   PAGE DATA
-=========================== */
-
-async function loadPageData(page){
-
-if(page==="jobs"){
-
-await loadJobs();
-
-}
-
-if(page==="marketplace"){
-
-await loadMarketplace();
-
-}
-
-if(page==="rewards"){
-
-await loadRewards();
-
-}
-
-if(page==="withdraw"){
-
-await loadRewards();
-
-}
-
-}
-
-
-/* ===========================
-   COUNTERS
-=========================== */
-
-async function loadUserCounts(){
-
-try{
-
-const {count:contentCount}=
-await supabaseClient
-.from("content")
-.select("*",{count:"exact",head:true})
-.eq("user_id",currentUser.id);
-
-document.getElementById("myContent")
-.textContent=contentCount || 0;
-
-}catch(e){}
-
-try{
-
-const {count:jobCount}=
-await supabaseClient
-.from("jobs")
-.select("*",{count:"exact",head:true})
-.eq("user_id",currentUser.id);
-
-document.getElementById("myJobs")
-.textContent=jobCount || 0;
-
-}catch(e){}
-
-try{
-
-const {count:marketCount}=
-await supabaseClient
-.from("marketplace")
-.select("*",{count:"exact",head:true})
-.eq("user_id",currentUser.id);
-
-document.getElementById("myMarket")
-.textContent=marketCount || 0;
-
-}catch(e){}
-
-}
-
-
-/* ===========================
-   LOAD ALL USER DATA
-=========================== */
-
-async function loadUserData(){
-
-if(!currentUser) return;
-
-await loadRewards();
-
-await loadCounts();
-
-await loadUserCounts();
-
-await loadJobs();
-
-await loadMarketplace();
-
-}
-
-
-/* ===========================
-   SAFE HTML
-=========================== */
-
-function escapeHtml(value){
-
-return String(value || "")
-.replace(/&/g,"&amp;")
-.replace(/</g,"&lt;")
-.replace(/>/g,"&gt;")
-.replace(/"/g,"&quot;")
-.replace(/'/g,"&#039;");
-
-}
-
-
-/* ===========================
-   LANGUAGE MEMORY
-=========================== */
-
-const savedLanguage=
-localStorage.getItem("ebridge_language");
-
-if(savedLanguage){
-
-document.getElementById("language")
-.value=savedLanguage;
-
-}
-
-
-/* ===========================
-   START
-=========================== */
-
+document.getElementById("withdrawAmount").addEventListener("input",e=>{
+ const amount=Number(e.target.value);
+ document.getElementById("feeInfo").textContent=
+  amount>=1.5?"Estimated fee: "+withdrawalFee(amount)+" RWF":"Minimum withdrawal is $1.50";
+});
+
+db.auth.getSession().then(async({data})=>{
+ if(data.session){
+  currentUser=data.session.user;
+  await startApp();
+ }
+});
 </script>
-
 </body>
 </html>
