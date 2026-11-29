@@ -4,9 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>E-Bridge</title>
-<meta name="description" content="E-Bridge is an online platform to learn, share videos, read books and stories, explore exams and notes, find jobs and earn rewards.">
-<meta name="keywords" content="E-Bridge, E-Bridge Rwanda, books, videos, jobs, marketplace, rewards">
+<title>E-Bridge | Earn, Learn & Connect</title>
+<meta name="description" content="E-Bridge is an online platform to learn, share videos, read books and stories, explore exams and notes, find jobs, buy and sell products, and earn eligible rewards.">
+<meta name="keywords" content="E-Bridge, E-Bridge Rwanda, books, videos, jobs, marketplace, products, rewards">
 <meta name="author" content="Macumu">
 <meta name="robots" content="index, follow">
 <meta property="og:title" content="E-Bridge">
@@ -14,7 +14,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://macumukirenga2-source.github.io/e-Bridge/">
 <link rel="canonical" href="https://macumukirenga2-source.github.io/e-Bridge/">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4207173549790268" crossorigin="anonymous"></script>
 
 <style>
 :root{--navy:#101d38;--gold:#f5bd35;--bg:#f3f5fa;--green:#159b69;--red:#c0392b}
@@ -45,6 +49,7 @@ nav button.active{background:var(--gold)}
 .error{background:#ffe8e8;color:#a21d1d}
 a{color:#1264bb}
 footer{text-align:center;padding:25px;color:#68748a}
+footer a{margin:5px 8px;display:inline-block}
 .google-btn{background:white;border:1px solid #ddd;color:#222;width:100%;max-width:360px;display:flex;align-items:center;justify-content:center;gap:12px;margin:22px auto;font-size:16px}
 .google-icon{font-size:21px;font-weight:bold;color:#4285F4}
 .auth{text-align:center;padding:35px 18px}
@@ -57,15 +62,14 @@ footer{text-align:center;padding:25px;color:#68748a}
 .actions button{font-size:13px}
 .product-image{width:100%;max-width:350px;max-height:280px;object-fit:contain;background:#f1f1f1;border-radius:9px;display:block;margin:10px 0}
 .form-note{font-size:12px;color:#68748a;margin-top:-7px}
+.danger{background:#c0392b;color:white}
+.secondary{background:#e9edf4;color:#18243a}
+.legal{line-height:1.7}
+.legal h2{color:var(--navy)}
+.legal h3{margin-bottom:5px}
 @media(max-width:600px){header{padding:13px}.container{margin:12px auto}.stat strong{font-size:21px}}
-
 </style>
-
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4207173549790268"
-     crossorigin="anonymous"></script>
-
 </head>
-
 
 <body>
 <header>
@@ -84,11 +88,23 @@ footer{text-align:center;padding:25px;color:#68748a}
 <div class="container">
   <div id="message"></div>
 
-  <section id="authSection" class="panel auth">
+  <!-- PUBLIC INFORMATION: visible without login -->
+  <section class="panel">
     <h1>Welcome to E-Bridge</h1>
-    <h3>Earn, Learn & Connect</h3>
-    <p>Share knowledge, read books, watch videos, discover jobs and connect with people.</p>
-    <p>Both creators and readers can earn eligible rewards.</p>
+    <p><b>Earn • Learn • Connect</b></p>
+    <p>E-Bridge is an online platform where people can share educational content, read books and stories, watch videos, explore jobs, buy and sell products and services, and connect with others.</p>
+    <p>Users can publish content and explore opportunities. Eligible platform activities may earn rewards according to the E-Bridge reward rules.</p>
+    <p>
+      <a href="#about">About E-Bridge</a> |
+      <a href="#privacy">Privacy Policy</a> |
+      <a href="#terms">Terms & Conditions</a> |
+      <a href="#contact">Contact Us</a>
+    </p>
+  </section>
+
+  <section id="authSection" class="panel auth">
+    <h2>Access Your E-Bridge Account</h2>
+    <p>Sign in to upload content, explore opportunities, manage your products and access your dashboard.</p>
     <button class="google-btn" id="googleBtn" onclick="googleLogin()">
       <span class="google-icon">G</span> Continue with Google
     </button>
@@ -193,28 +209,21 @@ footer{text-align:center;padding:25px;color:#68748a}
       </div>
     </section>
 
-    <!-- JOBS -->
     <section id="jobs" class="tab hidden">
       <div class="panel">
         <h2>Jobs</h2>
         <p>Post a job opportunity or find work shared by other users.</p>
         <h3>Post a Job</h3>
-
         <label>Job Title</label>
         <input id="jobTitle" maxlength="150" placeholder="Example: Plumber needed">
-
         <label>Job Description</label>
         <textarea id="jobDescription" maxlength="3000" placeholder="Describe the job and requirements"></textarea>
-
         <label>Location</label>
         <input id="jobLocation" maxlength="150" placeholder="Example: Kigali">
-
         <label>Salary</label>
         <input id="jobSalary" maxlength="100" placeholder="Example: 150,000 RWF">
-
         <label>Contact Phone</label>
         <input id="jobContact" maxlength="20" placeholder="07XXXXXXXX">
-
         <button id="postJobBtn" onclick="postJob()">Publish Job</button>
       </div>
       <div class="panel">
@@ -223,12 +232,12 @@ footer{text-align:center;padding:25px;color:#68748a}
       </div>
     </section>
 
-    <!-- MARKETPLACE -->
+    <!-- MARKETPLACE WITH EDIT AND DELETE -->
     <section id="market" class="tab hidden">
       <div class="panel">
         <h2>Marketplace</h2>
         <p>Sell your products or services and discover items posted by other users.</p>
-        <h3>Sell Something</h3>
+        <h3 id="marketFormHeading">Sell Something</h3>
 
         <label>Product or Service Name</label>
         <input id="marketTitle" maxlength="150" placeholder="Example: Used laptop">
@@ -241,12 +250,16 @@ footer{text-align:center;padding:25px;color:#68748a}
 
         <label>Product Image</label>
         <input id="marketImage" type="file" accept="image/*">
-        <p class="form-note">Choose an image smaller than 5 MB.</p>
+        <p class="form-note">Choose an image smaller than 5 MB. When editing, leave this empty to keep the existing image.</p>
 
         <label>Contact Phone</label>
         <input id="marketContact" maxlength="20" placeholder="07XXXXXXXX">
 
-        <button id="postProductBtn" onclick="postProduct()">Publish Product</button>
+        <div class="actions">
+          <button id="postProductBtn" onclick="postProduct()">Publish Product</button>
+          <button id="cancelEditBtn" class="secondary hidden" onclick="cancelProductEdit()">Cancel Edit</button>
+        </div>
+        <input id="editingProductId" type="hidden">
       </div>
       <div class="panel">
         <h3>Products and Services</h3>
@@ -266,7 +279,7 @@ footer{text-align:center;padding:25px;color:#68748a}
         <h3>How Rewards Work</h3>
         <p>Reader reward: $0.0005 per eligible read.</p>
         <p>Creator reward: $0.0010 per eligible view.</p>
-        <p>Rewards accumulate in your account. Withdrawals start at $1.50.</p>
+        <p>Rewards accumulate in your account. Withdrawals start at $1.50. Eligibility and rewards are subject to platform rules and review.</p>
       </div>
     </section>
 
@@ -294,7 +307,7 @@ footer{text-align:center;padding:25px;color:#68748a}
         <h2>Owner Dashboard</h2>
         <h3>Macumu — Owner</h3>
         <p id="ownerEmail" class="small"></p>
-        <p>Manage withdrawal requests. Send money through MTN MoMo before marking a request as Paid.</p>
+        <p>Manage withdrawal requests and marketplace listings. Send money through MTN MoMo before marking a request as Paid.</p>
       </div>
       <div class="grid">
         <div class="stat">Total Visits<strong id="ownerVisitors">—</strong></div>
@@ -308,11 +321,79 @@ footer{text-align:center;padding:25px;color:#68748a}
       </div>
     </section>
   </section>
+
+  <!-- PUBLIC LEGAL AND INFORMATION PAGES -->
+  <section id="about" class="panel legal">
+    <h2>About E-Bridge</h2>
+    <p>E-Bridge is an online platform created to help people learn, share knowledge, discover opportunities and connect with one another.</p>
+    <p>Users can share videos, books, stories, exams and notes. They can also publish job opportunities and list products or services for sale, including items such as phones, houses, electronics and other goods.</p>
+    <p>E-Bridge aims to support both content creators and readers through an eligible rewards system. Rewards are subject to platform rules, eligibility checks and available account balances.</p>
+    <p><b>Platform owner:</b> Macumu</p>
+  </section>
+
+  <section id="privacy" class="panel legal">
+    <h2>Privacy Policy</h2>
+    <p><b>Last updated: November 29, 2026</b></p>
+    <h3>1. Information We Collect</h3>
+    <p>When you use E-Bridge, we may process information associated with your Google sign-in account, such as your email address, account identifier and profile information provided by Google.</p>
+    <p>Information you submit may include uploaded content, product listings, job posts, descriptions, contact details and withdrawal request details.</p>
+    <h3>2. How We Use Information</h3>
+    <p>We use information to operate user accounts, display content and listings, provide platform features, calculate eligible rewards, process withdrawal requests, prevent misuse and improve E-Bridge.</p>
+    <h3>3. Public Content</h3>
+    <p>Content, product listings and job announcements you publish may be visible to other visitors. Do not publish passwords, private documents or information you do not want to share publicly.</p>
+    <h3>4. Third-Party Services</h3>
+    <p>E-Bridge uses Supabase for authentication, database and file storage services, and Google sign-in. Google AdSense may use cookies or similar technologies to serve and measure advertisements, subject to Google's policies and your applicable settings.</p>
+    <h3>5. Cookies and Advertising</h3>
+    <p>Third-party vendors, including Google, may use cookies to serve ads based on a user's visits to this or other websites. Users can manage advertising and cookie settings through the relevant Google controls and their browser settings.</p>
+    <h3>6. Data Security</h3>
+    <p>We use third-party services and reasonable measures to protect platform information. No online service can guarantee absolute security. Keep your Google account secure and do not share access credentials.</p>
+    <h3>7. Your Choices</h3>
+    <p>You should only upload content you have permission to share. You may contact E-Bridge to request help with account or content concerns.</p>
+    <h3>8. Policy Updates</h3>
+    <p>This Privacy Policy may be updated as the platform changes. Updates will be published on this page.</p>
+  </section>
+
+  <section id="terms" class="panel legal">
+    <h2>Terms & Conditions</h2>
+    <p><b>Last updated: November 29, 2026</b></p>
+    <h3>1. Acceptance</h3>
+    <p>By accessing or using E-Bridge, you agree to these Terms & Conditions. If you do not agree, do not use the platform.</p>
+    <h3>2. Accounts</h3>
+    <p>You are responsible for your account and all activities performed through it. Provide accurate information and keep your sign-in credentials secure.</p>
+    <h3>3. User Content</h3>
+    <p>You must own or have permission to upload and share any videos, books, stories, exams, notes, images or other materials. Do not upload unlawful, stolen, misleading, abusive or infringing content.</p>
+    <h3>4. Marketplace and Jobs</h3>
+    <p>Users are responsible for the accuracy of product descriptions, prices, contact details and job announcements. E-Bridge is a platform for connecting users and is not automatically a party to transactions between buyers and sellers. Verify products, sellers and job offers before making payments or sharing sensitive information.</p>
+    <h3>5. Editing and Removing Listings</h3>
+    <p>Users may edit or delete their own marketplace listings where the feature is available. E-Bridge may remove listings or content that violate these Terms or applicable laws.</p>
+    <h3>6. Rewards</h3>
+    <p>Rewards are subject to eligibility rules, activity verification, platform availability and account balance. Displayed reward rates are not a guarantee of income. E-Bridge may investigate suspicious activity and correct invalid or fraudulent rewards.</p>
+    <p>The minimum withdrawal request is $1.50. Withdrawal requests are reviewed by the owner. Payments are currently handled manually through MTN MoMo after review and approval. A submitted request does not guarantee immediate payment.</p>
+    <h3>7. Prohibited Activities</h3>
+    <p>Do not use E-Bridge for fraud, spam, impersonation, harmful activity, unauthorized access, fake engagement, copyright infringement or any illegal purpose.</p>
+    <h3>8. Service Availability</h3>
+    <p>Features may change, be interrupted or become unavailable. We do not guarantee uninterrupted service or a particular level of earnings.</p>
+    <h3>9. Contact</h3>
+    <p>For questions about these Terms, contact E-Bridge using the contact information below.</p>
+  </section>
+
+  <section id="contact" class="panel legal">
+    <h2>Contact E-Bridge</h2>
+    <p>For questions, support, account issues, content concerns or partnership inquiries, contact the E-Bridge owner.</p>
+    <p><b>Owner:</b> Macumu</p>
+    <p><b>WhatsApp:</b> <a href="https://wa.me/250793838345" target="_blank" rel="noopener">+250 793 838 345</a></p>
+    <p><b>WhatsApp Community:</b> <a href="https://chat.whatsapp.com/DyxwvGjP8D61uJltYZaAJq" target="_blank" rel="noopener">Join E-Bridge Community</a></p>
+  </section>
 </div>
 
 <footer>
   E-Bridge © 2026 | Earn • Learn • Connect
   <br><b>Macumu — Owner</b>
+  <br>
+  <a href="#about">About</a>
+  <a href="#privacy">Privacy Policy</a>
+  <a href="#terms">Terms & Conditions</a>
+  <a href="#contact">Contact Us</a>
 </footer>
 
 <script>
@@ -600,7 +681,7 @@ function setProgress(percent,text){
  document.getElementById("uploadProgressText").textContent=text;
 }
 
-/* JOBS: POST AND DISPLAY */
+/* JOBS */
 async function postJob(){
  if(!currentUser){message("Please sign in first.","error");return;}
  const title=document.getElementById("jobTitle").value.trim();
@@ -608,15 +689,10 @@ async function postJob(){
  const location=document.getElementById("jobLocation").value.trim();
  const salary=document.getElementById("jobSalary").value.trim();
  const contact=document.getElementById("jobContact").value.trim();
- if(!title||!description||!contact){
-  message("Enter job title, description and contact phone.","error");return;
- }
- const btn=document.getElementById("postJobBtn");
- btn.disabled=true;
+ if(!title||!description||!contact){message("Enter job title, description and contact phone.","error");return;}
+ const btn=document.getElementById("postJobBtn");btn.disabled=true;
  try{
-  const {error}=await db.from("jobs").insert({
-   user_id:currentUser.id,title,description,location,salary,contact
-  });
+  const {error}=await db.from("jobs").insert({user_id:currentUser.id,title,description,location,salary,contact});
   if(error)throw error;
   ["jobTitle","jobDescription","jobLocation","jobSalary","jobContact"].forEach(id=>document.getElementById(id).value="");
   message("Your job announcement has been published.");
@@ -626,8 +702,7 @@ async function postJob(){
 }
 
 async function loadJobs(){
- const box=document.getElementById("jobsList");
- box.textContent="Loading jobs...";
+ const box=document.getElementById("jobsList");box.textContent="Loading jobs...";
  const {data,error}=await db.from("jobs").select("*").order("created_at",{ascending:false}).limit(100);
  if(error){box.textContent="Could not load jobs: "+error.message;return;}
  box.innerHTML="";
@@ -636,64 +711,156 @@ async function loadJobs(){
   const div=document.createElement("div");div.className="content-item";
   const h=document.createElement("h3");h.textContent=item.title||item.job_title||"Job opportunity";
   const p=document.createElement("p");p.textContent=item.description||"";
-  const details=document.createElement("p");
-  details.textContent="Location: "+(item.location||"Not specified")+" | Salary: "+(item.salary||"Not specified");
+  const details=document.createElement("p");details.textContent="Location: "+(item.location||"Not specified")+" | Salary: "+(item.salary||"Not specified");
   div.append(h,p,details);
   if(item.contact){
-   const a=document.createElement("a");
-   a.href="https://wa.me/"+String(item.contact).replace(/\D/g,"");
-   a.target="_blank";a.rel="noopener";a.textContent="Contact Employer on WhatsApp";
-   div.append(a);
+   const a=document.createElement("a");a.href="https://wa.me/"+String(item.contact).replace(/\D/g,"");a.target="_blank";a.rel="noopener";a.textContent="Contact Employer on WhatsApp";div.append(a);
   }
-  const date=document.createElement("p");date.className="small";
-  date.textContent=item.created_at?new Date(item.created_at).toLocaleString():"";
+  const date=document.createElement("p");date.className="small";date.textContent=item.created_at?new Date(item.created_at).toLocaleString():"";
   div.append(date);box.append(div);
  });
 }
 
-/* MARKETPLACE: IMAGE UPLOAD, POST AND DISPLAY */
+/* MARKETPLACE: UPLOAD, EDIT AND DELETE */
+function getStoragePath(publicUrl){
+ if(!publicUrl)return null;
+ const marker="/storage/v1/object/public/ebridge-files/";
+ const index=publicUrl.indexOf(marker);
+ if(index<0)return null;
+ try{return decodeURIComponent(publicUrl.substring(index+marker.length).split("?")[0]);}
+ catch(e){return null;}
+}
+
+function canManageProduct(item){
+ return !!currentUser && (isOwner || item.user_id===currentUser.id);
+}
+
+function resetProductForm(){
+ document.getElementById("editingProductId").value="";
+ document.getElementById("marketTitle").value="";
+ document.getElementById("marketDescription").value="";
+ document.getElementById("marketPrice").value="";
+ document.getElementById("marketContact").value="";
+ document.getElementById("marketImage").value="";
+ document.getElementById("marketFormHeading").textContent="Sell Something";
+ document.getElementById("postProductBtn").textContent="Publish Product";
+ document.getElementById("cancelEditBtn").classList.add("hidden");
+}
+
+function cancelProductEdit(){
+ resetProductForm();
+ message("Product editing cancelled.");
+}
+
+function editProduct(item){
+ if(!canManageProduct(item)){message("You cannot edit this product.","error");return;}
+ document.getElementById("editingProductId").value=item.id;
+ document.getElementById("marketTitle").value=item.title||item.name||"";
+ document.getElementById("marketDescription").value=item.description||"";
+ document.getElementById("marketPrice").value=item.price||"";
+ document.getElementById("marketContact").value=item.contact||"";
+ document.getElementById("marketImage").value="";
+ document.getElementById("marketFormHeading").textContent="Edit Your Product";
+ document.getElementById("postProductBtn").textContent="Save Changes";
+ document.getElementById("cancelEditBtn").classList.remove("hidden");
+ document.getElementById("market").scrollIntoView({behavior:"smooth"});
+ message("Edit the product details, then select Save Changes.");
+}
+
 async function postProduct(){
  if(!currentUser){message("Please sign in first.","error");return;}
+ const editingId=document.getElementById("editingProductId").value;
  const title=document.getElementById("marketTitle").value.trim();
  const description=document.getElementById("marketDescription").value.trim();
  const price=Number(document.getElementById("marketPrice").value);
  const contact=document.getElementById("marketContact").value.trim();
  const file=document.getElementById("marketImage").files[0];
+
  if(!title||!description||!contact||!Number.isFinite(price)||price<=0){
   message("Complete product details and enter a valid price.","error");return;
  }
- if(!file){message("Please select a product image.","error");return;}
- if(!file.type.startsWith("image/")||file.size>5*1024*1024){
+ if(file&&(!file.type.startsWith("image/")||file.size>5*1024*1024)){
   message("Choose an image smaller than 5 MB.","error");return;
  }
- const btn=document.getElementById("postProductBtn");
- btn.disabled=true;
+
+ const btn=document.getElementById("postProductBtn");btn.disabled=true;
  let uploadedPath=null;
  try{
-  const {data:sessionData}=await db.auth.getSession();
-  if(!sessionData.session)throw new Error("Please sign in again.");
-  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-  const path=currentUser.id+"/market_"+Date.now()+"_"+safeName;
-  const {error:uploadError}=await db.storage.from("ebridge-files").upload(path,file,{contentType:file.type,upsert:false});
-  if(uploadError)throw uploadError;
-  uploadedPath=path;
-  const {data:urlData}=db.storage.from("ebridge-files").getPublicUrl(path);
-  const {error}=await db.from("marketplace").insert({
-   user_id:currentUser.id,title,description,price,image_url:urlData.publicUrl,contact
-  });
-  if(error)throw error;
-  ["marketTitle","marketDescription","marketPrice","marketContact","marketImage"].forEach(id=>document.getElementById(id).value="");
-  message("Your product has been published.");
+  let imageUrl=null;
+  if(file){
+   const {data:sessionData}=await db.auth.getSession();
+   if(!sessionData.session)throw new Error("Please sign in again.");
+   const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+   const path=currentUser.id+"/market_"+Date.now()+"_"+safeName;
+   const {error:uploadError}=await db.storage.from("ebridge-files").upload(path,file,{contentType:file.type,upsert:false});
+   if(uploadError)throw uploadError;
+   uploadedPath=path;
+   const {data:urlData}=db.storage.from("ebridge-files").getPublicUrl(path);
+   imageUrl=urlData.publicUrl;
+  }
+
+  if(editingId){
+   const {data:oldItem,error:readError}=await db.from("marketplace").select("*").eq("id",editingId).single();
+   if(readError)throw readError;
+   if(!canManageProduct(oldItem))throw new Error("You are not allowed to edit this product.");
+
+   const changes={title,description,price,contact};
+   if(imageUrl)changes.image_url=imageUrl;
+   const {error:updateError}=await db.from("marketplace").update(changes).eq("id",editingId);
+   if(updateError)throw updateError;
+
+   if(imageUrl&&oldItem.image_url){
+    const oldPath=getStoragePath(oldItem.image_url);
+    if(oldPath){
+     const {error:removeError}=await db.storage.from("ebridge-files").remove([oldPath]);
+     if(removeError)console.warn("Old image could not be removed:",removeError.message);
+    }
+   }
+   resetProductForm();
+   message("Product updated successfully.");
+  }else{
+   if(!file)throw new Error("Please select a product image.");
+   const {error}=await db.from("marketplace").insert({
+    user_id:currentUser.id,title,description,price,image_url:imageUrl,contact
+   });
+   if(error)throw error;
+   resetProductForm();
+   message("Your product has been published.");
+  }
   await loadMarket();
  }catch(e){
-  message("Could not publish product: "+e.message,"error");
-  if(uploadedPath)console.warn("An image was uploaded but the listing did not save:",uploadedPath);
+  message("Could not save product: "+e.message,"error");
+  if(uploadedPath){
+   const {error:cleanupError}=await db.storage.from("ebridge-files").remove([uploadedPath]);
+   if(cleanupError)console.warn("Uploaded image cleanup failed:",cleanupError.message);
+  }
  }finally{btn.disabled=false;}
 }
 
+async function deleteProduct(item){
+ if(!canManageProduct(item)){message("You cannot delete this product.","error");return;}
+ const name=item.title||item.name||"this product";
+ if(!confirm('Are you sure you want to delete "'+name+'"? This action cannot be undone.'))return;
+ try{
+  const {error}=await db.from("marketplace").delete().eq("id",item.id);
+  if(error)throw error;
+  if(item.image_url){
+   const path=getStoragePath(item.image_url);
+   if(path){
+    const {error:removeError}=await db.storage.from("ebridge-files").remove([path]);
+    if(removeError)console.warn("Product was deleted, but its image could not be removed:",removeError.message);
+   }
+  }
+  if(document.getElementById("editingProductId").value===String(item.id))resetProductForm();
+  message("Product deleted successfully.");
+  await loadMarket();
+ }catch(e){
+  message("Could not delete product: "+e.message,"error");
+ }
+}
+
 async function loadMarket(){
- const box=document.getElementById("marketList");
- box.textContent="Loading marketplace...";
+ const box=document.getElementById("marketList");box.textContent="Loading marketplace...";
  const {data,error}=await db.from("marketplace").select("*").order("created_at",{ascending:false}).limit(100);
  if(error){box.textContent="Could not load marketplace: "+error.message;return;}
  box.innerHTML="";
@@ -703,21 +870,26 @@ async function loadMarket(){
   const h=document.createElement("h3");h.textContent=item.title||item.name||"Product or service";
   div.append(h);
   if(item.image_url){
-   const img=document.createElement("img");img.src=item.image_url;img.alt=item.title||"Product";img.className="product-image";
+   const img=document.createElement("img");img.src=item.image_url;img.alt=item.title||"Product";img.className="product-image";img.loading="lazy";
    div.append(img);
   }
   const p=document.createElement("p");p.textContent=item.description||"";
   const price=document.createElement("h3");price.textContent=Number(item.price||0).toLocaleString()+" RWF";
   div.append(p,price);
   if(item.contact){
-   const a=document.createElement("a");
-   a.href="https://wa.me/"+String(item.contact).replace(/\D/g,"");
-   a.target="_blank";a.rel="noopener";a.textContent="Contact Seller on WhatsApp";
+   const a=document.createElement("a");a.href="https://wa.me/"+String(item.contact).replace(/\D/g,"");a.target="_blank";a.rel="noopener";a.textContent="Contact Seller on WhatsApp";
    div.append(a);
   }
-  const date=document.createElement("p");date.className="small";
-  date.textContent=item.created_at?new Date(item.created_at).toLocaleString():"";
-  div.append(date);box.append(div);
+  const date=document.createElement("p");date.className="small";date.textContent=item.created_at?new Date(item.created_at).toLocaleString():"";
+  div.append(date);
+
+  if(canManageProduct(item)){
+   const actions=document.createElement("div");actions.className="actions";
+   const edit=document.createElement("button");edit.textContent="Edit Product";edit.onclick=()=>editProduct(item);
+   const del=document.createElement("button");del.textContent="Delete Product";del.className="danger";del.onclick=()=>deleteProduct(item);
+   actions.append(edit,del);div.append(actions);
+  }
+  box.append(div);
  });
 }
 
@@ -767,8 +939,7 @@ async function loadHistory(){
 
 async function loadOwnerRequests(){
  if(!isOwner)return;
- const box=document.getElementById("ownerWithdrawals");
- box.textContent="Loading withdrawal requests...";
+ const box=document.getElementById("ownerWithdrawals");box.textContent="Loading withdrawal requests...";
  const {data,error}=await db.from("withdrawals").select("id,amount,method,phone,fee_rwf,status,created_at").order("created_at",{ascending:false});
  if(error){box.textContent="Could not load requests: "+error.message;return;}
  document.getElementById("ownerRequests").textContent=data?.length||0;
@@ -777,24 +948,19 @@ async function loadOwnerRequests(){
  data.forEach(item=>{
   const div=document.createElement("div");div.className="content-item";
   const title=document.createElement("h3");title.textContent="$"+Number(item.amount).toFixed(2)+" withdrawal";
-  const details=document.createElement("p");
-  details.textContent="MTN MoMo: "+(item.phone||"Not provided")+" | Fee: "+(item.fee_rwf??0)+" RWF";
+  const details=document.createElement("p");details.textContent="MTN MoMo: "+(item.phone||"Not provided")+" | Fee: "+(item.fee_rwf??0)+" RWF";
   const status=document.createElement("p");status.textContent="Status: "+(item.status||"Pending");
   const date=document.createElement("p");date.className="small";date.textContent=item.created_at?new Date(item.created_at).toLocaleString():"";
   div.append(title,details,status,date);
   const actions=document.createElement("div");actions.className="actions";
   const current=(item.status||"").toLowerCase();
   if(current==="pending"){
-   const approve=document.createElement("button");approve.textContent="Approve";
-   approve.onclick=()=>updateWithdrawal(item.id,"Approved");
-   actions.append(approve);
+   const approve=document.createElement("button");approve.textContent="Approve";approve.onclick=()=>updateWithdrawal(item.id,"Approved");actions.append(approve);
   }
   if(current==="pending"||current==="approved"){
    const paid=document.createElement("button");paid.textContent="Mark as Paid";
    paid.onclick=()=>{
-    if(confirm("Have you already sent $"+Number(item.amount).toFixed(2)+" to "+item.phone+" through MTN MoMo? Only confirm after sending the money.")){
-     updateWithdrawal(item.id,"Paid");
-    }
+    if(confirm("Have you already sent $"+Number(item.amount).toFixed(2)+" to "+item.phone+" through MTN MoMo? Only confirm after sending the money."))updateWithdrawal(item.id,"Paid");
    };
    actions.append(paid);
   }
@@ -826,4 +992,3 @@ db.auth.getSession().then(({data,error})=>{
 </script>
 </body>
 </html>
-
