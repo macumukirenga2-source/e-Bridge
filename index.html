@@ -654,4 +654,267 @@ async function deleteProduct(id){
  if(error)return notify("Delete failed: "+error.message,"error");
  notify("Product deleted.");
  loadMarketplace();
+}/* REWARDS */
+async function loadBalance(){
+ if(!currentUser)return;
+ try{
+  const {data,error}=await db.rpc("get_my_reward_balance");
+  if(error)throw error;
+  balance=Number(data?.balance??data??0);
+  if(!Number.isFinite(balance))balance=0;
+  $("rewardBalance").textContent="$"+balance.toFixed(4);
+  $("userBalance").textContent="$"+balance.toFixed(4);
+  $("rwfBalance").textContent=Math.round(balance*1400).toLocaleString()+" RWF";
+ }catch(e){
+  console.error("Balance error:",e.message);
+ }
 }
+
+/* WITHDRAWAL FEE */
+function calculateFee(amount){
+ if(amount<=0)return 0;
+ if(amount<=1.5)return 50;
+ if(amount<=3)return 100;
+ return 150;
+}
+
+$("withdrawAmount").addEventListener("input",()=>{
+ const amount=Number($("withdrawAmount").value);
+ const fee=calculateFee(amount);
+ const rwf=Math.round(amount*1400);
+ $("feeInfo").textContent=amount>0?
+  "Estimated value: "+rwf.toLocaleString()+" RWF | Withdrawal fee: "+fee+" RWF":
+  "Enter an amount to calculate the fee.";
+});
+
+async function requestWithdrawal(){
+ const amount=Number($("withdrawAmount").value);
+ const phone=$("withdrawPhone").value.trim();
+ if(!amount||amount<1.5)return notify("Minimum withdrawal is $1.50.","error");
+ if(amount>balance)return notify("Your available balance is insufficient.","error");
+ if(!/^(\+?250)?7\d{8}$/.test(phone.replace(/\s/g,"")))return notify("Enter a valid Rwanda mobile number.","error");
+ const btn=$("withdrawBtn");
+ btn.disabled=true;
+ try{
+  const {data,error}=await db.rpc("request_withdrawal",{
+   p_amount:amount,
+   p_phone:phone
+  });
+  if(error)throw error;
+  notify("Withdrawal request submitted. The owner will review it.");
+  $("withdrawAmount").value="";
+  $("withdrawPhone").value="";
+  $("feeInfo").textContent="Your request is awaiting review.";
+  await loadBalance();
+  await loadWithdrawalHistory();
+ }catch(e){
+  notify("Withdrawal request failed: "+e.message,"error");
+ }finally{btn.disabled=false;}
+}
+
+/* WITHDRAWAL HISTORY */
+async function loadWithdrawalHistory(){
+ const box=$("withdrawalHistory");
+ const {data,error}=await db.from("withdrawals")
+  .select("*").eq("user_id",currentUser.id)
+  .order("created_at",{ascending:false});
+ if(error){box.textContent="Could not load history: "+error.message;return;}
+ box.innerHTML=data.length?data.map(w=>`
+  <div class="content-item">
+   <b>$${Number(w.amount||0).toFixed(2)}</b>
+   <p>Phone: ${escapeHTML(w.phone||w.phone_number||"")}</p>
+   <p>Status: <b>${escapeHTML(w.status||"Pending")}</b></p>
+   <p class="small">${formatDate(w.created_at)}</p>
+  </div>`).join(""):"No withdrawal requests yet.";
+}
+
+/* OWNER DASHBOARD */
+async function loadOwnerDashboard(){
+ if(!isOwner)return;
+ try{
+  const {data,error}=await db.rpc("get_ebridge_admin_stats");
+  if(error)throw error;
+  const stats=Array.isArray(data)?data[0]:data;
+  if(stats){
+   $("ownerVisitors").textContent=stats.total_visits??stats.visitors??"—";
+   $("ownerUsers").textContent=stats.total_users??stats.registered_users??"—";
+   $("ownerContent").textContent=stats.total_content??stats.content_count??"—";
+   $("ownerJobs").textContent=stats.total_jobs??stats.jobs_count??"—";
+   $("ownerProducts").textContent=stats.total_products??stats.products_count??"—";
+   $("ownerRequests").textContent=stats.pending_withdrawals??stats.total_withdrawals??"—";
+   $("ownerRewards").textContent=stats.total_reward_events??"—";
+  }
+ }catch(e){console.error("Admin stats:",e.message);}
+ await loadOwnerRequests();
+ await loadRegisteredUsers();
+}
+
+/* REGISTERED USERS — OWNER ONLY */
+async function loadRegisteredUsers(){
+ if(!isOwner)return;
+ const box=$("registeredUsersList");
+ box.textContent="Loading registered users...";
+ try{
+  const {data,error}=await db.from("profiles")
+   .select("id,full_name,email,created_at")
+   .order("created_at",{ascending:false}).limit(500);
+  if(error)throw error;
+  $("registeredUsersTotal").textContent="Registered users displayed: "+data.length;
+  box.innerHTML=data.length?data.map((u,i)=>`
+   <div class="user-record">
+    <b>${i+1}. ${escapeHTML(u.full_name||"Name not provided")}</b>
+    <p>${escapeHTML(u.email||"No email")}</p>
+    <p class="small">Registered: ${formatDate(u.created_at)}</p>
+   </div>`).join(""):"No registered users found.";
+ }catch(e){
+  box.textContent="Could not load registered users: "+e.message;
+ }
+}
+
+/* OWNER WITHDRAWAL REVIEW */
+async function loadOwnerRequests(){
+ if(!isOwner)return;
+ const box=$("ownerWithdrawals");
+ const {data,error}=await db.from("withdrawals")
+  .select("*").order("created_at",{ascending:false}).limit(200);
+ if(error){box.textContent="Could not load requests: "+error.message;return;}
+ box.innerHTML=data.length?data.map(w=>`
+  <div class="content-item">
+   <b>Request: $${Number(w.amount||0).toFixed(2)}</b>
+   <p>User ID: ${escapeHTML(w.user_id||"")}</p>
+   <p>MTN Phone: ${escapeHTML(w.phone||w.phone_number||"")}</p>
+   <p>Status: <b>${escapeHTML(w.status||"Pending")}</b></p>
+   <p class="small">${formatDate(w.created_at)}</p>
+   ${String(w.status).toLowerCase()==="pending"?`
+    <div class="actions">
+     <button onclick="approveWithdrawal('${escapeAttr(w.id)}')">Approve</button>
+     <button class="danger" onclick="rejectWithdrawal('${escapeAttr(w.id)}')">Reject</button>
+    </div>`:""}
+   ${String(w.status).toLowerCase()==="approved"?`
+    <button onclick="markWithdrawalPaid('${escapeAttr(w.id)}')">Mark as Paid</button>`:""}
+  </div>`).join(""):"No withdrawal requests.";
+}
+
+async function approveWithdrawal(id){
+ if(!isOwner)return;
+ if(!confirm("Approve this withdrawal request?"))return;
+ const {error}=await db.from("withdrawals").update({status:"approved"})
+  .eq("id",id);
+ if(error)return notify("Approval failed: "+error.message,"error");
+ notify("Withdrawal approved. Send the money manually through MTN MoMo.");
+ loadOwnerRequests();
+}
+
+async function rejectWithdrawal(id){
+ if(!isOwner)return;
+ if(!confirm("Reject this withdrawal request?"))return;
+ const {error}=await db.from("withdrawals").update({status:"rejected"})
+  .eq("id",id);
+ if(error)return notify("Rejection failed: "+error.message,"error");
+ notify("Withdrawal rejected.");
+ loadOwnerRequests();
+}
+
+async function markWithdrawalPaid(id){
+ if(!isOwner)return;
+ if(!confirm("Have you already sent the MTN MoMo payment?"))return;
+ const {error}=await db.from("withdrawals").update({
+  status:"paid",
+  paid_at:new Date().toISOString()
+ }).eq("id",id);
+ if(error)return notify("Could not mark as paid: "+error.message,"error");
+ notify("Withdrawal marked as paid.");
+ loadOwnerRequests();
+}
+
+/* ADSTERRA BANNER SETTINGS */
+const MOBILE_BANNER_KEY="451525eb5d5d9d0af24ff66917cc8c8b";
+const DESKTOP_BANNER_KEY="59edf013bdc04c3d6089590d2eb7d965";
+
+function hideRotatingAd(){
+ $("rotatingAd").style.display="none";
+ $("adsterraSlot").innerHTML="";
+ adVisible=false;
+ if(adTimer){clearTimeout(adTimer);adTimer=null;}
+}
+
+function showRotatingAd(){
+ if(!currentUser||!appStarted)return;
+ const activeTab=document.querySelector(".tab:not(.hidden)");
+ if(!activeTab||activeTab.id==="home")return;
+ const mobile=window.innerWidth<=600;
+ const key=mobile?MOBILE_BANNER_KEY:DESKTOP_BANNER_KEY;
+ const slot=$("adsterraSlot");
+ slot.innerHTML="";
+
+ /*
+  IMPORTANT:
+  Replace this iframe with the exact Banner code generated
+  by your Adsterra Publisher account if Adsterra supplied
+  a different script or iframe code.
+ */
+ const frame=document.createElement("iframe");
+ frame.src="https://bauval.org/22/"+key;
+ frame.width=mobile?"320":"468";
+ frame.height=mobile?"50":"60";
+ frame.loading="lazy";
+ frame.title="Advertisement";
+ frame.setAttribute("scrolling","no");
+ frame.setAttribute("frameborder","0");
+ frame.style.cssText="border:0;max-width:100%;overflow:hidden";
+ slot.appendChild(frame);
+
+ $("rotatingAd").style.display="block";
+ adVisible=true;
+}
+
+function scheduleAd(){
+ if(adTimer)clearTimeout(adTimer);
+ hideRotatingAd();
+ const activeTab=document.querySelector(".tab:not(.hidden)");
+ if(!currentUser||!appStarted||!activeTab||activeTab.id==="home")return;
+ adTimer=setTimeout(showRotatingAd,120000);
+}
+
+function closeRotatingAd(){
+ hideRotatingAd();
+ const activeTab=document.querySelector(".tab:not(.hidden)");
+ if(currentUser&&activeTab&&activeTab.id!=="home"){
+  adTimer=setTimeout(showRotatingAd,120000);
+ }
+}
+
+/* HELPERS */
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+function escapeAttr(value){return escapeHTML(value);}
+function formatDate(value){
+ if(!value)return "Date unavailable";
+ const d=new Date(value);
+ return isNaN(d)?"Date unavailable":d.toLocaleString();
+}
+
+/* STARTUP */
+async function initializeEBridge(){
+ const savedLanguage=localStorage.getItem("ebridge_language")||"en";
+ $("language").value=savedLanguage;
+ changeLanguage(savedLanguage);
+ const {data,error}=await db.auth.getSession();
+ if(error)console.error(error.message);
+ if(data?.session?.user)await startApplication(data.session.user);
+ db.auth.onAuthStateChange(async(event,session)=>{
+  if(session?.user&&!appStarted){
+   await startApplication(session.user);
+  }
+  if(!session?.user&&appStarted){
+   window.location.reload();
+  }
+ });
+}
+initializeEBridge();
+</script>
+</body>
+</html>
