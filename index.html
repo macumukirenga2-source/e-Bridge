@@ -2,1109 +2,897 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>E-Bridge | Earn, Learn & Connect</title>
-<meta name="description" content="E-Bridge - Learn, Share, Connect and Earn">
-<link rel="canonical" href="https://macumukirenga2-source.github.io/e-Bridge/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Bridge</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root{
- --navy:#101d38;
- --gold:#f5bd35;
- --bg:#f3f5fa;
- --white:#fff;
- --green:#159b69;
- --red:#c0392b;
- --text:#18243a;
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:Arial,sans-serif;
 }
-*{box-sizing:border-box}
+
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:var(--bg);
- color:var(--text);
+  background:#f4f7fb;
+  color:#172033;
 }
-header{
- background:var(--navy);
- color:#fff;
- padding:15px 20px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- flex-wrap:wrap;
-}
-.logo{
- color:var(--gold);
- font-size:23px;
- font-weight:800;
- letter-spacing:1px;
-}
-.container{
- max-width:1150px;
- margin:auto;
- padding:16px;
-}
-.panel,.card{
- background:#fff;
- border-radius:14px;
- padding:18px;
- margin-bottom:16px;
- box-shadow:0 2px 10px rgba(16,29,56,.08);
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
- gap:14px;
-}
-.stat{
- background:var(--navy);
- color:#fff;
- padding:18px;
- border-radius:12px;
-}
-.stat strong{
- display:block;
- color:var(--gold);
- font-size:25px;
- margin-top:8px;
-}
+
 button{
- border:0;
- border-radius:8px;
- padding:11px 15px;
- background:var(--gold);
- font-weight:bold;
- cursor:pointer;
+  cursor:pointer;
 }
-button:hover{opacity:.9}
-button:disabled{opacity:.5}
-.secondary{
- background:#e9edf4;
- color:var(--text);
+
+.hidden{
+  display:none!important;
 }
-.danger{
- background:var(--red);
- color:#fff;
+
+/* LOGIN */
+#authScreen{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:linear-gradient(135deg,#101d38,#173b70);
 }
-input,textarea,select{
- width:100%;
- padding:12px;
- margin:6px 0 13px;
- border:1px solid #d8deea;
- border-radius:8px;
- font:inherit;
+
+.login-box{
+  width:100%;
+  max-width:430px;
+  background:white;
+  padding:35px 25px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 15px 50px rgba(0,0,0,.25);
 }
-textarea{min-height:90px}
-label{
- font-weight:bold;
- font-size:14px;
+
+.logo{
+  font-size:32px;
+  font-weight:bold;
+  color:#f5b800;
+  margin-bottom:10px;
 }
-.hidden{display:none!important}
-.small{
- font-size:13px;
- color:#68748a;
+
+.login-box h2{
+  margin:10px 0;
 }
-nav{
- display:flex;
- flex-wrap:wrap;
- gap:7px;
- margin-bottom:15px;
+
+.login-box p{
+  color:#667085;
+  margin-bottom:25px;
 }
-nav button{
- background:#fff;
- border:1px solid #ddd;
+
+.google-btn{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  background:#fff;
+  border:1px solid #d0d5dd;
+  font-size:16px;
+  font-weight:bold;
 }
-nav button.active{
- background:var(--gold);
+
+.google-btn:hover{
+  background:#f5f5f5;
 }
+
+.message{
+  margin-top:15px;
+  padding:10px;
+  border-radius:8px;
+  font-size:14px;
+}
+
+/* APP */
+#app{
+  min-height:100vh;
+}
+
+header{
+  height:65px;
+  background:#101d38;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 20px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+.brand{
+  color:#f5b800;
+  font-size:23px;
+  font-weight:bold;
+}
+
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.user-name{
+  font-size:14px;
+}
+
+.logout{
+  background:#e53935;
+  color:white;
+  border:none;
+  padding:9px 13px;
+  border-radius:7px;
+}
+
+/* SIDEBAR */
+.layout{
+  display:flex;
+}
+
+.sidebar{
+  width:230px;
+  background:#101d38;
+  min-height:calc(100vh - 65px);
+  padding:15px 10px;
+  position:fixed;
+  left:0;
+  top:65px;
+  bottom:0;
+  overflow-y:auto;
+}
+
+.nav-btn{
+  width:100%;
+  border:none;
+  background:transparent;
+  color:white;
+  text-align:left;
+  padding:13px 15px;
+  margin:3px 0;
+  border-radius:8px;
+  font-size:15px;
+}
+
+.nav-btn:hover,
+.nav-btn.active{
+  background:#1d355d;
+  color:#f5b800;
+}
+
+.main{
+  margin-left:230px;
+  width:calc(100% - 230px);
+  padding:25px;
+}
+
+/* SECTIONS */
+.section{
+  display:none;
+}
+
+.section.active{
+  display:block;
+}
+
+.hero{
+  background:linear-gradient(135deg,#173b70,#101d38);
+  color:white;
+  padding:30px;
+  border-radius:18px;
+  margin-bottom:20px;
+}
+
+.hero h1{
+  color:#f5b800;
+  margin-bottom:10px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+  margin:20px 0;
+}
+
+.card{
+  background:white;
+  border-radius:14px;
+  padding:20px;
+  box-shadow:0 3px 15px rgba(0,0,0,.08);
+}
+
+.card h3{
+  margin-bottom:8px;
+}
+
+.stat{
+  font-size:28px;
+  font-weight:bold;
+  color:#173b70;
+}
+
+.form-card{
+  background:white;
+  padding:22px;
+  border-radius:15px;
+  box-shadow:0 3px 15px rgba(0,0,0,.08);
+  margin-bottom:20px;
+}
+
+input,
+select,
+textarea{
+  width:100%;
+  padding:12px;
+  margin:7px 0 13px;
+  border:1px solid #d0d5dd;
+  border-radius:8px;
+  outline:none;
+}
+
+textarea{
+  min-height:100px;
+  resize:vertical;
+}
+
+.primary{
+  background:#173b70;
+  color:white;
+  border:none;
+  padding:12px 18px;
+  border-radius:8px;
+}
+
+.primary:hover{
+  background:#101d38;
+}
+
+.yellow{
+  background:#f5b800;
+  color:#101d38;
+  border:none;
+  padding:12px 18px;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+/* CONTENT */
+.content-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:15px;
+}
+
 .content-item{
- border-bottom:1px solid #eee;
- padding:15px 0;
+  background:white;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 3px 15px rgba(0,0,0,.08);
 }
-.content-item:last-child{border-bottom:0}
-.content-item img,
-.content-item video{
- width:100%;
- max-height:350px;
- object-fit:contain;
- background:#111;
- border-radius:8px;
+
+.content-item img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
 }
-.product-image{
- width:100%;
- max-width:350px;
- max-height:280px;
- object-fit:contain;
- border-radius:8px;
+
+.content-body{
+  padding:15px;
 }
-.actions{
- display:flex;
- flex-wrap:wrap;
- gap:8px;
- margin-top:10px;
+
+.badge{
+  display:inline-block;
+  background:#eef4ff;
+  color:#173b70;
+  padding:5px 8px;
+  border-radius:20px;
+  font-size:12px;
+  margin-bottom:8px;
 }
-#message{
- display:none;
- padding:12px;
- border-radius:8px;
- margin-bottom:12px;
+
+/* TABLE */
+.table-wrap{
+  overflow-x:auto;
+  background:white;
+  border-radius:12px;
+  padding:10px;
 }
-.success{
- background:#e2f8ed;
- color:#126a43;
+
+table{
+  width:100%;
+  border-collapse:collapse;
 }
-.error{
- background:#ffe8e8;
- color:#a21d1d;
+
+th,td{
+  padding:12px;
+  border-bottom:1px solid #eee;
+  text-align:left;
 }
-.auth{
- text-align:center;
- max-width:650px;
- margin:30px auto;
+
+th{
+  background:#f4f7fb;
 }
-.google{
- background:#fff;
- border:1px solid #ddd;
- color:#222;
- width:100%;
- max-width:400px;
- font-size:16px;
- padding:14px;
-}
-footer{
- text-align:center;
- padding:30px 15px;
- color:#68748a;
-}
-footer a{
- margin:0 8px;
-}
+
+/* ADS */
 .ad-box{
- display:none;
- background:#fff;
- border:1px solid #e3e7ef;
- border-radius:10px;
- padding:8px;
- margin:12px auto;
- text-align:center;
- overflow:hidden;
+  margin:20px 0;
+  padding:10px;
+  text-align:center;
+  background:white;
+  border-radius:10px;
+  min-height:60px;
 }
-.ad-label{
- font-size:10px;
- color:#8992a2;
- margin-bottom:5px;
-}
-.user-record{
- border-bottom:1px solid #eee;
- padding:12px 0;
- overflow-wrap:anywhere;
-}
-.owner{
- border-left:5px solid var(--gold);
-}
-@media(max-width:600px){
- header{padding:13px}
- .container{padding:10px}
- .stat strong{font-size:21px}
+
+/* MOBILE */
+@media(max-width:800px){
+
+  header{
+    padding:0 12px;
+  }
+
+  .user-name{
+    display:none;
+  }
+
+  .sidebar{
+    width:70px;
+  }
+
+  .nav-btn{
+    text-align:center;
+    padding:13px 5px;
+    font-size:0;
+  }
+
+  .nav-btn::first-letter{
+    font-size:20px;
+  }
+
+  .main{
+    margin-left:70px;
+    width:calc(100% - 70px);
+    padding:15px;
+  }
+
+  .hero{
+    padding:22px;
+  }
+
+  .brand{
+    font-size:19px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
- <div class="logo">E-BRIDGE</div>
-
- <div id="accountLabel">
-  Earn • Learn • Connect
- </div>
-
- <div style="display:flex;gap:8px;align-items:center">
-  <select id="language" style="width:auto;margin:0">
-   <option value="en">English</option>
-   <option value="rw">Kinyarwanda</option>
-   <option value="fr">Français</option>
-  </select>
-
-  <button id="logoutBtn" class="hidden" onclick="logout()">
-   Log out
-  </button>
- </div>
-</header>
-
-<div class="container">
-
-<div id="message"></div>
-
 <!-- LOGIN -->
-<section id="authSection" class="panel auth">
+<div id="authScreen">
 
- <h1>Welcome to E-Bridge</h1>
+  <div class="login-box">
 
- <p>
-  <b>Earn • Learn • Connect</b>
- </p>
+    <div class="logo">E-Bridge</div>
 
- <p>
-  Sign in securely with your Google account to use E-Bridge.
- </p>
+    <h2>Welcome to E-Bridge</h2>
 
- <button
-  id="googleBtn"
-  class="google"
-  onclick="googleLogin()">
-  🌐 Sign in with Google
- </button>
+    <p>
+      Learn • Share • Earn • Work • Sell
+    </p>
 
- <p class="small">
-  No separate E-Bridge account or email confirmation is required.
-  Your Google account is used to sign in.
- </p>
+    <button class="google-btn" onclick="googleLogin()">
+      🌐 Sign in with Google
+    </button>
 
- <hr>
+    <div id="authMessage"></div>
 
- <h3>What you can do on E-Bridge</h3>
-
- <div class="grid">
-  <div class="card">
-   🎬<br><b>Videos</b>
   </div>
 
-  <div class="card">
-   📚<br><b>Books</b>
-  </div>
-
-  <div class="card">
-   📖<br><b>Stories</b>
-  </div>
-
-  <div class="card">
-   📝<br><b>Exams & Notes</b>
-  </div>
-
-  <div class="card">
-   💼<br><b>Jobs</b>
-  </div>
-
-  <div class="card">
-   🛒<br><b>Marketplace</b>
-  </div>
- </div>
-
-</section>
-
-
-<!-- APPLICATION -->
-<section id="appSection" class="hidden">
-
-<nav id="mainNav">
-
- <button class="active" onclick="showTab('home',this)">
-  Home
- </button>
-
- <button onclick="showTab('user',this)">
-  My Dashboard
- </button>
-
- <button onclick="showTab('content',this)">
-  Explore
- </button>
-
- <button onclick="showTab('upload',this)">
-  Upload
- </button>
-
- <button onclick="showTab('jobs',this)">
-  Jobs
- </button>
-
- <button onclick="showTab('market',this)">
-  Marketplace
- </button>
-
- <button onclick="showTab('rewards',this)">
-  Rewards
- </button>
-
- <button onclick="showTab('withdraw',this)">
-  Withdraw
- </button>
-
- <button onclick="showTab('history',this)">
-  History
- </button>
-
- <button
-  id="ownerNav"
-  class="hidden"
-  onclick="showTab('owner',this)">
-  Owner Dashboard
- </button>
-
-</nav>
-
-
-<!-- AD -->
-<div id="rotatingAd" class="ad-box">
- <div class="ad-label">ADVERTISEMENT</div>
- <div id="rotatingAdContent"></div>
 </div>
 
 
+<!-- APP -->
+<div id="app" class="hidden">
+
+<header>
+
+  <div class="brand">E-Bridge</div>
+
+  <div class="header-right">
+
+    <span id="userName" class="user-name"></span>
+
+    <button class="logout" onclick="logout()">
+      Logout
+    </button>
+
+  </div>
+
+</header>
+
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+<button class="nav-btn active" onclick="showSection('home')">
+🏠 Home
+</button>
+
+<button class="nav-btn" onclick="showSection('dashboard')">
+👤 My Dashboard
+</button>
+
+<button class="nav-btn" onclick="showSection('explore')">
+🔎 Explore
+</button>
+
+<button class="nav-btn" onclick="showSection('upload')">
+⬆️ Upload
+</button>
+
+<button class="nav-btn" onclick="showSection('jobs')">
+💼 Jobs
+</button>
+
+<button class="nav-btn" onclick="showSection('marketplace')">
+🛒 Marketplace
+</button>
+
+<button class="nav-btn" onclick="showSection('rewards')">
+💰 Rewards
+</button>
+
+<button class="nav-btn" onclick="showSection('withdraw')">
+💳 Withdraw
+</button>
+
+<button class="nav-btn" onclick="showSection('history')">
+📜 History
+</button>
+
+<button id="ownerNav"
+        class="nav-btn hidden"
+        onclick="showSection('owner')">
+👑 Owner Dashboard
+</button>
+
+</aside>
+
+
+<!-- MAIN -->
+<main class="main">
+
+
 <!-- HOME -->
-<section id="home" class="tab">
+<section id="home" class="section active">
 
- <div class="panel">
+<div class="hero">
 
-  <h2>Welcome to E-Bridge</h2>
+<h1>Welcome to E-Bridge</h1>
 
-  <p>
-   E-Bridge is a platform for learning, sharing,
-   opportunities, jobs, marketplace and eligible rewards.
-  </p>
+<p>
+A platform where people can learn, share, work, sell and earn.
+</p>
 
-  <p>
-   <b>Creators and readers can both earn eligible rewards.</b>
-  </p>
+</div>
 
-  <p id="userEmail"></p>
+<div class="cards">
 
-  <p>
-   <b>Owner:</b> Macumu
-  </p>
+<div class="card">
+<h3>📚 Learning</h3>
+<p>Books, notes, exams and educational content.</p>
+</div>
 
-  <div class="actions">
+<div class="card">
+<h3>🎥 Videos</h3>
+<p>Upload and discover useful videos.</p>
+</div>
 
-   <a
-    href="https://chat.whatsapp.com/DyxwvGjP8D61uJltYZaAJq"
-    target="_blank"
-    rel="noopener">
-    <button>Join WhatsApp Community</button>
-   </a>
+<div class="card">
+<h3>💼 Jobs</h3>
+<p>Find jobs and publish job opportunities.</p>
+</div>
 
-   <a
-    href="https://wa.me/250793838345"
-    target="_blank"
-    rel="noopener">
-    <button>Contact on WhatsApp</button>
-   </a>
+<div class="card">
+<h3>🛒 Marketplace</h3>
+<p>Buy and sell products and services.</p>
+</div>
 
-  </div>
+</div>
 
- </div>
+<div class="ad-box">
 
+<!-- Adsterra Native -->
+<script async="async"
+src="https://bauval.org/21/ad4fe3e63eba10293ceae3e21aaecc12">
+</script>
 
- <h2>Explore E-Bridge</h2>
+<div id="container-ad4fe3e63eba10293ceae3e21aaecc12"></div>
 
- <div class="grid">
-
-  <div class="card">
-   <h3>🎬 Videos</h3>
-   <p>Watch and share videos.</p>
-   <button onclick="goTab('content','Video')">
-    Explore
-   </button>
-  </div>
-
-  <div class="card">
-   <h3>📚 Books</h3>
-   <p>Read educational books.</p>
-   <button onclick="goTab('content','Book')">
-    Explore
-   </button>
-  </div>
-
-  <div class="card">
-   <h3>📖 Stories</h3>
-   <p>Discover stories.</p>
-   <button onclick="goTab('content','Story')">
-    Explore
-   </button>
-  </div>
-
-  <div class="card">
-   <h3>📝 Exams</h3>
-   <p>Find exams and past papers.</p>
-   <button onclick="goTab('content','Exam')">
-    Explore
-   </button>
-  </div>
-
-  <div class="card">
-   <h3>📒 Notes</h3>
-   <p>Study useful notes.</p>
-   <button onclick="goTab('content','Note')">
-    Explore
-   </button>
-  </div>
-
-  <div class="card">
-   <h3>💼 Jobs</h3>
-   <p>Find and post jobs.</p>
-   <button onclick="goTab('jobs')">
-    Explore
-   </button>
-  </div>
-
-  <div class="card">
-   <h3>🛒 Marketplace</h3>
-   <p>Buy and sell products/services.</p>
-   <button onclick="goTab('market')">
-    Explore
-   </button>
-  </div>
-
- </div>
-
-
- <!-- NATIVE AD -->
- <div class="panel" style="text-align:center">
-
-  <div class="ad-label">
-   ADVERTISEMENT
-  </div>
-
-  <script
-   async
-   data-cfasync="false"
-   src="https://bauval.org/21/ad4fe3e63eba10293ceae3e21aaecc12">
-  </script>
-
-  <div id="container-ad4fe3e63eba10293ceae3e21aaecc12"></div>
-
- </div>
+</div>
 
 </section>
 
 
-<!-- USER DASHBOARD -->
-<section id="user" class="tab hidden">
+<!-- DASHBOARD -->
+<section id="dashboard" class="section">
 
- <h2>My Dashboard</h2>
+<h2>My Dashboard</h2>
 
- <div class="panel">
+<div class="cards">
 
-  <h3 id="profileName">
-   My Account
-  </h3>
+<div class="card">
+<h3>👤 Account</h3>
+<p id="dashName">Loading...</p>
+<p id="dashEmail">Loading...</p>
+</div>
 
-  <p id="profileEmail"></p>
+<div class="card">
+<h3>💰 Balance</h3>
+<div class="stat" id="dashBalance">$0.00</div>
+<p id="dashBalanceRwf">0 RWF</p>
+</div>
 
-  <p class="small">
-   Your personal E-Bridge account.
-  </p>
+<div class="card">
+<h3>📊 Status</h3>
+<p>Active E-Bridge user</p>
+</div>
 
- </div>
-
- <div class="grid">
-
-  <div class="stat">
-   My Uploads
-   <strong id="myUploadCount">
-    0
-   </strong>
-  </div>
-
-  <div class="stat">
-   My Balance
-   <strong id="userBalance">
-    $0.0000
-   </strong>
-  </div>
-
-  <div class="stat">
-   Minimum Withdrawal
-   <strong>
-    $1.50
-   </strong>
-  </div>
-
- </div>
-
- <div class="panel">
-
-  <h3>My Recent Uploads</h3>
-
-  <div id="myUploads">
-   Loading...
-  </div>
-
- </div>
+</div>
 
 </section>
 
 
-<!-- CONTENT -->
-<section id="content" class="tab hidden">
+<!-- EXPLORE -->
+<section id="explore" class="section">
 
- <h2>Explore Content</h2>
+<h2>Explore Content</h2>
 
- <label>
-  Filter
- </label>
+<div id="contentList" class="content-grid">
 
- <select id="contentFilter" onchange="loadContent()">
+<p>Loading content...</p>
 
-  <option value="">
-   All Content
-  </option>
-
-  <option value="Video">
-   Video
-  </option>
-
-  <option value="Book">
-   Book
-  </option>
-
-  <option value="Story">
-   Story
-  </option>
-
-  <option value="Exam">
-   Exam
-  </option>
-
-  <option value="Note">
-   Note
-  </option>
-
- </select>
-
- <div id="contentList">
-  Loading content...
- </div>
+</div>
 
 </section>
 
 
 <!-- UPLOAD -->
-<section id="upload" class="tab hidden">
+<section id="upload" class="section">
 
- <div class="panel">
+<h2>Upload Content</h2>
 
-  <h2>Upload Content</h2>
+<div class="form-card">
 
-  <label>
-   Title
-  </label>
+<label>Content title</label>
 
-  <input
-   id="uploadTitle"
-   maxlength="150"
-   placeholder="Content title">
+<input
+id="contentTitle"
+type="text"
+placeholder="Enter title">
 
-  <label>
-   Description
-  </label>
+<label>Content type</label>
 
-  <textarea
-   id="uploadDescription"
-   maxlength="2000"
-   placeholder="Describe your content">
-  </textarea>
+<select id="contentType">
 
-  <label>
-   Type
-  </label>
+<option value="video">Video</option>
+<option value="book">Book</option>
+<option value="story">Story</option>
+<option value="exam">Exam</option>
+<option value="notes">Notes</option>
+<option value="image">Image</option>
+<option value="audio">Audio</option>
+<option value="other">Other</option>
 
-  <select id="uploadType">
-   <option>Video</option>
-   <option>Book</option>
-   <option>Story</option>
-   <option>Exam</option>
-   <option>Note</option>
-  </select>
+</select>
 
-  <label>
-   File
-  </label>
+<label>Description</label>
 
-  <input
-   id="uploadFile"
-   type="file"
-   accept="image/*,video/*,.pdf,.doc,.docx,.txt">
+<textarea
+id="contentDescription"
+placeholder="Describe your content"></textarea>
 
-  <p class="small">
-   Maximum file size: 50 MB.
-  </p>
+<label>Select file</label>
 
-  <button
-   id="uploadBtn"
-   onclick="uploadContent()">
-   Upload Content
-  </button>
+<input
+id="contentFile"
+type="file"
+accept="*/*">
 
- </div>
+<button
+class="primary"
+onclick="uploadContent()">
+
+⬆️ Upload
+
+</button>
+
+<div id="uploadStatus"></div>
+
+</div>
 
 </section>
 
 
 <!-- JOBS -->
-<section id="jobs" class="tab hidden">
+<section id="jobs" class="section">
 
- <div class="panel">
+<h2>Jobs</h2>
 
-  <h2>Post a Job</h2>
+<div class="form-card">
 
-  <label>Job Title</label>
-  <input id="jobTitle" maxlength="150">
+<h3>Post a Job</h3>
 
-  <label>Description</label>
-  <textarea id="jobDescription" maxlength="3000"></textarea>
+<input
+id="jobTitle"
+placeholder="Job title">
 
-  <label>Location</label>
-  <input id="jobLocation" maxlength="150">
+<input
+id="jobLocation"
+placeholder="Location">
 
-  <label>Salary</label>
-  <input id="jobSalary" maxlength="100">
+<textarea
+id="jobDescription"
+placeholder="Job description"></textarea>
 
-  <label>Contact Phone</label>
-  <input id="jobContact" maxlength="20">
+<button class="primary" onclick="postJob()">
+Post Job
+</button>
 
-  <button onclick="postJob()">
-   Publish Job
-  </button>
+<div id="jobStatus"></div>
 
- </div>
+</div>
 
- <div class="panel">
-
-  <h3>Available Jobs</h3>
-
-  <div id="jobsList">
-   Loading jobs...
-  </div>
-
- </div>
+<div id="jobsList"></div>
 
 </section>
 
 
 <!-- MARKETPLACE -->
-<section id="market" class="tab hidden">
+<section id="marketplace" class="section">
 
- <div class="panel">
+<h2>Marketplace</h2>
 
-  <h2 id="marketFormHeading">
-   Sell Something
-  </h2>
+<div class="form-card">
 
-  <label>
-   Product / Service Name
-  </label>
+<h3>Sell Product / Service</h3>
 
-  <input
-   id="marketTitle"
-   maxlength="150">
+<input
+id="productTitle"
+placeholder="Product or service name">
 
-  <label>
-   Description
-  </label>
+<input
+id="productPrice"
+type="number"
+placeholder="Price in RWF">
 
-  <textarea
-   id="marketDescription"
-   maxlength="3000">
-  </textarea>
+<textarea
+id="productDescription"
+placeholder="Description"></textarea>
 
-  <label>
-   Price (RWF)
-  </label>
+<button class="primary" onclick="postProduct()">
+Publish
+</button>
 
-  <input
-   id="marketPrice"
-   type="number"
-   min="1">
+<div id="marketStatus"></div>
 
-  <label>
-   Product Image
-  </label>
+</div>
 
-  <input
-   id="marketImage"
-   type="file"
-   accept="image/*">
-
-  <label>
-   Contact Phone
-  </label>
-
-  <input
-   id="marketContact"
-   maxlength="20">
-
-  <input
-   id="editingProductId"
-   type="hidden">
-
-  <div class="actions">
-
-   <button
-    id="postProductBtn"
-    onclick="postProduct()">
-    Publish Product
-   </button>
-
-   <button
-    id="cancelEditBtn"
-    class="secondary hidden"
-    onclick="cancelProductEdit()">
-    Cancel
-   </button>
-
-  </div>
-
- </div>
-
-
- <div class="panel">
-
-  <h3>Products & Services</h3>
-
-  <div id="marketList">
-   Loading marketplace...
-  </div>
-
- </div>
+<div id="marketList"></div>
 
 </section>
 
 
 <!-- REWARDS -->
-<section id="rewards" class="tab hidden">
+<section id="rewards" class="section">
 
- <h2>My Rewards</h2>
+<h2>My Rewards</h2>
 
- <div class="grid">
+<div class="cards">
 
-  <div class="stat">
-   Available Balance
-   <strong id="rewardBalance">
-    $0.0000
-   </strong>
-  </div>
+<div class="card">
 
-  <div class="stat">
-   Minimum Withdrawal
-   <strong>
-    $1.50
-   </strong>
-  </div>
+<h3>USD Balance</h3>
 
-  <div class="stat">
-   RWF Estimate
-   <strong id="rwfBalance">
-    0 RWF
-   </strong>
-  </div>
+<div class="stat" id="rewardUsd">
+$0.00
+</div>
 
- </div>
+</div>
 
- <div class="panel">
+<div class="card">
 
-  <h3>
-   How Rewards Work
-  </h3>
+<h3>Rwandan Francs</h3>
 
-  <p>
-   Reader reward: $0.0005 per eligible read.
-  </p>
+<div class="stat" id="rewardRwf">
+0 RWF
+</div>
 
-  <p>
-   Creator reward: $0.0010 per eligible view.
-  </p>
+</div>
 
-  <p>
-   Rewards accumulate and withdrawals start at $1.50.
-  </p>
+</div>
 
-  <p class="small">
-   Rewards are subject to eligibility, verification and platform rules.
-  </p>
-
- </div>
+<p>
+Minimum withdrawal: <strong>$1.50</strong>
+</p>
 
 </section>
 
 
 <!-- WITHDRAW -->
-<section id="withdraw" class="tab hidden">
+<section id="withdraw" class="section">
 
- <div class="panel">
+<h2>Withdraw Money</h2>
 
-  <h2>Withdraw Rewards</h2>
+<div class="form-card">
 
-  <p>
-   Minimum withdrawal:
-   <b>$1.50</b>
-  </p>
+<p>
+Minimum withdrawal:
+<strong>$1.50</strong>
+</p>
 
-  <label>
-   Amount (USD)
-  </label>
+<p id="withdrawBalance">
+Available balance: $0.00
+</p>
 
-  <input
-   id="withdrawAmount"
-   type="number"
-   min="1.50"
-   step="0.01">
+<label>Amount USD</label>
 
-  <label>
-   MTN MoMo Number
-  </label>
+<input
+id="withdrawAmount"
+type="number"
+step="0.01"
+min="1.50"
+placeholder="Example: 1.50">
 
-  <input
-   id="withdrawPhone"
-   placeholder="07XXXXXXXX">
+<label>MTN MoMo Number</label>
 
-  <p
-   id="feeInfo"
-   class="small">
-   Enter amount to calculate fee.
-  </p>
+<input
+id="withdrawPhone"
+type="text"
+placeholder="07XXXXXXXX">
 
-  <button
-   onclick="requestWithdrawal()">
-   Submit Withdrawal Request
-  </button>
+<button class="primary" onclick="requestWithdraw()">
+Request Withdrawal
+</button>
 
-  <p class="small">
-   Payments are reviewed and sent manually by the owner through MTN MoMo.
-  </p>
+<div id="withdrawStatus"></div>
 
- </div>
+</div>
 
 </section>
 
 
 <!-- HISTORY -->
-<section id="history" class="tab hidden">
+<section id="history" class="section">
 
- <h2>Withdrawal History</h2>
+<h2>Withdrawal History</h2>
 
- <div id="withdrawalHistory">
-  Loading...
- </div>
+<div class="table-wrap">
+
+<table>
+
+<thead>
+
+<tr>
+<th>Amount</th>
+<th>Phone</th>
+<th>Status</th>
+<th>Date</th>
+</tr>
+
+</thead>
+
+<tbody id="historyTable">
+
+<tr>
+<td colspan="4">Loading...</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
 
 </section>
 
 
 <!-- OWNER -->
-<section id="owner" class="tab hidden">
+<section id="owner" class="section">
 
- <div class="panel owner">
+<h2>👑 Owner Dashboard</h2>
 
-  <h2>
-   Owner Dashboard
-  </h2>
+<div class="cards">
 
-  <h3>
-   E-Bridge Owner
-  </h3>
+<div class="card">
+<h3>Visitors</h3>
+<div id="totalVisits" class="stat">0</div>
+</div>
 
-  <p id="ownerEmail"></p>
+<div class="card">
+<h3>Registered Users</h3>
+<div id="totalUsers" class="stat">0</div>
+</div>
 
- </div>
+<div class="card">
+<h3>Content</h3>
+<div id="totalContent" class="stat">0</div>
+</div>
 
-
- <div class="grid">
-
-  <div class="stat">
-   Total Visits
-   <strong id="ownerVisitors">—</strong>
-  </div>
-
-  <div class="stat">
-   Registered Users
-   <strong id="ownerUsers">—</strong>
-  </div>
-
-  <div class="stat">
-   Content
-   <strong id="ownerContent">—</strong>
-  </div>
-
-  <div class="stat">
-   Jobs
-   <strong id="ownerJobs">—</strong>
-  </div>
-
-  <div class="stat">
-   Products
-   <strong id="ownerProducts">—</strong>
-  </div>
-
-  <div class="stat">
-   Withdrawals
-   <strong id="ownerRequests">—</strong>
-  </div>
-
-  <div class="stat">
-   Reward Events
-   <strong id="ownerRewards">—</strong>
-  </div>
-
- </div>
-
-
- <div class="panel">
-
-  <h3>
-   Registered Users
-  </h3>
-
-  <button onclick="loadRegisteredUsers()">
-   Refresh Users
-  </button>
-
-  <p
-   id="registeredUsersTotal"
-   class="small">
-   Loading...
-  </p>
-
-  <div id="registeredUsersList">
-   Loading...
-  </div>
-
- </div>
-
-
- <div class="panel">
-
-  <h3>
-   Withdrawal Requests
-  </h3>
-
-  <button onclick="loadOwnerRequests()">
-   Refresh Requests
-  </button>
-
-  <div id="ownerWithdrawals">
-   Loading...
-  </div>
-
- </div>
-
-</section>
-
-</section>
-
-
-<!-- ABOUT -->
-<section class="panel">
-
- <h2>
-  About E-Bridge
- </h2>
-
- <p>
-  E-Bridge helps people learn, share knowledge,
-  discover opportunities, find jobs and buy or sell
-  products and services.
- </p>
-
- <p>
-  Owner: Macumu
- </p>
-
-</section>
-
-
-<!-- PRIVACY -->
-<section class="panel">
-
- <h2>
-  Privacy Policy
- </h2>
-
- <p>
-  E-Bridge uses Google authentication for sign-in.
-  Account information, uploaded content, marketplace
-  listings and withdrawal information may be stored
-  in the E-Bridge database.
- </p>
-
- <p>
-  Do not upload private or confidential information.
- </p>
-
-</section>
-
-
-<!-- TERMS -->
-<section class="panel">
-
- <h2>
-  Terms & Conditions
- </h2>
-
- <p>
-  Users must have permission to upload the content
-  they share. Fraud, spam, fake engagement,
-  illegal activity and copyright infringement
-  are prohibited.
- </p>
-
- <p>
-  Rewards are not guaranteed income and are subject
-  to E-Bridge rules and verification.
- </p>
-
-</section>
-
-
-<!-- CONTACT -->
-<section class="panel">
-
- <h2>
-  Contact E-Bridge
- </h2>
-
- <p>
-  WhatsApp:
-  <a href="https://wa.me/250793838345"
-     target="_blank">
-     +250 793 838 345
-  </a>
- </p>
-
- <p>
-  <a href="https://chat.whatsapp.com/DyxwvGjP8D61uJltYZaAJq"
-     target="_blank">
-     Join E-Bridge WhatsApp Community
-  </a>
- </p>
-
-</section>
+<div class="card">
+<h3>Jobs</h3>
+<div id="totalJobs" class="stat">0</div>
+</div>
 
 </div>
 
+<h3>Registered Users</h3>
 
-<footer>
+<div class="table-wrap">
 
- E-Bridge © 2026 |
- Earn • Learn • Connect
+<table>
 
- <br><br>
+<thead>
 
- <a href="#home">Home</a>
- <a href="#privacy">Privacy</a>
- <a href="#terms">Terms</a>
- <a href="#contact">Contact</a>
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Date</th>
+</tr>
 
-</footer>
+</thead>
+
+<tbody id="usersTable"></tbody>
+
+</table>
+
+</div>
+
+<br>
+
+<h3>Withdrawal Requests</h3>
+
+<div class="table-wrap">
+
+<table>
+
+<thead>
+
+<tr>
+<th>User</th>
+<th>Amount</th>
+<th>Phone</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody id="withdrawalsTable"></tbody>
+
+</table>
+
+</div>
+
+</section>
+
+
+</main>
+</div>
+</div>
 
 
 <script>
 
-/* ==============================
-   E-BRIDGE SUPABASE
-============================== */
+/* =========================
+SUPABASE
+========================= */
 
 const SUPABASE_URL =
 "https://vumudqcjzsefqdlfbheh.supabase.co";
@@ -1112,2197 +900,1359 @@ const SUPABASE_URL =
 const SUPABASE_KEY =
 "sb_publishable_t33jJ64-9MhnK8rXOgTs1Q_7_l7v87W";
 
+const db =
+supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
 const OWNER_EMAIL =
 "e-bridge266@gmail.com";
 
-const db =
-window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
-
-let currentUser=null;
-let balance=0;
-let isOwner=false;
-let appStarted=false;
-let editingProduct=null;
-let adTimer=null;
+let currentUser = null;
 
 
-/* ==============================
-   HELPERS
-============================== */
-
-function $(id){
- return document.getElementById(id);
-}
-
-function notify(text,type="success"){
-
- const box=$("message");
-
- box.textContent=text;
-
- box.className=type;
-
- box.style.display="block";
-
- window.scrollTo({
-  top:0,
-  behavior:"smooth"
- });
-
- setTimeout(()=>{
-  box.style.display="none";
- },6000);
-}
-
-
-function escapeHTML(value){
-
- return String(value ?? "")
- .replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
-
-}
-
-
-function formatDate(value){
-
- if(!value)
-  return "Date unavailable";
-
- const d=new Date(value);
-
- return isNaN(d)
-  ? "Date unavailable"
-  : d.toLocaleString();
-
-}
-
-
-/* ==============================
-   GOOGLE SIGN IN
-============================== */
+/* =========================
+GOOGLE LOGIN
+========================= */
 
 async function googleLogin(){
 
- const button=$("googleBtn");
+  const msg =
+  document.getElementById("authMessage");
 
- button.disabled=true;
+  msg.innerHTML =
+  `<div class="message">Connecting to Google...</div>`;
 
- button.textContent=
- "Opening Google...";
-
- try{
-
-  const {error}=
-   await db.auth.signInWithOAuth({
+  const {error} =
+  await db.auth.signInWithOAuth({
 
     provider:"google",
 
     options:{
-     redirectTo:
-      window.location.origin+
+      redirectTo:
+      window.location.origin +
       window.location.pathname
     }
 
-   });
+  });
 
-  if(error)
-   throw error;
+  if(error){
 
- }catch(error){
+    msg.innerHTML =
+    `<div class="message">
+    ❌ ${escapeHtml(error.message)}
+    </div>`;
 
-  notify(
-   "Google Sign-In failed: "+
-   error.message,
-   "error"
-  );
-
-  button.disabled=false;
-
-  button.textContent=
-   "🌐 Sign in with Google";
- }
+  }
 
 }
 
 
-/* ==============================
-   LOGOUT
-============================== */
+/* =========================
+SESSION
+========================= */
 
-async function logout(){
+async function checkSession(){
 
- await db.auth.signOut();
+  const {
+    data:{
+      session
+    }
+  } = await db.auth.getSession();
 
- window.location.reload();
+  if(session && session.user){
 
-}
+    await startApplication(session.user);
 
-
-/* ==============================
-   PROFILE
-============================== */
-
-async function createOrUpdateProfile(user){
-
- const name=
-  user.user_metadata?.full_name ||
-  user.user_metadata?.name ||
-  user.email?.split("@")[0] ||
-  "User";
-
- const {error}=
-  await db
-   .from("profiles")
-   .upsert({
-
-    id:user.id,
-
-    email:user.email,
-
-    full_name:name,
-
-    updated_at:
-     new Date().toISOString()
-
-   },{
-    onConflict:"id"
-   });
-
- if(error){
-
-  console.warn(
-   "Profile error:",
-   error.message
-  );
-
- }
+  }
 
 }
 
 
-/* ==============================
-   START APP
-============================== */
+/* =========================
+START APP
+========================= */
 
 async function startApplication(user){
 
- if(
-  appStarted &&
-  currentUser?.id===user.id
- )
- return;
+  currentUser = user;
 
- currentUser=user;
-
- isOwner=
-  user.email?.toLowerCase()===
-  OWNER_EMAIL.toLowerCase();
-
- appStarted=true;
-
- $("authSection")
+  document
+  .getElementById("authScreen")
   .classList.add("hidden");
 
- $("appSection")
+  document
+  .getElementById("app")
   .classList.remove("hidden");
 
- $("logoutBtn")
-  .classList.remove("hidden");
-
- $("userEmail").textContent=
-  user.email || "";
-
- $("profileEmail").textContent=
-  user.email || "";
-
- $("profileName").textContent=
+  const name =
   user.user_metadata?.full_name ||
   user.user_metadata?.name ||
-  user.email ||
-  "My Account";
+  user.email;
 
- if(isOwner){
+  document.getElementById("userName").textContent =
+  name;
 
-  $("ownerNav")
-   .classList.remove("hidden");
+  document.getElementById("dashName").textContent =
+  name;
 
-  $("ownerEmail").textContent=
-   user.email;
+  document.getElementById("dashEmail").textContent =
+  user.email;
 
- }
+  await createOrUpdateProfile(user);
 
- await createOrUpdateProfile(user);
-
- await recordVisit();
-
- await loadUserDashboard();
-
- await loadBalance();
-
- if(isOwner)
-  await loadOwnerDashboard();
-
-}
-
-
-/* ==============================
-   VISIT COUNTER
-============================== */
-
-async function recordVisit(){
-
- try{
-
-  const {error}=
-   await db.rpc(
-    "record_site_visit"
-   );
-
-  if(error)
-   console.warn(
-    "Visit RPC:",
-    error.message
-   );
-
- }catch(error){
-
-  console.warn(error);
-
- }
-
-}
-
-
-/* ==============================
-   NAVIGATION
-============================== */
-
-function showTab(tab,button){
-
- document
-  .querySelectorAll(".tab")
-  .forEach(x=>
-   x.classList.add("hidden")
-  );
-
- if($(tab))
-  $(tab).classList.remove("hidden");
-
- document
-  .querySelectorAll("#mainNav button")
-  .forEach(x=>
-   x.classList.remove("active")
-  );
-
- if(button)
-  button.classList.add("active");
-
- if(tab==="content")
-  loadContent();
-
- if(tab==="jobs")
-  loadJobs();
-
- if(tab==="market")
-  loadMarketplace();
-
- if(tab==="user")
-  loadUserDashboard();
-
- if(tab==="rewards")
-  loadBalance();
-
- if(tab==="history")
-  loadWithdrawalHistory();
-
- if(tab==="owner" && isOwner)
-  loadOwnerDashboard();
-
- if(tab==="home")
-  hideRotatingAd();
- else
-  scheduleAd();
-
-}
-
-
-function goTab(tab,filter){
-
- const button=
-  [...document.querySelectorAll(
-   "#mainNav button"
-  )].find(b=>
-   b.getAttribute("onclick")
-   ?.includes("'"+tab+"'")
-  );
-
- showTab(tab,button);
-
- if(filter){
-
-  $("contentFilter").value=
-   filter;
-
-  loadContent();
-
- }
-
-}
-
-
-/* ==============================
-   USER DASHBOARD
-============================== */
-
-async function loadUserDashboard(){
-
- if(!currentUser)
-  return;
-
- const {data,error}=
-  await db
-   .from("content")
-   .select("*")
-   .eq("user_id",currentUser.id)
-   .order("created_at",{
-    ascending:false
-   })
-   .limit(20);
-
- if(error){
-
-  $("myUploads").textContent=
-   "Could not load uploads.";
-
-  return;
-
- }
-
- $("myUploadCount").textContent=
-  data.length;
-
- $("myUploads").innerHTML=
-  data.length
-
-  ? data.map(item=>`
-
-   <div class="content-item">
-
-    <b>
-     ${escapeHTML(item.title)}
-    </b>
-
-    <p class="small">
-     ${escapeHTML(item.type)}
-     •
-     ${formatDate(item.created_at)}
-    </p>
-
-   </div>
-
-  `).join("")
-
-  :
-
-  "You have not uploaded content yet.";
-
-}
-
-
-/* ==============================
-   CONTENT
-============================== */
-
-async function loadContent(){
-
- const box=$("contentList");
-
- box.textContent=
-  "Loading content...";
-
- let query=
-  db
-   .from("content")
-   .select("*")
-   .order("created_at",{
-    ascending:false
-   })
-   .limit(100);
-
- const filter=
-  $("contentFilter").value;
-
- if(filter)
-  query=query.eq("type",filter);
-
- const {data,error}=await query;
-
- if(error){
-
-  box.textContent=
-   "Could not load content: "+
-   error.message;
-
-  return;
-
- }
-
- if(!data.length){
-
-  box.textContent=
-   "No content available yet.";
-
-  return;
-
- }
-
- box.innerHTML=
- data.map(item=>{
-
-  const file=
-   item.file_url || "";
-
-  let media="";
-
-  if(
-   file &&
-   item.type==="Video"
-  ){
-
-   media=`
-
-   <video
-    controls
-    preload="metadata"
-    src="${escapeHTML(file)}">
-   </video>
-
-   `;
-
-  }
-
-  else if(file){
-
-   media=`
-
-   <p>
-    <a
-     href="${escapeHTML(file)}"
-     target="_blank"
-     rel="noopener">
-     Open / Download File
-    </a>
-   </p>
-
-   `;
-
-  }
-
-  return `
-
-   <div class="content-item">
-
-    <h3>
-     ${escapeHTML(item.title)}
-    </h3>
-
-    <p>
-     ${escapeHTML(
-      item.description || ""
-     )}
-    </p>
-
-    <p class="small">
-     ${escapeHTML(item.type)}
-     •
-     ${formatDate(item.created_at)}
-    </p>
-
-    ${media}
-
-    <button
-     onclick="recordActivity('${item.id}')">
-     Read / View
-    </button>
-
-   </div>
-
-  `;
-
- }).join("");
-
-}
-
-
-/* ==============================
-   CONTENT ACTIVITY
-============================== */
-
-async function recordActivity(contentId){
-
- if(!currentUser)
-  return;
-
- try{
-
-  const {error}=
-   await db.rpc(
-    "record_content_activity",
-    {
-     p_content_id:
-      contentId,
-
-     p_activity_type:
-      "read"
-    }
-   );
-
-  if(error)
-   throw error;
-
-  notify(
-   "Activity recorded. Eligible rewards are subject to platform rules."
-  );
+  await recordVisit();
 
   await loadBalance();
-
- }catch(error){
-
-  notify(
-   "Activity could not be recorded: "+
-   error.message,
-   "error"
-  );
-
- }
-
-
-}
-
-
-/* ==============================
-   UPLOAD
-============================== */
-
-async function uploadContent(){
-
- if(!currentUser)
-  return;
-
- const title=
-  $("uploadTitle")
-   .value.trim();
-
- const description=
-  $("uploadDescription")
-   .value.trim();
-
- const type=
-  $("uploadType").value;
-
- const file=
-  $("uploadFile").files[0];
-
- if(!title || !file){
-
-  notify(
-   "Enter title and choose a file.",
-   "error"
-  );
-
-  return;
-
- }
-
- if(
-  file.size >
-  50*1024*1024
- ){
-
-  notify(
-   "File is larger than 50 MB.",
-   "error"
-  );
-
-  return;
-
- }
-
- const button=
-  $("uploadBtn");
-
- button.disabled=true;
-
- try{
-
-  const safeName=
-   file.name.replace(
-    /[^a-zA-Z0-9._-]/g,
-    "_"
-   );
-
-  const path=
-   currentUser.id+
-   "/" +
-   Date.now()+
-   "_" +
-   safeName;
-
-  const {error:
-   storageError
-  }=
-   await db
-    .storage
-    .from("ebridge-files")
-    .upload(
-     path,
-     file
-    );
-
-  if(storageError)
-   throw storageError;
-
-  const url=
-   db
-    .storage
-    .from("ebridge-files")
-    .getPublicUrl(path);
-
-  const {error}=
-   await db
-    .from("content")
-    .insert({
-
-     user_id:
-      currentUser.id,
-
-     title,
-
-     description,
-
-     type,
-
-     file_url:
-      url.data.publicUrl,
-
-     file_path:
-      path,
-
-     created_at:
-      new Date().toISOString()
-
-    });
-
-  if(error)
-   throw error;
-
-  notify(
-   "Content uploaded successfully."
-  );
-
-  $("uploadTitle").value="";
-  $("uploadDescription").value="";
-  $("uploadFile").value="";
-
-  await loadUserDashboard();
 
   await loadContent();
 
- }catch(error){
+  await loadJobs();
 
-  notify(
-   "Upload failed: "+
-   error.message,
-   "error"
-  );
+  await loadMarketplace();
 
- }finally{
+  await loadHistory();
 
-  button.disabled=false;
+  if(
+    user.email &&
+    user.email.toLowerCase() ===
+    OWNER_EMAIL.toLowerCase()
+  ){
 
- }
+    document
+    .getElementById("ownerNav")
+    .classList.remove("hidden");
+
+    await loadOwnerDashboard();
+
+  }
 
 }
 
 
-/* ==============================
-   JOBS
-============================== */
+/* =========================
+PROFILE
+========================= */
+
+async function createOrUpdateProfile(user){
+
+  const fullName =
+  user.user_metadata?.full_name ||
+  user.user_metadata?.name ||
+  "E-Bridge User";
+
+  const {error} =
+  await db
+  .from("profiles")
+  .upsert({
+
+    id:user.id,
+    email:user.email,
+    full_name:fullName,
+    updated_at:new Date().toISOString()
+
+  });
+
+  if(error){
+
+    console.error(
+      "Profile error:",
+      error
+    );
+
+  }
+
+}
+
+
+/* =========================
+VISIT
+========================= */
+
+async function recordVisit(){
+
+  const {error} =
+  await db.rpc(
+    "record_site_visit"
+  );
+
+  if(error){
+
+    console.log(
+      "Visit RPC:",
+      error.message
+    );
+
+  }
+
+}
+
+
+/* =========================
+NAVIGATION
+========================= */
+
+function showSection(id){
+
+  document
+  .querySelectorAll(".section")
+  .forEach(section => {
+
+    section.classList.remove("active");
+
+  });
+
+  document
+  .querySelectorAll(".nav-btn")
+  .forEach(btn => {
+
+    btn.classList.remove("active");
+
+  });
+
+  document
+  .getElementById(id)
+  .classList.add("active");
+
+  event.currentTarget.classList.add("active");
+
+}
+
+
+/* =========================
+UPLOAD
+========================= */
+
+async function uploadContent(){
+
+  const status =
+  document.getElementById("uploadStatus");
+
+  const title =
+  document
+  .getElementById("contentTitle")
+  .value
+  .trim();
+
+  const type =
+  document
+  .getElementById("contentType")
+  .value;
+
+  const description =
+  document
+  .getElementById("contentDescription")
+  .value
+  .trim();
+
+  const fileInput =
+  document.getElementById("contentFile");
+
+  const file =
+  fileInput.files[0];
+
+  if(!title){
+
+    status.innerHTML =
+    `<div class="message">
+    ❌ Enter content title.
+    </div>`;
+
+    return;
+
+  }
+
+  if(!file){
+
+    status.innerHTML =
+    `<div class="message">
+    ❌ Select a file first.
+    </div>`;
+
+    return;
+
+  }
+
+  status.innerHTML =
+  `<div class="message">
+  ⏳ Uploading file...
+  </div>`;
+
+  try{
+
+    const safeName =
+    file.name
+    .replace(/[^a-zA-Z0-9._-]/g,"_");
+
+    const filePath =
+    currentUser.id +
+    "/" +
+    Date.now() +
+    "_" +
+    safeName;
+
+    /* Upload file */
+
+    const {
+      error:uploadError
+    } =
+    await db.storage
+    .from("ebridge-files")
+    .upload(
+      filePath,
+      file,
+      {
+        cacheControl:"3600",
+        upsert:false
+      }
+    );
+
+    if(uploadError){
+
+      throw uploadError;
+
+    }
+
+    /* Get public URL */
+
+    const {
+      data:urlData
+    } =
+    db.storage
+    .from("ebridge-files")
+    .getPublicUrl(filePath);
+
+    const fileUrl =
+    urlData.publicUrl;
+
+    /* Save content */
+
+    const {
+      error:contentError
+    } =
+    await db
+    .from("content")
+    .insert({
+
+      user_id:currentUser.id,
+      title:title,
+      type:type,
+      description:description,
+      file_url:fileUrl
+
+    });
+
+    if(contentError){
+
+      /* If DB insert fails, remove uploaded file */
+
+      await db.storage
+      .from("ebridge-files")
+      .remove([filePath]);
+
+      throw contentError;
+
+    }
+
+    status.innerHTML =
+    `<div class="message">
+    ✅ Upload successful!
+    </div>`;
+
+    document
+    .getElementById("contentTitle")
+    .value="";
+
+    document
+    .getElementById("contentDescription")
+    .value="";
+
+    fileInput.value="";
+
+    await loadContent();
+
+  }
+
+  catch(error){
+
+    console.error(error);
+
+    status.innerHTML =
+    `<div class="message">
+    ❌ Upload failed:<br>
+    ${escapeHtml(error.message)}
+    </div>`;
+
+  }
+
+}
+
+
+/* =========================
+LOAD CONTENT
+========================= */
+
+async function loadContent(){
+
+  const list =
+  document.getElementById("contentList");
+
+  const {
+    data,
+    error
+  } =
+  await db
+  .from("content")
+  .select("*")
+  .order("created_at",{
+    ascending:false
+  });
+
+  if(error){
+
+    list.innerHTML =
+    `<div class="card">
+    ❌ ${escapeHtml(error.message)}
+    </div>`;
+
+    return;
+
+  }
+
+  if(!data || data.length===0){
+
+    list.innerHTML =
+    `<div class="card">
+    No content available yet.
+    </div>`;
+
+    return;
+
+  }
+
+  list.innerHTML="";
+
+  data.forEach(item => {
+
+    const div =
+    document.createElement("div");
+
+    div.className="content-item";
+
+    div.innerHTML=`
+
+      <div class="content-body">
+
+        <span class="badge">
+        ${escapeHtml(item.type || "content")}
+        </span>
+
+        <h3>
+        ${escapeHtml(item.title || "Untitled")}
+        </h3>
+
+        <p>
+        ${escapeHtml(item.description || "")}
+        </p>
+
+        ${
+          item.file_url
+          ?
+          `<br>
+          <a
+          href="${escapeHtml(item.file_url)}"
+          target="_blank">
+          📂 Open Content
+          </a>`
+          :
+          ""
+        }
+
+      </div>
+    `;
+
+    list.appendChild(div);
+
+  });
+
+}
+
+
+/* =========================
+JOBS
+========================= */
 
 async function postJob(){
 
- const title=
-  $("jobTitle").value.trim();
+  const title =
+  document.getElementById("jobTitle")
+  .value.trim();
 
- const description=
-  $("jobDescription").value.trim();
+  const location =
+  document.getElementById("jobLocation")
+  .value.trim();
 
- const location=
-  $("jobLocation").value.trim();
+  const description =
+  document.getElementById("jobDescription")
+  .value.trim();
 
- const salary=
-  $("jobSalary").value.trim();
+  const status =
+  document.getElementById("jobStatus");
 
- const contact=
-  $("jobContact").value.trim();
+  if(!title || !description){
 
- if(!title || !description){
+    status.innerHTML =
+    `<div class="message">
+    ❌ Fill in the job information.
+    </div>`;
 
-  notify(
-   "Enter job title and description.",
-   "error"
-  );
+    return;
 
-  return;
+  }
 
- }
-
- const {error}=
+  const {error} =
   await db
-   .from("jobs")
-   .insert({
+  .from("jobs")
+  .insert({
 
-    user_id:
-     currentUser.id,
+    user_id:currentUser.id,
+    title:title,
+    location:location,
+    description:description
 
-    title,
+  });
 
-    description,
+  if(error){
 
-    location,
+    status.innerHTML =
+    `<div class="message">
+    ❌ ${escapeHtml(error.message)}
+    </div>`;
 
-    salary,
+    return;
 
-    contact,
+  }
 
-    created_at:
-     new Date().toISOString()
+  status.innerHTML =
+  `<div class="message">
+  ✅ Job posted successfully.
+  </div>`;
 
-   });
+  document.getElementById("jobTitle").value="";
+  document.getElementById("jobLocation").value="";
+  document.getElementById("jobDescription").value="";
 
- if(error){
-
-  notify(
-   "Job could not be posted: "+
-   error.message,
-   "error"
-  );
-
-  return;
-
- }
-
- notify(
-  "Job published successfully."
- );
-
- [
-  "jobTitle",
-  "jobDescription",
-  "jobLocation",
-  "jobSalary",
-  "jobContact"
- ].forEach(id=>{
-  $(id).value="";
- });
-
- loadJobs();
+  await loadJobs();
 
 }
 
+
+/* =========================
+LOAD JOBS
+========================= */
 
 async function loadJobs(){
 
- const box=
-  $("jobsList");
+  const list =
+  document.getElementById("jobsList");
 
- const {data,error}=
+  const {
+    data,
+    error
+  } =
   await db
-   .from("jobs")
-   .select("*")
-   .order("created_at",{
+  .from("jobs")
+  .select("*")
+  .order("created_at",{
     ascending:false
-   })
-   .limit(100);
+  });
 
- if(error){
+  if(error){
 
-  box.textContent=
-   "Could not load jobs.";
+    list.innerHTML =
+    `<div class="card">
+    ❌ ${escapeHtml(error.message)}
+    </div>`;
 
-  return;
+    return;
 
- }
+  }
 
- if(!data.length){
+  list.innerHTML="";
 
-  box.textContent=
-   "No jobs posted yet.";
+  if(!data || data.length===0){
 
-  return;
+    list.innerHTML =
+    `<div class="card">
+    No jobs available.
+    </div>`;
 
- }
+    return;
 
- box.innerHTML=
- data.map(job=>`
+  }
 
-  <div class="content-item">
+  data.forEach(job => {
 
-   <h3>
-    ${escapeHTML(job.title)}
-   </h3>
+    const div =
+    document.createElement("div");
 
-   <p>
-    ${escapeHTML(
-     job.description || ""
-    )}
-   </p>
+    div.className="card";
 
-   <p>
-    Location:
-    ${escapeHTML(
-     job.location || "Not specified"
-    )}
-   </p>
+    div.style.marginBottom="12px";
 
-   <p>
-    Salary:
-    ${escapeHTML(
-     job.salary || "Not specified"
-    )}
-   </p>
+    div.innerHTML=`
 
-   <p>
-    Contact:
-    ${escapeHTML(
-     job.contact || "Not specified"
-    )}
-   </p>
+      <span class="badge">
+      JOB
+      </span>
 
-   <p class="small">
-    ${formatDate(job.created_at)}
-   </p>
+      <h3>
+      ${escapeHtml(job.title)}
+      </h3>
 
-  </div>
+      <p>
+      📍 ${escapeHtml(job.location || "")}
+      </p>
 
- `).join("");
+      <p>
+      ${escapeHtml(job.description || "")}
+      </p>
+
+    `;
+
+    list.appendChild(div);
+
+  });
 
 }
 
 
-/* ==============================
-   MARKETPLACE
-============================== */
+/* =========================
+MARKETPLACE
+========================= */
 
 async function postProduct(){
 
- const title=
-  $("marketTitle")
-   .value.trim();
+  const title =
+  document.getElementById("productTitle")
+  .value.trim();
 
- const description=
-  $("marketDescription")
-   .value.trim();
+  const price =
+  document.getElementById("productPrice")
+  .value;
 
- const price=
-  Number(
-   $("marketPrice").value
-  );
+  const description =
+  document.getElementById("productDescription")
+  .value.trim();
 
- const contact=
-  $("marketContact")
-   .value.trim();
+  const status =
+  document.getElementById("marketStatus");
 
- const file=
-  $("marketImage")
-   .files[0];
+  if(!title || !price){
 
- if(
-  !title ||
-  !description ||
-  !price ||
-  !contact
- ){
+    status.innerHTML =
+    `<div class="message">
+    ❌ Enter product name and price.
+    </div>`;
 
-  notify(
-   "Complete all required fields.",
-   "error"
-  );
-
-  return;
-
- }
-
- if(
-  file &&
-  file.size >
-  5*1024*1024
- ){
-
-  notify(
-   "Image must be smaller than 5 MB.",
-   "error"
-  );
-
-  return;
-
- }
-
- try{
-
-  let image_url=
-   editingProduct?.image_url ||
-   null;
-
-  if(file){
-
-   const path=
-    currentUser.id+
-    "/market_"+
-    Date.now()+
-    "_"+
-    file.name.replace(
-     /[^a-zA-Z0-9._-]/g,
-     "_"
-    );
-
-   const {error}=
-    await db
-     .storage
-     .from("ebridge-files")
-     .upload(
-      path,
-      file
-     );
-
-   if(error)
-    throw error;
-
-   image_url=
-    db
-     .storage
-     .from("ebridge-files")
-     .getPublicUrl(path)
-     .data.publicUrl;
+    return;
 
   }
 
-  const values={
-   user_id:
-    currentUser.id,
+  const {error} =
+  await db
+  .from("marketplace")
+  .insert({
 
-   title,
+    user_id:currentUser.id,
+    title:title,
+    price:Number(price),
+    description:description
 
-   description,
+  });
 
-   price,
+  if(error){
 
-   image_url,
+    status.innerHTML =
+    `<div class="message">
+    ❌ ${escapeHtml(error.message)}
+    </div>`;
 
-   contact
-  };
-
-  let result;
-
-  if(editingProduct){
-
-   result=
-    await db
-     .from("marketplace")
-     .update(values)
-     .eq(
-      "id",
-      editingProduct.id
-     )
-     .eq(
-      "user_id",
-      currentUser.id
-     );
-
-  }else{
-
-   result=
-    await db
-     .from("marketplace")
-     .insert(values);
+    return;
 
   }
 
-  if(result.error)
-   throw result.error;
+  status.innerHTML =
+  `<div class="message">
+  ✅ Product published.
+  </div>`;
 
-  notify(
-   editingProduct
-    ? "Product updated."
-    : "Product published."
-  );
+  document.getElementById("productTitle").value="";
+  document.getElementById("productPrice").value="";
+  document.getElementById("productDescription").value="";
 
-  cancelProductEdit();
-
-  loadMarketplace();
-
- }catch(error){
-
-  notify(
-   "Marketplace error: "+
-   error.message,
-   "error"
-  );
-
- }
+  await loadMarketplace();
 
 }
 
+
+/* =========================
+LOAD MARKETPLACE
+========================= */
 
 async function loadMarketplace(){
 
- const box=
-  $("marketList");
+  const list =
+  document.getElementById("marketList");
 
- const {data,error}=
+  const {
+    data,
+    error
+  } =
   await db
-   .from("marketplace")
-   .select("*")
-   .order("created_at",{
+  .from("marketplace")
+  .select("*")
+  .order("created_at",{
     ascending:false
-   })
-   .limit(100);
+  });
 
- if(error){
+  if(error){
 
-  box.textContent=
-   "Could not load marketplace.";
+    list.innerHTML =
+    `<div class="card">
+    ❌ ${escapeHtml(error.message)}
+    </div>`;
 
-  return;
+    return;
 
- }
+  }
 
- if(!data.length){
+  list.innerHTML="";
 
-  box.textContent=
-   "No products listed yet.";
+  if(!data || data.length===0){
 
-  return;
+    list.innerHTML =
+    `<div class="card">
+    No products yet.
+    </div>`;
 
- }
+    return;
 
- box.innerHTML=
- data.map(p=>`
+  }
 
-  <div class="content-item">
+  data.forEach(product => {
 
-   <h3>
-    ${escapeHTML(p.title)}
-   </h3>
+    const div =
+    document.createElement("div");
 
-   ${
-    p.image_url
-    ?
-    `<img
-      class="product-image"
-      src="${escapeHTML(p.image_url)}"
-      alt="Product">`
-    :
-    ""
-   }
+    div.className="card";
 
-   <p>
-    ${escapeHTML(
-     p.description || ""
-    )}
-   </p>
+    div.style.marginBottom="12px";
 
-   <b>
-    ${Number(
-     p.price || 0
-    ).toLocaleString()}
-    RWF
-   </b>
+    div.innerHTML=`
 
-   <p>
-    Contact:
-    ${escapeHTML(
-     p.contact || ""
-    )}
-   </p>
+      <span class="badge">
+      MARKETPLACE
+      </span>
 
-   ${
-    p.user_id===
-    currentUser.id
-    ?
-    `
-    <div class="actions">
+      <h3>
+      ${escapeHtml(product.title)}
+      </h3>
 
-     <button
-      onclick="editProduct('${p.id}')">
-      Edit
-     </button>
+      <h3>
+      ${Number(product.price || 0).toLocaleString()} RWF
+      </h3>
 
-     <button
-      class="danger"
-      onclick="deleteProduct('${p.id}')">
-      Delete
-     </button>
+      <p>
+      ${escapeHtml(product.description || "")}
+      </p>
 
-    </div>
-    `
-    :
-    ""
-   }
+    `;
 
-  </div>
+    list.appendChild(div);
 
- `).join("");
+  });
 
 }
 
 
-async function editProduct(id){
-
- const {data,error}=
-  await db
-   .from("marketplace")
-   .select("*")
-   .eq("id",id)
-   .eq(
-    "user_id",
-    currentUser.id
-   )
-   .single();
-
- if(error){
-
-  notify(
-   "Could not edit product.",
-   "error"
-  );
-
-  return;
-
- }
-
- editingProduct=data;
-
- $("editingProductId")
-  .value=id;
-
- $("marketTitle")
-  .value=data.title || "";
-
- $("marketDescription")
-  .value=data.description || "";
-
- $("marketPrice")
-  .value=data.price || "";
-
- $("marketContact")
-  .value=data.contact || "";
-
- $("marketFormHeading")
-  .textContent=
-   "Edit Product";
-
- $("postProductBtn")
-  .textContent=
-   "Save Changes";
-
- $("cancelEditBtn")
-  .classList.remove(
-   "hidden"
-  );
-
- window.scrollTo({
-  top:0,
-  behavior:"smooth"
- });
-
-}
-
-
-function cancelProductEdit(){
-
- editingProduct=null;
-
- $("editingProductId")
-  .value="";
-
- [
-  "marketTitle",
-  "marketDescription",
-  "marketPrice",
-  "marketContact",
-  "marketImage"
- ].forEach(id=>{
-  $(id).value="";
- });
-
- $("marketFormHeading")
-  .textContent=
-   "Sell Something";
-
- $("postProductBtn")
-  .textContent=
-   "Publish Product";
-
- $("cancelEditBtn")
-  .classList.add(
-   "hidden"
-  );
-
-}
-
-
-async function deleteProduct(id){
-
- if(!confirm(
-  "Delete this product?"
- ))
- return;
-
- const {error}=
-  await db
-   .from("marketplace")
-   .delete()
-   .eq("id",id)
-   .eq(
-    "user_id",
-    currentUser.id
-   );
-
- if(error){
-
-  notify(
-   "Delete failed: "+
-   error.message,
-   "error"
-  );
-
-  return;
-
- }
-
- notify(
-  "Product deleted."
- );
-
- loadMarketplace();
-
-}
-
-
-/* ==============================
-   REWARDS
-============================== */
+/* =========================
+BALANCE
+========================= */
 
 async function loadBalance(){
 
- try{
-
-  const {data,error}=
-   await db.rpc(
+  const {
+    data,
+    error
+  } =
+  await db.rpc(
     "get_my_reward_balance"
-   );
-
-  if(error)
-   throw error;
-
-  balance=
-   Number(
-    data?.balance ??
-    data ??
-    0
-   );
-
-  if(!Number.isFinite(balance))
-   balance=0;
-
-  $("rewardBalance")
-   .textContent=
-   "$"+
-   balance.toFixed(4);
-
-  $("userBalance")
-   .textContent=
-   "$"+
-   balance.toFixed(4);
-
-  $("rwfBalance")
-   .textContent=
-   Math.round(
-    balance*1400
-   ).toLocaleString()+
-   " RWF";
-
- }catch(error){
-
-  console.warn(
-   "Balance error:",
-   error.message
   );
 
- }
+  if(error){
 
-}
-
-
-/* ==============================
-   WITHDRAWAL
-============================== */
-
-function calculateFee(amount){
-
- if(amount<=0)
-  return 0;
-
- if(amount<=1.5)
-  return 50;
-
- if(amount<=3)
-  return 100;
-
- return 150;
-
-}
-
-
-$("withdrawAmount")
- .addEventListener(
-  "input",
-  ()=>{
-
-   const amount=
-    Number(
-     $("withdrawAmount")
-      .value
+    console.log(
+      "Balance error:",
+      error.message
     );
 
-   const fee=
-    calculateFee(amount);
-
-   if(amount>0){
-
-    $("feeInfo")
-     .textContent=
-     "Estimated value: "+
-     Math.round(
-      amount*1400
-     ).toLocaleString()+
-     " RWF | Fee: "+
-     fee+
-     " RWF";
-
-   }else{
-
-    $("feeInfo")
-     .textContent=
-     "Enter amount to calculate fee.";
-
-   }
+    return;
 
   }
- );
+
+  let usd=0;
+
+  if(typeof data === "number"){
+
+    usd=data;
+
+  }
+  else if(data){
+
+    usd=
+    Number(
+      data.balance_usd ??
+      data.amount ??
+      data.reward_balance ??
+      0
+    );
+
+  }
+
+  const rwf =
+  usd * 1400;
+
+  document.getElementById("rewardUsd")
+  .textContent =
+  "$" + usd.toFixed(2);
+
+  document.getElementById("rewardRwf")
+  .textContent =
+  Math.round(rwf).toLocaleString() +
+  " RWF";
+
+  document.getElementById("dashBalance")
+  .textContent =
+  "$" + usd.toFixed(2);
+
+  document.getElementById("dashBalanceRwf")
+  .textContent =
+  Math.round(rwf).toLocaleString() +
+  " RWF";
+
+  document.getElementById("withdrawBalance")
+  .textContent =
+  "Available balance: $" +
+  usd.toFixed(2);
+
+}
 
 
-async function requestWithdrawal(){
+/* =========================
+WITHDRAW
+========================= */
 
- const amount=
+async function requestWithdraw(){
+
+  const amount =
   Number(
-   $("withdrawAmount")
+    document
+    .getElementById("withdrawAmount")
     .value
   );
 
- const phone=
-  $("withdrawPhone")
-   .value.trim();
+  const phone =
+  document
+  .getElementById("withdrawPhone")
+  .value
+  .trim();
 
- if(amount<1.5){
+  const status =
+  document
+  .getElementById("withdrawStatus");
 
-  notify(
-   "Minimum withdrawal is $1.50.",
-   "error"
-  );
+  if(amount < 1.50){
 
-  return;
+    status.innerHTML =
+    `<div class="message">
+    ❌ Minimum withdrawal is $1.50.
+    </div>`;
 
- }
+    return;
 
- if(amount>balance){
+  }
 
-  notify(
-   "Insufficient available balance.",
-   "error"
-  );
+  if(!/^(\+?250)?7\d{8}$/.test(
+    phone.replace(/^0/,"")
+  ) &&
+  !/^07\d{8}$/.test(phone)){
 
-  return;
+    status.innerHTML =
+    `<div class="message">
+    ❌ Enter a valid Rwanda MTN number.
+    </div>`;
 
- }
+    return;
 
- if(
-  !/^(\+?250)?7\d{8}$/
-   .test(
-    phone.replace(
-     /\s/g,
-     ""
-    )
-   )
- ){
+  }
 
-  notify(
-   "Enter a valid Rwanda mobile number.",
-   "error"
-  );
+  status.innerHTML =
+  `<div class="message">
+  ⏳ Sending request...
+  </div>`;
 
-  return;
-
- }
-
- try{
-
-  const {error}=
-   await db.rpc(
+  const {
+    error
+  } =
+  await db.rpc(
     "request_withdrawal",
     {
-     p_amount:amount,
-     p_phone:phone
+      p_amount:amount,
+      p_phone:phone
     }
-   );
-
-  if(error)
-   throw error;
-
-  notify(
-   "Withdrawal request submitted successfully."
   );
 
-  $("withdrawAmount")
-   .value="";
+  if(error){
 
-  $("withdrawPhone")
-   .value="";
+    status.innerHTML =
+    `<div class="message">
+    ❌ ${escapeHtml(error.message)}
+    </div>`;
 
+    return;
+
+  }
+
+  status.innerHTML =
+  `<div class="message">
+  ✅ Withdrawal request submitted.
+  </div>`;
+
+  document.getElementById("withdrawAmount").value="";
+  document.getElementById("withdrawPhone").value="";
+
+  await loadHistory();
   await loadBalance();
 
-  await loadWithdrawalHistory();
-
- }catch(error){
-
-  notify(
-   "Withdrawal failed: "+
-   error.message,
-   "error"
-  );
-
- }
-
 }
 
 
-/* ==============================
-   WITHDRAWAL HISTORY
-============================== */
+/* =========================
+HISTORY
+========================= */
 
-async function loadWithdrawalHistory(){
+async function loadHistory(){
 
- const box=
-  $("withdrawalHistory");
+  const tbody =
+  document.getElementById("historyTable");
 
- const {data,error}=
+  const {
+    data,
+    error
+  } =
   await db
-   .from("withdrawals")
-   .select("*")
-   .eq(
-    "user_id",
-    currentUser.id
-   )
-   .order("created_at",{
+  .from("withdrawals")
+  .select("*")
+  .eq("user_id",currentUser.id)
+  .order("created_at",{
     ascending:false
-   });
+  });
 
- if(error){
+  if(error){
 
-  box.textContent=
-   "Could not load history.";
+    tbody.innerHTML=
+    `<tr>
+    <td colspan="4">
+    ${escapeHtml(error.message)}
+    </td>
+    </tr>`;
 
-  return;
+    return;
 
- }
+  }
 
- if(!data.length){
+  tbody.innerHTML="";
 
-  box.textContent=
-   "No withdrawal requests yet.";
+  if(!data || data.length===0){
 
-  return;
+    tbody.innerHTML=
+    `<tr>
+    <td colspan="4">
+    No withdrawal requests yet.
+    </td>
+    </tr>`;
 
- }
+    return;
 
- box.innerHTML=
- data.map(w=>`
+  }
 
-  <div class="content-item">
+  data.forEach(row => {
 
-   <b>
-    $${Number(
-     w.amount || 0
-    ).toFixed(2)}
-   </b>
+    const tr =
+    document.createElement("tr");
 
-   <p>
-    MTN:
-    ${escapeHTML(
-     w.phone ||
-     w.phone_number ||
-     ""
-    )}
-   </p>
+    tr.innerHTML=`
 
-   <p>
-    Status:
-    <b>
-     ${escapeHTML(
-      w.status ||
-      "pending"
-     )}
-    </b>
-   </p>
+      <td>
+      $${Number(row.amount || 0).toFixed(2)}
+      </td>
 
-   <p class="small">
-    ${formatDate(
-     w.created_at
-    )}
-   </p>
+      <td>
+      ${escapeHtml(row.phone || "")}
+      </td>
 
-  </div>
+      <td>
+      ${escapeHtml(row.status || "pending")}
+      </td>
 
- `).join("");
+      <td>
+      ${row.created_at
+      ?
+      new Date(row.created_at)
+      .toLocaleDateString()
+      :
+      ""}
+      </td>
+
+    `;
+
+    tbody.appendChild(tr);
+
+  });
 
 }
 
 
-/* ==============================
-   OWNER DASHBOARD
-============================== */
+/* =========================
+OWNER
+========================= */
 
 async function loadOwnerDashboard(){
 
- if(!isOwner)
-  return;
-
- try{
-
-  const {data,error}=
-   await db.rpc(
+  const {
+    data,
+    error
+  } =
+  await db.rpc(
     "get_ebridge_admin_stats"
-   );
+  );
 
-  if(error)
-   throw error;
+  if(error){
 
-  const s=
-   Array.isArray(data)
+    console.log(
+      "Admin stats:",
+      error.message
+    );
+
+  }
+  else if(data){
+
+    const stats =
+    Array.isArray(data)
     ? data[0]
     : data;
 
-  if(s){
+    document.getElementById("totalVisits")
+    .textContent =
+    stats.total_visits ??
+    stats.visits ??
+    0;
 
-   $("ownerVisitors")
-    .textContent=
-     s.total_visits ??
-     s.visitors ??
-     "—";
+    document.getElementById("totalUsers")
+    .textContent =
+    stats.total_users ??
+    stats.users ??
+    0;
 
-   $("ownerUsers")
-    .textContent=
-     s.total_users ??
-     s.registered_users ??
-     "—";
+    document.getElementById("totalContent")
+    .textContent =
+    stats.total_content ??
+    stats.content ??
+    0;
 
-   $("ownerContent")
-    .textContent=
-     s.total_content ??
-     s.content_count ??
-     "—";
-
-   $("ownerJobs")
-    .textContent=
-     s.total_jobs ??
-     s.jobs_count ??
-     "—";
-
-   $("ownerProducts")
-    .textContent=
-     s.total_products ??
-     s.products_count ??
-     "—";
-
-   $("ownerRequests")
-    .textContent=
-     s.pending_withdrawals ??
-     s.total_withdrawals ??
-     "—";
-
-   $("ownerRewards")
-    .textContent=
-     s.total_reward_events ??
-     "—";
+    document.getElementById("totalJobs")
+    .textContent =
+    stats.total_jobs ??
+    stats.jobs ??
+    0;
 
   }
 
- }catch(error){
+  await loadUsers();
 
-  console.warn(
-   "Admin stats:",
-   error.message
-  );
-
- }
-
- await loadRegisteredUsers();
-
- await loadOwnerRequests();
+  await loadWithdrawals();
 
 }
 
 
-/* ==============================
-   REGISTERED USERS
-============================== */
+/* =========================
+USERS
+========================= */
 
-async function loadRegisteredUsers(){
+async function loadUsers(){
 
- if(!isOwner)
-  return;
+  const tbody =
+  document.getElementById("usersTable");
 
- const box=
-  $("registeredUsersList");
+  const {
+    data,
+    error
+  } =
+  await db
+  .from("profiles")
+  .select("full_name,email,created_at")
+  .order("created_at",{
+    ascending:false
+  });
 
- box.textContent=
-  "Loading registered users...";
+  if(error){
 
- try{
+    tbody.innerHTML=
+    `<tr>
+    <td colspan="3">
+    ${escapeHtml(error.message)}
+    </td>
+    </tr>`;
 
-  const {data,error}=
-   await db
-    .from("profiles")
-    .select(
-     "id,full_name,email,created_at"
-    )
-    .order(
-     "created_at",
-     {ascending:false}
-    )
-    .limit(500);
-
-  if(error)
-   throw error;
-
-  $("registeredUsersTotal")
-   .textContent=
-   "Registered users: "+
-   data.length;
-
-  if(!data.length){
-
-   box.textContent=
-    "No registered users found.";
-
-   return;
+    return;
 
   }
 
-  box.innerHTML=
-   data.map(
-    (u,i)=>`
+  tbody.innerHTML="";
 
-    <div class="user-record">
+  data.forEach(user => {
 
-     <b>
-      ${i+1}.
-      ${escapeHTML(
-       u.full_name ||
-       "Name not provided"
-      )}
-     </b>
+    const tr =
+    document.createElement("tr");
 
-     <p>
-      ${escapeHTML(
-       u.email ||
-       "No email"
-      )}
-     </p>
+    tr.innerHTML=`
 
-     <p class="small">
-      Registered:
-      ${formatDate(
-       u.created_at
-      )}
-     </p>
+      <td>
+      ${escapeHtml(user.full_name || "")}
+      </td>
 
-    </div>
+      <td>
+      ${escapeHtml(user.email || "")}
+      </td>
 
-   `
-   ).join("");
-
- }catch(error){
-
-  box.textContent=
-   "Could not load users: "+
-   error.message;
-
- }
-
-}
-
-
-/* ==============================
-   OWNER WITHDRAWALS
-============================== */
-
-async function loadOwnerRequests(){
-
- if(!isOwner)
-  return;
-
- const box=
-  $("ownerWithdrawals");
-
- const {data,error}=
-  await db
-   .from("withdrawals")
-   .select("*")
-   .order(
-    "created_at",
-    {ascending:false}
-   )
-   .limit(200);
-
- if(error){
-
-  box.textContent=
-   "Could not load withdrawal requests.";
-
-  return;
-
- }
-
- if(!data.length){
-
-  box.textContent=
-   "No withdrawal requests.";
-
-  return;
-
- }
-
- box.innerHTML=
-  data.map(w=>{
-
-   const status=
-    String(
-     w.status ||
-     "pending"
-    ).toLowerCase();
-
-   let buttons="";
-
-   if(status==="pending"){
-
-    buttons=`
-
-     <div class="actions">
-
-      <button
-       onclick="approveWithdrawal('${w.id}')">
-       Approve
-      </button>
-
-      <button
-       class="danger"
-       onclick="rejectWithdrawal('${w.id}')">
-       Reject
-      </button>
-
-     </div>
+      <td>
+      ${
+        user.created_at
+        ?
+        new Date(user.created_at)
+        .toLocaleDateString()
+        :
+        ""
+      }
+      </td>
 
     `;
 
-   }
+    tbody.appendChild(tr);
 
-   if(status==="approved"){
+  });
 
-    buttons=`
+}
 
-     <button
-      onclick="markWithdrawalPaid('${w.id}')">
-      Mark as Paid
-     </button>
+
+/* =========================
+WITHDRAWALS OWNER
+========================= */
+
+async function loadWithdrawals(){
+
+  const tbody =
+  document.getElementById("withdrawalsTable");
+
+  const {
+    data,
+    error
+  } =
+  await db
+  .from("withdrawals")
+  .select("*")
+  .order("created_at",{
+    ascending:false
+  });
+
+  if(error){
+
+    tbody.innerHTML=
+    `<tr>
+    <td colspan="5">
+    ${escapeHtml(error.message)}
+    </td>
+    </tr>`;
+
+    return;
+
+  }
+
+  tbody.innerHTML="";
+
+  data.forEach(row => {
+
+    const tr =
+    document.createElement("tr");
+
+    tr.innerHTML=`
+
+      <td>
+      ${escapeHtml(row.user_id || "")}
+      </td>
+
+      <td>
+      $${Number(row.amount || 0).toFixed(2)}
+      </td>
+
+      <td>
+      ${escapeHtml(row.phone || "")}
+      </td>
+
+      <td>
+      ${escapeHtml(row.status || "pending")}
+      </td>
+
+      <td>
+
+      ${
+        row.status === "pending"
+        ?
+        `
+        <button
+        class="primary"
+        onclick="updateWithdrawal('${row.id}','approved')">
+        Approve
+        </button>
+
+        <button
+        class="logout"
+        onclick="updateWithdrawal('${row.id}','rejected')">
+        Reject
+        </button>
+        `
+        :
+        ""
+      }
+
+      ${
+        row.status === "approved"
+        ?
+        `
+        <button
+        class="yellow"
+        onclick="updateWithdrawal('${row.id}','paid')">
+        Mark Paid
+        </button>
+        `
+        :
+        ""
+      }
+
+      </td>
 
     `;
 
-   }
+    tbody.appendChild(tr);
 
-   return `
-
-    <div class="content-item">
-
-     <b>
-      Withdrawal:
-      $${Number(
-       w.amount || 0
-      ).toFixed(2)}
-     </b>
-
-     <p>
-      User ID:
-      ${escapeHTML(
-       w.user_id || ""
-      )}
-     </p>
-
-     <p>
-      MTN:
-      ${escapeHTML(
-       w.phone ||
-       w.phone_number ||
-       ""
-      )}
-     </p>
-
-     <p>
-      Status:
-      <b>
-       ${escapeHTML(status)}
-      </b>
-     </p>
-
-     <p class="small">
-      ${formatDate(
-       w.created_at
-      )}
-     </p>
-
-     ${buttons}
-
-    </div>
-
-   `;
-
-  }).join("");
+  });
 
 }
 
 
-async function approveWithdrawal(id){
+/* =========================
+UPDATE WITHDRAWAL
+========================= */
 
- if(!isOwner)
-  return;
+async function updateWithdrawal(
+  id,
+  status
+){
 
- if(!confirm(
-  "Approve this withdrawal?"
- ))
- return;
-
- const {error}=
+  const {
+    error
+  } =
   await db
-   .from("withdrawals")
-   .update({
-    status:"approved"
-   })
-   .eq("id",id);
+  .from("withdrawals")
+  .update({
+    status:status
+  })
+  .eq("id",id);
 
- if(error){
+  if(error){
 
-  notify(
-   "Approval failed: "+
-   error.message,
-   "error"
-  );
+    alert(
+      "Error: " +
+      error.message
+    );
 
-  return;
+    return;
 
- }
+  }
 
- notify(
-  "Approved. Send the money manually through MTN MoMo."
- );
-
- loadOwnerRequests();
+  await loadWithdrawals();
 
 }
 
 
-async function rejectWithdrawal(id){
+/* =========================
+LOGOUT
+========================= */
 
- if(!isOwner)
-  return;
+async function logout(){
 
- if(!confirm(
-  "Reject this withdrawal?"
- ))
- return;
+  await db.auth.signOut();
 
- const {error}=
-  await db
-   .from("withdrawals")
-   .update({
-    status:"rejected"
-   })
-   .eq("id",id);
-
- if(error){
-
-  notify(
-   "Rejection failed: "+
-   error.message,
-   "error"
-  );
-
-  return;
-
- }
-
- notify(
-  "Withdrawal rejected."
- );
-
- loadOwnerRequests();
+  location.reload();
 
 }
 
 
-async function markWithdrawalPaid(id){
+/* =========================
+ESCAPE HTML
+========================= */
 
- if(!isOwner)
-  return;
+function escapeHtml(value){
 
- if(!confirm(
-  "Confirm that you already sent the MTN MoMo payment?"
- ))
- return;
-
- const {error}=
-  await db
-   .from("withdrawals")
-   .update({
-    status:"paid",
-    paid_at:
-     new Date().toISOString()
-   })
-   .eq("id",id);
-
- if(error){
-
-  notify(
-   "Could not mark as paid: "+
-   error.message,
-   "error"
-  );
-
-  return;
-
- }
-
- notify(
-  "Withdrawal marked as paid."
- );
-
- loadOwnerRequests();
+  return String(value ?? "")
+  .replace(/&/g,"&amp;")
+  .replace(/</g,"&lt;")
+  .replace(/>/g,"&gt;")
+  .replace(/"/g,"&quot;")
+  .replace(/'/g,"&#039;");
 
 }
 
 
-/* ==============================
-   ADSTERRA
-============================== */
+/* =========================
+AUTH STATE
+========================= */
 
-function hideRotatingAd(){
+db.auth.onAuthStateChange(
+  async (event,session) => {
 
- $("rotatingAd")
-  .style.display="none";
+    if(
+      session &&
+      session.user
+    ){
 
- $("rotatingAdContent")
-  .innerHTML="";
+      await startApplication(
+        session.user
+      );
 
- if(adTimer)
-  clearTimeout(adTimer);
-
-}
-
-
-function scheduleAd(){
-
- if(adTimer)
-  clearTimeout(adTimer);
-
- hideRotatingAd();
-
- const active=
-  document.querySelector(
-   ".tab:not(.hidden)"
-  );
-
- if(
-  !currentUser ||
-  !active ||
-  active.id==="home"
- )
- return;
-
- adTimer=
-  setTimeout(
-   showRotatingAd,
-   120000
-  );
-
-}
-
-
-function showRotatingAd(){
-
- if(!currentUser)
-  return;
-
- const active=
-  document.querySelector(
-   ".tab:not(.hidden)"
-  );
-
- if(
-  !active ||
-  active.id==="home"
- )
- return;
-
- const script=
-  document.createElement(
-   "script"
-  );
-
- script.async=true;
-
- script.setAttribute(
-  "data-cfasync",
-  "false"
- );
-
- script.src=
-  window.innerWidth<=600
-   ?
-   "https://abscloud.org/1/2f8d310ab677cd77dfeb4706637ec4af"
-   :
-   "https://bauval.org/14/9c646c1b206c2ea155d401cc22132b39";
-
- $("rotatingAdContent")
-  .innerHTML="";
-
- $("rotatingAdContent")
-  .appendChild(script);
-
- $("rotatingAd")
-  .style.display="block";
-
-}
-
-
-/* ==============================
-   LANGUAGE
-============================== */
-
-const savedLanguage=
- localStorage.getItem(
-  "ebridge_language"
- ) || "en";
-
-$("language").value=
- savedLanguage;
-
-$("language")
- .addEventListener(
-  "change",
-  e=>{
-
-   localStorage.setItem(
-    "ebridge_language",
-    e.target.value
-   );
-
-   document.documentElement.lang=
-    e.target.value;
+    }
 
   }
 );
 
 
-/* ==============================
-   AUTH INITIALIZATION
-============================== */
+/* =========================
+START
+========================= */
 
-async function initializeEBridge(){
-
- const {data,error}=
-  await db.auth.getSession();
-
- if(error){
-
-  console.error(
-   error.message
-  );
-
- }
-
- if(
-  data?.session?.user
- ){
-
-  await startApplication(
-   data.session.user
-  );
-
- }
-
-
- db.auth.onAuthStateChange(
-  (event,session)=>{
-
-   if(
-    session?.user &&
-    !appStarted
-   ){
-
-    setTimeout(
-     ()=>startApplication(
-      session.user
-     ),
-     0
-    );
-
-   }
-
-   if(
-    !session?.user &&
-    appStarted
-   ){
-
-    window.location.reload();
-
-   }
-
-  }
- );
-
-}
-
-
-initializeEBridge();
+checkSession();
 
 </script>
 
