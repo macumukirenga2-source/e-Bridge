@@ -1,21 +1,21 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>E-Bridge Rwanda | Earn, Learn & Connect</title>
-<meta name="description" content="E-Bridge Rwanda is an online platform to learn, share videos, read books and stories, explore exams and notes, find jobs and earn rewards.">
-<meta name="keywords" content="E-Bridge, E-Bridge Rwanda, E-Bridge online platform, earn learn connect, books, videos, jobs, rewards">
+<title>E-Bridge</title>
+<meta name="description" content="E-Bridge is an online platform to learn, share videos, read books and stories, explore exams and notes, find jobs and earn rewards.">
+<meta name="keywords" content="E-Bridge, E-Bridge Rwanda, books, videos, jobs, marketplace, rewards">
 <meta name="author" content="Macumu">
 <meta name="robots" content="index, follow">
-<meta property="og:title" content="E-Bridge Rwanda | Earn, Learn & Connect">
-<meta property="og:description" content="Learn, share, discover opportunities and earn rewards on E-Bridge.">
+<meta property="og:title" content="E-Bridge">
+<meta property="og:description" content="Earn, Learn and Connect with E-Bridge.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://macumukirenga2-source.github.io/e-Bridge/">
 <link rel="canonical" href="https://macumukirenga2-source.github.io/e-Bridge/">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{--navy:#101d38;--gold:#f5bd35;--bg:#f3f5fa;--green:#159b69;--red:#c0392b}
 *{box-sizing:border-box}
@@ -55,11 +55,13 @@ footer{text-align:center;padding:25px;color:#68748a}
 .status-paid{color:#087c4c}.status-pending{color:#a66b00}.status-rejected{color:#b42318}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .actions button{font-size:13px}
+.product-image{width:100%;max-width:350px;max-height:280px;object-fit:contain;background:#f1f1f1;border-radius:9px;display:block;margin:10px 0}
+.form-note{font-size:12px;color:#68748a;margin-top:-7px}
 @media(max-width:600px){header{padding:13px}.container{margin:12px auto}.stat strong{font-size:21px}}
 </style>
 </head>
-<body>
 
+<body>
 <header>
   <div class="logo">E-BRIDGE</div>
   <div id="accountLabel">Earn • Learn • Connect</div>
@@ -126,8 +128,8 @@ footer{text-align:center;padding:25px;color:#68748a}
         <div class="card"><h3>Stories</h3><p>Discover stories from users.</p><button onclick="goTab('content','Story')">Explore</button></div>
         <div class="card"><h3>Exams</h3><p>Find exam resources.</p><button onclick="goTab('content','Exam')">Explore</button></div>
         <div class="card"><h3>Notes</h3><p>Read learning notes.</p><button onclick="goTab('content','Note')">Explore</button></div>
-        <div class="card"><h3>Jobs</h3><p>Explore job opportunities.</p><button onclick="goTab('jobs')">Explore</button></div>
-        <div class="card"><h3>Marketplace</h3><p>Discover items and services.</p><button onclick="goTab('market')">Explore</button></div>
+        <div class="card"><h3>Jobs</h3><p>Explore and post job opportunities.</p><button onclick="goTab('jobs')">Explore / Post</button></div>
+        <div class="card"><h3>Marketplace</h3><p>Discover and sell products.</p><button onclick="goTab('market')">Explore / Sell</button></div>
       </div>
     </section>
 
@@ -185,16 +187,65 @@ footer{text-align:center;padding:25px;color:#68748a}
       </div>
     </section>
 
+    <!-- JOBS -->
     <section id="jobs" class="tab hidden">
-      <h2>Jobs</h2>
-      <p>Explore job opportunities shared on E-Bridge.</p>
-      <div id="jobsList">Loading jobs...</div>
+      <div class="panel">
+        <h2>Jobs</h2>
+        <p>Post a job opportunity or find work shared by other users.</p>
+        <h3>Post a Job</h3>
+
+        <label>Job Title</label>
+        <input id="jobTitle" maxlength="150" placeholder="Example: Plumber needed">
+
+        <label>Job Description</label>
+        <textarea id="jobDescription" maxlength="3000" placeholder="Describe the job and requirements"></textarea>
+
+        <label>Location</label>
+        <input id="jobLocation" maxlength="150" placeholder="Example: Kigali">
+
+        <label>Salary</label>
+        <input id="jobSalary" maxlength="100" placeholder="Example: 150,000 RWF">
+
+        <label>Contact Phone</label>
+        <input id="jobContact" maxlength="20" placeholder="07XXXXXXXX">
+
+        <button id="postJobBtn" onclick="postJob()">Publish Job</button>
+      </div>
+      <div class="panel">
+        <h3>Available Jobs</h3>
+        <div id="jobsList">Loading jobs...</div>
+      </div>
     </section>
 
+    <!-- MARKETPLACE -->
     <section id="market" class="tab hidden">
-      <h2>Marketplace</h2>
-      <p>Explore products and services shared on E-Bridge.</p>
-      <div id="marketList">Loading marketplace...</div>
+      <div class="panel">
+        <h2>Marketplace</h2>
+        <p>Sell your products or services and discover items posted by other users.</p>
+        <h3>Sell Something</h3>
+
+        <label>Product or Service Name</label>
+        <input id="marketTitle" maxlength="150" placeholder="Example: Used laptop">
+
+        <label>Description</label>
+        <textarea id="marketDescription" maxlength="3000" placeholder="Describe what you are selling"></textarea>
+
+        <label>Price (RWF)</label>
+        <input id="marketPrice" type="number" min="1" step="1" placeholder="Enter price in RWF">
+
+        <label>Product Image</label>
+        <input id="marketImage" type="file" accept="image/*">
+        <p class="form-note">Choose an image smaller than 5 MB.</p>
+
+        <label>Contact Phone</label>
+        <input id="marketContact" maxlength="20" placeholder="07XXXXXXXX">
+
+        <button id="postProductBtn" onclick="postProduct()">Publish Product</button>
+      </div>
+      <div class="panel">
+        <h3>Products and Services</h3>
+        <div id="marketList">Loading marketplace...</div>
+      </div>
     </section>
 
     <section id="rewards" class="tab hidden">
@@ -237,7 +288,7 @@ footer{text-align:center;padding:25px;color:#68748a}
         <h2>Owner Dashboard</h2>
         <h3>Macumu — Owner</h3>
         <p id="ownerEmail" class="small"></p>
-        <p>Manage withdrawal requests. Send the money through MTN MoMo before marking a request as Paid.</p>
+        <p>Manage withdrawal requests. Send money through MTN MoMo before marking a request as Paid.</p>
       </div>
       <div class="grid">
         <div class="stat">Total Visits<strong id="ownerVisitors">—</strong></div>
@@ -264,14 +315,13 @@ const SUPABASE_KEY="sb_publishable_t33jJ64-9MhnK8rXOgTs1Q_7_l7v87W";
 const OWNER_EMAIL="kirengamacumu@gmail.com";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let currentUser=null,balance=0,appStarted=false;
-let isOwner=false;
+let currentUser=null,balance=0,appStarted=false,isOwner=false;
 const recordedActivities=new Set();
 
 const translations={
- en:{welcome:"Welcome to E-Bridge",home:"Home Dashboard",user:"My User Dashboard",content:"Explore Content",upload:"Upload Content",jobs:"Jobs",market:"Marketplace",rewards:"My Rewards",withdraw:"Withdraw Rewards",history:"Withdrawal History"},
- rw:{welcome:"Murakaza neza kuri E-Bridge",home:"Ahabanza",user:"Dashboard yanjye",content:"Ibirimo",upload:"Shyiraho ibikoresho",jobs:"Akazi",market:"Isoko",rewards:"Ibihembo byanjye",withdraw:"Kubikuza",history:"Amateka yo kubikuza"},
- fr:{welcome:"Bienvenue sur E-Bridge",home:"Tableau de bord",user:"Mon espace",content:"Explorer le contenu",upload:"Téléverser",jobs:"Emplois",market:"Marché",rewards:"Mes récompenses",withdraw:"Retirer",history:"Historique"}
+ en:{home:"Home Dashboard",user:"My User Dashboard",content:"Explore Content",upload:"Upload Content",jobs:"Jobs",market:"Marketplace",rewards:"My Rewards",withdraw:"Withdraw Rewards",history:"Withdrawal History"},
+ rw:{home:"Ahabanza",user:"Dashboard yanjye",content:"Ibirimo",upload:"Shyiraho ibikoresho",jobs:"Akazi",market:"Isoko",rewards:"Ibihembo byanjye",withdraw:"Kubikuza",history:"Amateka yo kubikuza"},
+ fr:{home:"Tableau de bord",user:"Mon espace",content:"Explorer le contenu",upload:"Téléverser",jobs:"Emplois",market:"Marché",rewards:"Mes récompenses",withdraw:"Retirer",history:"Historique"}
 };
 
 function message(text,type="success"){
@@ -318,7 +368,6 @@ async function startApp(){
  if(!currentUser||appStarted)return;
  appStarted=true;
  isOwner=(currentUser.email||"").toLowerCase()===OWNER_EMAIL;
-
  document.getElementById("authSection").classList.add("hidden");
  document.getElementById("appSection").classList.remove("hidden");
  document.getElementById("logoutBtn").classList.remove("hidden");
@@ -327,10 +376,10 @@ async function startApp(){
  document.getElementById("profileEmail").textContent=currentUser.email||"";
  document.getElementById("profileName").textContent=currentUser.user_metadata?.full_name||"My Account";
  document.getElementById("ownerEmail").textContent=OWNER_EMAIL;
-
  if(isOwner)document.getElementById("ownerNav").classList.remove("hidden");
 
- await db.rpc("increment_visitor_count");
+ const {error:visitError}=await db.rpc("increment_visitor_count");
+ if(visitError)console.warn("Visitor counter:",visitError.message);
  await loadStats();
  await loadBalance();
  await loadContent();
@@ -400,7 +449,6 @@ async function loadContent(){
  if(error){list.textContent="Could not load content: "+error.message;return;}
  list.innerHTML="";
  if(!data?.length){list.textContent="No content uploaded yet.";return;}
-
  data.forEach(item=>{
   const div=document.createElement("div");div.className="content-item";
   const title=document.createElement("h3");title.textContent=item.title||"Untitled";
@@ -483,7 +531,6 @@ async function uploadContent(){
  const type=document.getElementById("uploadType").value;
  const file=document.getElementById("uploadFile").files[0];
  const btn=document.getElementById("uploadBtn");
-
  if(!title||!file){message("Enter a title and select a file.","error");return;}
  if(file.size>50*1024*1024){message("File is larger than 50 MB.","error");return;}
  if(type==="Video"&&!file.type.startsWith("video/")){message("Please select a video file.","error");return;}
@@ -494,15 +541,12 @@ async function uploadContent(){
  const {data:sessionData}=await db.auth.getSession();
  const session=sessionData.session;
  if(!session){message("Please sign in again.","error");return;}
-
  btn.disabled=true;
  document.getElementById("uploadProgressWrap").classList.remove("hidden");
  setProgress(0,"Preparing upload...");
-
  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
  const path=currentUser.id+"/"+Date.now()+"_"+safeName;
  const endpoint=SUPABASE_URL+"/storage/v1/object/ebridge-files/"+path.split("/").map(encodeURIComponent).join("/");
-
  try{
   await new Promise((resolve,reject)=>{
    const xhr=new XMLHttpRequest();
@@ -529,13 +573,11 @@ async function uploadContent(){
    xhr.onabort=()=>reject(new Error("Upload cancelled."));
    xhr.send(file);
   });
-
   const {data:urlData}=db.storage.from("ebridge-files").getPublicUrl(path);
   const {error:insertError}=await db.from("content").insert({
    user_id:currentUser.id,title,description,content_type:type,file_url:urlData.publicUrl
   });
   if(insertError)throw new Error("File uploaded, but content could not be saved: "+insertError.message);
-
   document.getElementById("uploadTitle").value="";
   document.getElementById("uploadDescription").value="";
   document.getElementById("uploadFile").value="";
@@ -545,15 +587,135 @@ async function uploadContent(){
  }catch(e){
   message("Upload failed: "+e.message,"error");
   setProgress(0,"Upload failed.");
- }finally{
-  btn.disabled=false;
- }
+ }finally{btn.disabled=false;}
 }
 function setProgress(percent,text){
  document.getElementById("uploadProgressBar").style.width=percent+"%";
  document.getElementById("uploadProgressText").textContent=text;
 }
 
+/* JOBS: POST AND DISPLAY */
+async function postJob(){
+ if(!currentUser){message("Please sign in first.","error");return;}
+ const title=document.getElementById("jobTitle").value.trim();
+ const description=document.getElementById("jobDescription").value.trim();
+ const location=document.getElementById("jobLocation").value.trim();
+ const salary=document.getElementById("jobSalary").value.trim();
+ const contact=document.getElementById("jobContact").value.trim();
+ if(!title||!description||!contact){
+  message("Enter job title, description and contact phone.","error");return;
+ }
+ const btn=document.getElementById("postJobBtn");
+ btn.disabled=true;
+ try{
+  const {error}=await db.from("jobs").insert({
+   user_id:currentUser.id,title,description,location,salary,contact
+  });
+  if(error)throw error;
+  ["jobTitle","jobDescription","jobLocation","jobSalary","jobContact"].forEach(id=>document.getElementById(id).value="");
+  message("Your job announcement has been published.");
+  await loadJobs();
+ }catch(e){message("Could not publish job: "+e.message,"error");}
+ finally{btn.disabled=false;}
+}
+
+async function loadJobs(){
+ const box=document.getElementById("jobsList");
+ box.textContent="Loading jobs...";
+ const {data,error}=await db.from("jobs").select("*").order("created_at",{ascending:false}).limit(100);
+ if(error){box.textContent="Could not load jobs: "+error.message;return;}
+ box.innerHTML="";
+ if(!data?.length){box.textContent="No jobs posted yet.";return;}
+ data.forEach(item=>{
+  const div=document.createElement("div");div.className="content-item";
+  const h=document.createElement("h3");h.textContent=item.title||item.job_title||"Job opportunity";
+  const p=document.createElement("p");p.textContent=item.description||"";
+  const details=document.createElement("p");
+  details.textContent="Location: "+(item.location||"Not specified")+" | Salary: "+(item.salary||"Not specified");
+  div.append(h,p,details);
+  if(item.contact){
+   const a=document.createElement("a");
+   a.href="https://wa.me/"+String(item.contact).replace(/\D/g,"");
+   a.target="_blank";a.rel="noopener";a.textContent="Contact Employer on WhatsApp";
+   div.append(a);
+  }
+  const date=document.createElement("p");date.className="small";
+  date.textContent=item.created_at?new Date(item.created_at).toLocaleString():"";
+  div.append(date);box.append(div);
+ });
+}
+
+/* MARKETPLACE: IMAGE UPLOAD, POST AND DISPLAY */
+async function postProduct(){
+ if(!currentUser){message("Please sign in first.","error");return;}
+ const title=document.getElementById("marketTitle").value.trim();
+ const description=document.getElementById("marketDescription").value.trim();
+ const price=Number(document.getElementById("marketPrice").value);
+ const contact=document.getElementById("marketContact").value.trim();
+ const file=document.getElementById("marketImage").files[0];
+ if(!title||!description||!contact||!Number.isFinite(price)||price<=0){
+  message("Complete product details and enter a valid price.","error");return;
+ }
+ if(!file){message("Please select a product image.","error");return;}
+ if(!file.type.startsWith("image/")||file.size>5*1024*1024){
+  message("Choose an image smaller than 5 MB.","error");return;
+ }
+ const btn=document.getElementById("postProductBtn");
+ btn.disabled=true;
+ let uploadedPath=null;
+ try{
+  const {data:sessionData}=await db.auth.getSession();
+  if(!sessionData.session)throw new Error("Please sign in again.");
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+  const path=currentUser.id+"/market_"+Date.now()+"_"+safeName;
+  const {error:uploadError}=await db.storage.from("ebridge-files").upload(path,file,{contentType:file.type,upsert:false});
+  if(uploadError)throw uploadError;
+  uploadedPath=path;
+  const {data:urlData}=db.storage.from("ebridge-files").getPublicUrl(path);
+  const {error}=await db.from("marketplace").insert({
+   user_id:currentUser.id,title,description,price,image_url:urlData.publicUrl,contact
+  });
+  if(error)throw error;
+  ["marketTitle","marketDescription","marketPrice","marketContact","marketImage"].forEach(id=>document.getElementById(id).value="");
+  message("Your product has been published.");
+  await loadMarket();
+ }catch(e){
+  message("Could not publish product: "+e.message,"error");
+  if(uploadedPath)console.warn("An image was uploaded but the listing did not save:",uploadedPath);
+ }finally{btn.disabled=false;}
+}
+
+async function loadMarket(){
+ const box=document.getElementById("marketList");
+ box.textContent="Loading marketplace...";
+ const {data,error}=await db.from("marketplace").select("*").order("created_at",{ascending:false}).limit(100);
+ if(error){box.textContent="Could not load marketplace: "+error.message;return;}
+ box.innerHTML="";
+ if(!data?.length){box.textContent="No products listed yet.";return;}
+ data.forEach(item=>{
+  const div=document.createElement("div");div.className="content-item";
+  const h=document.createElement("h3");h.textContent=item.title||item.name||"Product or service";
+  div.append(h);
+  if(item.image_url){
+   const img=document.createElement("img");img.src=item.image_url;img.alt=item.title||"Product";img.className="product-image";
+   div.append(img);
+  }
+  const p=document.createElement("p");p.textContent=item.description||"";
+  const price=document.createElement("h3");price.textContent=Number(item.price||0).toLocaleString()+" RWF";
+  div.append(p,price);
+  if(item.contact){
+   const a=document.createElement("a");
+   a.href="https://wa.me/"+String(item.contact).replace(/\D/g,"");
+   a.target="_blank";a.rel="noopener";a.textContent="Contact Seller on WhatsApp";
+   div.append(a);
+  }
+  const date=document.createElement("p");date.className="small";
+  date.textContent=item.created_at?new Date(item.created_at).toLocaleString():"";
+  div.append(date);box.append(div);
+ });
+}
+
+/* WITHDRAWALS */
 function withdrawalFee(amount){
  if(Math.abs(amount-1.5)<0.000001)return 50;
  if(amount<4)return 100;
@@ -587,11 +749,10 @@ async function loadHistory(){
  if(!data?.length){box.textContent="No withdrawal requests yet.";return;}
  data.forEach(item=>{
   const div=document.createElement("div");div.className="content-item";
-  const status=(item.status||"Pending").toLowerCase();
-  div.innerHTML="";
   const line=document.createElement("p");
   line.textContent="$"+Number(item.amount).toFixed(2)+" | "+(item.method||"MTN MoMo")+" | "+(item.phone||"")+" | Fee: "+(item.fee_rwf??0)+" RWF";
   const s=document.createElement("b");s.textContent="Status: "+(item.status||"Pending");
+  const status=(item.status||"pending").toLowerCase();
   s.className=status==="paid"?"status-paid":status==="rejected"?"status-rejected":"status-pending";
   const date=document.createElement("p");date.className="small";date.textContent=item.created_at?new Date(item.created_at).toLocaleString():"";
   div.append(line,s,date);box.append(div);
@@ -643,34 +804,6 @@ async function updateWithdrawal(id,status){
  await loadOwnerRequests();await loadHistory();
 }
 
-async function loadJobs(){
- const box=document.getElementById("jobsList");
- const {data,error}=await db.from("jobs").select("*").order("created_at",{ascending:false}).limit(50);
- if(error){box.textContent="Jobs are not available yet: "+error.message;return;}
- box.innerHTML="";
- if(!data?.length){box.textContent="No jobs posted yet.";return;}
- data.forEach(item=>{
-  const div=document.createElement("div");div.className="content-item";
-  const h=document.createElement("h3");h.textContent=item.title||item.job_title||"Job opportunity";
-  const p=document.createElement("p");p.textContent=item.description||"";
-  div.append(h,p);box.append(div);
- });
-}
-async function loadMarket(){
- const box=document.getElementById("marketList");
- const {data,error}=await db.from("marketplace").select("*").order("created_at",{ascending:false}).limit(50);
- if(error){box.textContent="Marketplace is not available yet: "+error.message;return;}
- box.innerHTML="";
- if(!data?.length){box.textContent="No marketplace listings yet.";return;}
- data.forEach(item=>{
-  const div=document.createElement("div");div.className="content-item";
-  const h=document.createElement("h3");h.textContent=item.title||item.name||"Marketplace item";
-  const p=document.createElement("p");p.textContent=item.description||"";
-  const price=document.createElement("p");price.textContent=item.price!=null?"Price: "+item.price:"";
-  div.append(h,p,price);box.append(div);
- });
-}
-
 document.getElementById("withdrawAmount").addEventListener("input",e=>{
  const amount=Number(e.target.value);
  document.getElementById("feeInfo").textContent=amount>=1.5?"Estimated fee: "+withdrawalFee(amount)+" RWF":"Minimum withdrawal is $1.50";
@@ -678,7 +811,7 @@ document.getElementById("withdrawAmount").addEventListener("input",e=>{
 
 db.auth.onAuthStateChange((event,session)=>{
  if(session?.user){currentUser=session.user;setTimeout(()=>startApp(),0);}
- else if(event==="SIGNED_OUT"){currentUser=null;appStarted=false;}
+ else if(event==="SIGNED_OUT"){currentUser=null;appStarted=false;isOwner=false;}
 });
 db.auth.getSession().then(({data,error})=>{
  if(error){message("Could not check login: "+error.message,"error");return;}
@@ -687,3 +820,4 @@ db.auth.getSession().then(({data,error})=>{
 </script>
 </body>
 </html>
+
