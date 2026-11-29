@@ -154,4 +154,200 @@ footer a{margin:5px 8px;display:inline-block}
   <div class="card"><h3>Marketplace</h3><p>Discover and sell products.</p><button onclick="goTab('market')">Explore</button></div>
  </div>
 </section>
+<section id="user" class="tab hidden">
+ <h2>My User Dashboard</h2>
+ <div class="panel">
+  <h3 id="profileName">My Account</h3>
+  <p id="profileEmail"></p>
+  <p class="small">Signed in with Google</p>
+ </div>
+ <div class="grid">
+  <div class="stat">My Uploads<strong id="myUploadCount">0</strong></div>
+  <div class="stat">My Balance<strong id="userBalance">$0.0000</strong></div>
+  <div class="stat">Minimum Withdrawal<strong>$1.50</strong></div>
+ </div>
+ <div class="panel"><h3>My Recent Uploads</h3><div id="myUploads">Loading...</div></div>
+</section>
 
+<section id="content" class="tab hidden">
+ <h2>Explore Content</h2>
+ <label>Filter content</label>
+ <select id="contentFilter" onchange="loadContent()">
+  <option value="">All Content</option>
+  <option>Video</option><option>Book</option><option>Story</option><option>Exam</option><option>Note</option>
+ </select>
+ <div id="contentList">Loading content...</div>
+</section>
+
+<section id="upload" class="tab hidden">
+ <div class="panel">
+  <h2>Upload Content</h2>
+  <label>Content Title</label><input id="uploadTitle" maxlength="150" placeholder="Enter title">
+  <label>Description</label><textarea id="uploadDescription" maxlength="2000"></textarea>
+  <label>Content Type</label>
+  <select id="uploadType" onchange="updateFileAccept()">
+   <option>Video</option><option>Book</option><option>Story</option><option>Exam</option><option>Note</option>
+  </select>
+  <label>Select File</label>
+  <input id="uploadFile" type="file" accept="image/*,video/*,.pdf,.doc,.docx,.txt">
+  <p class="small">Maximum file size: 50 MB. Videos must be 30 seconds or shorter.</p>
+  <div id="uploadProgressWrap" class="hidden">
+   <p id="uploadProgressText" class="small">Preparing upload...</p>
+   <div class="progress"><div id="uploadProgressBar"></div></div>
+  </div>
+  <button id="uploadBtn" onclick="uploadContent()">Upload Content</button>
+ </div>
+</section>
+
+<section id="jobs" class="tab hidden">
+ <div class="panel">
+  <h2>Jobs</h2><p>Post a job opportunity or find work.</p>
+  <label>Job Title</label><input id="jobTitle" maxlength="150">
+  <label>Job Description</label><textarea id="jobDescription" maxlength="3000"></textarea>
+  <label>Location</label><input id="jobLocation" maxlength="150">
+  <label>Salary</label><input id="jobSalary" maxlength="100">
+  <label>Contact Phone</label><input id="jobContact" maxlength="20">
+  <button id="postJobBtn" onclick="postJob()">Publish Job</button>
+ </div>
+ <div class="panel"><h3>Available Jobs</h3><div id="jobsList">Loading jobs...</div></div>
+</section>
+
+<section id="market" class="tab hidden">
+ <div class="panel">
+  <h2>Marketplace</h2>
+  <p>Sell products or services, including phones, houses, electronics and other goods.</p>
+  <h3 id="marketFormHeading">Sell Something</h3>
+  <label>Product or Service Name</label><input id="marketTitle" maxlength="150">
+  <label>Description</label><textarea id="marketDescription" maxlength="3000"></textarea>
+  <label>Price (RWF)</label><input id="marketPrice" type="number" min="1">
+  <label>Product Image</label><input id="marketImage" type="file" accept="image/*">
+  <p class="form-note">Image must be smaller than 5 MB. Leave empty when editing to keep the old image.</p>
+  <label>Contact Phone</label><input id="marketContact" maxlength="20">
+  <div class="actions">
+   <button id="postProductBtn" onclick="postProduct()">Publish Product</button>
+   <button id="cancelEditBtn" class="secondary hidden" onclick="cancelProductEdit()">Cancel Edit</button>
+  </div>
+  <input id="editingProductId" type="hidden">
+ </div>
+ <div class="panel"><h3>Products and Services</h3><div id="marketList">Loading marketplace...</div></div>
+</section>
+
+<section id="rewards" class="tab hidden">
+ <h2>My Rewards</h2>
+ <div class="grid">
+  <div class="stat">Available Balance<strong id="rewardBalance">$0.0000</strong></div>
+  <div class="stat">Minimum Withdrawal<strong>$1.50</strong></div>
+  <div class="stat">RWF Estimate<strong id="rwfBalance">0 RWF</strong></div>
+ </div>
+ <p class="small">RWF estimate uses 1 USD = 1,400 RWF. This is an estimate; exchange rates may change.</p>
+ <div class="panel">
+  <h3>How Rewards Work</h3>
+  <p>Reader reward: $0.0005 per eligible read.</p>
+  <p>Creator reward: $0.0010 per eligible view.</p>
+  <p>Rewards accumulate. Withdrawals start at $1.50. Eligibility and rewards are subject to platform rules and review.</p>
+ </div>
+</section>
+
+<section id="withdraw" class="tab hidden">
+ <div class="panel">
+  <h2>Withdraw Rewards</h2>
+  <p>Minimum withdrawal: <b>$1.50</b></p>
+  <label>Amount in USD</label><input id="withdrawAmount" type="number" min="1.50" step="0.01">
+  <label>MTN MoMo Phone Number</label><input id="withdrawPhone" placeholder="07XXXXXXXX">
+  <p id="feeInfo" class="small">Fee will be calculated when you enter an amount.</p>
+  <button id="withdrawBtn" onclick="requestWithdrawal()">Submit Withdrawal Request</button>
+  <p class="small">Macumu reviews requests and sends approved payments manually through MTN MoMo.</p>
+ </div>
+</section>
+
+<section id="history" class="tab hidden">
+ <h2>My Withdrawal History</h2>
+ <div id="withdrawalHistory">Loading...</div>
+</section>
+
+<section id="owner" class="tab hidden">
+ <div class="panel owner">
+  <h2>Owner Dashboard</h2>
+  <h3>Macumu — Owner</h3>
+  <p id="ownerEmail" class="small"></p>
+  <p>Manage website statistics, withdrawals, registered users and marketplace listings.</p>
+ </div>
+ <div class="grid">
+  <div class="stat">Total Visits<strong id="ownerVisitors">—</strong></div>
+  <div class="stat">Registered Users<strong id="ownerUsers">—</strong></div>
+  <div class="stat">Content Posts<strong id="ownerContent">—</strong></div>
+  <div class="stat">Jobs<strong id="ownerJobs">—</strong></div>
+  <div class="stat">Products<strong id="ownerProducts">—</strong></div>
+  <div class="stat">Withdrawal Requests<strong id="ownerRequests">—</strong></div>
+  <div class="stat">Reward Events<strong id="ownerRewards">—</strong></div>
+ </div>
+ <div class="panel">
+  <h3>Withdrawal Requests</h3>
+  <button onclick="loadOwnerRequests()">Refresh Requests</button>
+  <div id="ownerWithdrawals">Loading...</div>
+ </div>
+ <div class="panel">
+  <h3>Registered Users</h3>
+  <p class="small">Names, email addresses and registration dates of E-Bridge users.</p>
+  <button onclick="loadRegisteredUsers()">Refresh Registered Users</button>
+  <p id="registeredUsersTotal" class="small">Loading user count...</p>
+  <div id="registeredUsersList">Loading registered users...</div>
+ </div>
+</section>
+</section>
+
+<section id="about" class="panel legal">
+ <h2>About E-Bridge</h2>
+ <p>E-Bridge helps people learn, share knowledge, discover opportunities and connect. Users can share videos, books, stories, exams and notes, publish jobs, and list products or services such as phones, houses and electronics.</p>
+ <p>Owner: Macumu</p>
+</section>
+
+<section id="privacy" class="panel legal">
+ <h2>Privacy Policy</h2>
+ <p>We process account information supplied by Google, content uploaded by users, product and job listings, contact details and withdrawal request information. We use Supabase for authentication, database and file storage. Third-party advertising services may use cookies and similar technologies. Do not publish private information you do not want others to see. Contact E-Bridge for account or privacy concerns.</p>
+</section>
+
+<section id="terms" class="panel legal">
+ <h2>Terms & Conditions</h2>
+ <p>Users must own or have permission to upload materials. Do not use E-Bridge for fraud, spam, fake engagement, unlawful activity or copyright infringement. Marketplace sellers are responsible for their listings and transactions. Rewards depend on eligible activity and are not guaranteed income. Minimum withdrawal is $1.50. Payments are currently reviewed and sent manually through MTN MoMo. E-Bridge may remove content that violates these terms.</p>
+</section>
+
+<section id="contact" class="panel legal">
+ <h2>Contact E-Bridge</h2>
+ <p>Owner: Macumu</p>
+ <p>WhatsApp: <a href="https://wa.me/250793838345">+250 793 838 345</a></p>
+ <p><a href="https://chat.whatsapp.com/DyxwvGjP8D61uJltYZaAJq">Join E-Bridge Community</a></p>
+</section>
+</div>
+
+<footer>
+ E-Bridge © 2026 | Earn • Learn • Connect<br>
+ <b>Macumu — Owner</b><br>
+ <a href="#about">About</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms</a><a href="#contact">Contact</a>
+</footer>
+
+<script>
+/* SUPABASE CONFIGURATION */
+const SUPABASE_URL="https://vumudqcjzsefqdlfbheh.supabase.co";
+const SUPABASE_KEY="sb_publishable_t33jJ64-9MhnK8rXOgTs1Q_7_l7v87W";
+const OWNER_EMAIL="kirengamacumu@gmail.com";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+/*
+ IMPORTANT:
+ This code currently uses these table names:
+ profiles, content, jobs, marketplace, withdrawals.
+ If your Supabase tables are named profile, market or withdraw instead,
+ the table names in this code and the database must be aligned.
+*/
+
+let currentUser=null,balance=0,appStarted=false,isOwner=false;
+let adTimer=null,adminStatsTimer=null,adVisible=false;
+const recordedActivities=new Set();
+const $=id=>document.getElementById(id);
+
+const translations={
+ en:{home:"Home Dashboard",user:"My User Dashboard",content:"Explore Content",upload:"Upload Content",jobs:"Jobs",market:"Marketplace",rewards:"My Rewards",withdraw:"Withdraw Rewards",history:"Withdrawal History"},
+ rw:{home:"Ahabanza",user:"Dashboard yanjye",content:"Ibirimo",upload:"Shyiraho ibikoresho",jobs:"Akazi",market:"Isoko",rewards:"Ibihembo byanjye",withdraw:"Kubikuza",history:"Amateka yo kubikuza"},
+ fr:{home:"Tableau de bord",user:"Mon espace",content:"Explorer le contenu",upload:"Téléverser",jobs:"Emplois",market:"Marché",rewards:"Mes récompenses",withdraw:"Retirer",history:"Historique"}
+};
